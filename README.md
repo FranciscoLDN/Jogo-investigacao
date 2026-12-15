@@ -1,32 +1,44 @@
-# Casos da Meia-Noite — Fantasmas e Lobisomens
+# Casos da Meia-Noite — Terror Variado
 
-Jogo de investigação de fantasia para celular (iPhone e Android), em português, com **10 histórias diferentes** de fantasmas e lobisomens.
+Jogo de investigação de terror para celular (iPhone e Android), em português, com **20 histórias diferentes**, cada uma com um tema próprio — **sem repetir criatura**: se já teve lobisomem, não tem outro; se já teve fantasma, não tem outro. **O personagem muda a cada história** — policial, detetive, pessoa comum e outras profissões — com elenco diferente em cada caso e roupa própria do papel.
 
-## As 10 histórias
+## As 20 histórias
 
-1. **O Relógio da Meia-Noite** — galeria assombrada e pintura amaldiçoada.
-2. **O Farol dos Afogados** — fantasma do faroleiro e uivos na vila costeira.
-3. **O Trem da Lua Cheia** — joia some e o fantasma do maquinista aparece nos vagões.
-4. **Teatro das Almas** — a voz da antiga estrela canta do camarote vazio.
-5. **Hotel das Hortênsias Negras** — hóspede some do quarto 13 trancado.
-6. **A Biblioteca Proibida** — manuscrito de invocação e fantasma na sala restrita.
-7. **O Fantasma da Vinícola Vale Negro** — silhueta na adega e lobisomem entre as vinhas.
-8. **O Paciente do Corredor** — fantasma no hospital e prontuário alterado.
-9. **O Navio Fantasma da Névoa** — navio fantasma, manifesto de carga e tripulante suspeito.
-10. **O Fantasma da Casa Grande** — testamento, casa assombrada e lobisomem no curral.
+1. **O Relógio da Meia-Noite** 👻 Fantasma — você é o **investigador policial**.
+2. **O Farol dos Afogados** 🧜‍♀️ Sereia — você é o **pescador da vila**.
+3. **O Trem da Lua Cheia** 🐺 Lobisomem — você é o **detetive particular**.
+4. **Teatro da Vampira** 🧛‍♀️ Vampira — você é o **crítico de teatro**.
+5. **Hotel das Hortênsias Negras** 🧙‍♀️ Bruxa — você é o **jornalista investigativo**.
+6. **A Biblioteca Proibida** 😈 Demônio — você é a **professora de história**.
+7. **O Espantalho da Vinícola Vale Negro** 🌾 Espantalho vivo — você é o **enólogo visitante**.
+8. **O Paciente do Corredor** 🧟 Morto-vivo — você é o **médico legista**.
+9. **O Kraken da Névoa** 🦑 Kraken — você é o **oficial da Marinha**.
+10. **A Mula sem Cabeça da Casa Grande** 🐴 Mula sem cabeça — você é o **advogado da família**.
+11. **O Boitatá do Pantanal** 🐍 Boitatá — você é o **bombeiro florestal**.
+12. **Pegadas ao Contrário** 👣 Curupira — você é a **bióloga de campo**.
+13. **O Redemoinho do Cafezal** 🌪️ Saci — você é o **fazendeiro vizinho**.
+14. **O Palhaço do Circo Vazio** 🤡 Palhaço assassino — você é o **ex-artista de circo**.
+15. **A Boneca que Pisca** 🪆 Boneca possuída — você é a **restauradora de brinquedos**.
+16. **A Múmia da Exposição** ⚰️ Múmia — você é o **arqueólogo**.
+17. **O Monstro do Laboratório** 🧪 Monstro de laboratório — você é a **pesquisadora científica**.
+18. **O Sósia do Espelho** 🪞 Sósia maligno — você é o **fotógrafo do parque**.
+19. **O Dragão da Mina Velha** 🐉 Dragão — você é o **engenheiro de minas**.
+20. **Luzes sobre o Observatório** 👽 Abdução alienígena — você é o **astrônomo amador**.
 
-Na tela inicial, deslize os cartões para escolher a história. O jogo marca **✓ resolvida** nas histórias concluídas e mostra quantas das 10 já foram resolvidas.
+Na tela inicial, deslize os cartões para escolher a história. O jogo marca **✓ resolvida** nas histórias concluídas e mostra quantas das 20 já foram resolvidas.
 
 ## Como cada história funciona
 
 - **15 capítulos** com começo, meio e fim: chamado, cena do crime, dedução, interrogatório de 4 suspeitos, mandado, segunda cena, prova decisiva, linha do tempo, fuga, confronto, revisão e acusação final.
 - **Dificuldade média (padrão):** 2 perguntas por suspeito, pistas falsas para confirmar, credibilidade que pode cair e 3 momentos de dedução. A história continua clara e o jogador nunca fica travado. Fácil e Difícil também estão disponíveis.
-- **Pistas falsas:** cada caso tem 3 pistas suspeitas (pegadas de lobo, aparições, bilhetes...) que precisam ser confirmadas nos interrogatórios; quando explicadas, são descartadas no caderno. Usar pista falsa na acusação derruba o caso.
+- **Pistas falsas:** cada caso tem 3 pistas suspeitas (escamas, presas, palha, ventosas, ferraduras...) que precisam ser confirmadas nos interrogatórios; quando explicadas, são descartadas no caderno. Usar pista falsa na acusação derruba o caso.
 - **Cena do crime na tela:** pistas espalhadas em círculos dourados para tocar, em grade espaçada para **nada ficar sobreposto** — a câmera, quando existe na cena, fica visível no canto superior direito. Examinado vira verde ✓, com contador. A segunda cena de cada caso também é tocável.
-- **Personagens vivos:** ilustração parada que muda a cada reação (sério, surpreso, preocupado, raiva, triste, sorriso, pensativo), sempre visível — a caixa de texto fica abaixo da cena e nunca cobre ninguém.
-- **Investigador editável:** masculino ou feminino, nome, 5 tons de pele bem diferentes, cabelo, cor do cabelo, uniforme em 5 cores distintas e acessório, com prévia na hora.
+- **Personagens em desenho realista:** retratos com sombreamento de pele, olhos com íris e brilho, nariz e lábios modelados, fios de cabelo, fisionomia própria de cada personagem e dobras/sombras na roupa. A expressão muda a cada reação (sério, surpreso, preocupado, raiva, triste, sorriso, pensativo), sempre visível — a caixa de texto fica abaixo da cena e nunca cobre ninguém.
+- **Criar seu investigador:** masculino ou feminino, nome, 5 tons de pele bem diferentes, cabelo, cor do cabelo, uniforme em 5 cores distintas e acessório. O personagem fica **sempre visível** ao lado das opções durante toda a customização — ao descer para uniforme e acessório, a prévia continua na tela e muda na hora.
 - **Tensão crescente:** vinheta vermelha pulsando, cenário mais escuro e medidor de tensão subindo a cada ato até a acusação.
 - **Acusação final completa:** culpado + prova decisiva + motivo + como entrou, nota de 0 a 6 e quatro finais (perfeito, resolvido com custo, quase lá e culpado escapou).
+- **Animações durante a investigação:** abertura cinematográfica de cada capítulo, personagens entrando em cena, falas e escolhas surgindo em sequência, cenário com movimento lento, névoa, holofote nos interrogatórios, pistas aparecendo uma a uma na cena do crime, a criatura de cada caso rondando a cena, giroflex na fuga e lupa animada nas deduções — tudo leve (só movimento e transparência), sem travar o celular.
+- **Animação do final:** ao resolver o caso, o investigador e a delegada prendem o vilão da história na tela — ele tenta resistir, a algema fecha, as grades da cela descem e entra o carimbo **PRESO**, com botão **↻ Rever a prisão**. Se a acusação falhar, a animação mostra o culpado escapando. Quem usa “reduzir movimento” no aparelho vê a cena final parada.
 
 ## Música e sons
 
