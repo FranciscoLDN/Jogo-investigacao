@@ -105,7 +105,66 @@ select option{color:#111}
 .ending .seal{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;font-size:52px;background:#e8b64c1c;border:2px solid var(--gold);margin:18px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:16px 0}
 .stat{background:#ffffff0d;border-radius:16px;padding:15px}.stat b{font-size:26px;display:block;color:var(--gold)}
+
+/* ===== Visual vivo: cenários ilustrados + cena do crime tocável ===== */
+.decor{inset:0}
+.decor svg{width:100%;height:100%;display:block}
+.bg:before{background:linear-gradient(180deg,#0003 0,#0000 30%,#05070d99 88%)}
+.actor{filter:drop-shadow(0 20px 16px #000a) saturate(1.15)}
+.actor.dim{filter:brightness(.72) saturate(.9) drop-shadow(0 18px 18px #0009)}
+.preview{background:radial-gradient(circle at 50% 18%,#ffe2a0,#7c4dff55 42%,#10182d 78%)}
+.heroArt{background:linear-gradient(180deg,#3b2a63,#171233 58%,#0a0f24)}
+.heroChars{position:absolute;left:0;right:0;bottom:-6px;height:245px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.heroChars .hc{height:100%;margin:0 -26px;filter:drop-shadow(0 14px 14px #000a)}
+.heroChars .hc svg{height:100%}
+.heroChars .hc.side{height:82%;opacity:.92}
+.crimeScene{position:absolute;inset:0;z-index:6;display:none}
+.crimeScene.open{display:block}
+.crimeScene .sceneArt{position:absolute;inset:0}
+.crimeScene .sceneArt svg{width:100%;height:100%;display:block}
+.sceneTag{position:absolute;top:calc(74px + env(safe-area-inset-top));left:12px;z-index:8;background:#b91c1ce8;color:#fff;font-weight:900;letter-spacing:.1em;font-size:12px;padding:7px 12px;border-radius:999px;box-shadow:0 8px 20px #0008}
+.sceneCount{position:absolute;top:calc(74px + env(safe-area-inset-top));right:12px;z-index:8;background:#05070dcc;border:1px solid #e8b64c88;color:var(--gold);font-weight:900;font-size:13px;padding:7px 12px;border-radius:999px}
+.spot{position:absolute;z-index:9;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;border:3px solid #fff;background:#e8b64ce6;color:#201503;font-size:22px;font-weight:900;display:grid;place-items:center;box-shadow:0 0 0 6px #e8b64c33,0 10px 22px #000a;animation:pulse 1.6s ease-in-out infinite}
+.spot small{position:absolute;top:56px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#05070dd9;color:#fff;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;border:1px solid #ffffff33}
+.spot.edgeB small{top:auto;bottom:56px}.spot.edgeR small{transform:translateX(-82%)}.spot.edgeL small{transform:translateX(-18%)}
+.spot.done{background:#22c55e;color:#fff;border-color:#bbf7d0;animation:none;box-shadow:0 0 0 5px #22c55e33,0 10px 22px #000a}
+.spot:active{transform:translate(-50%,-50%) scale(.92)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px #e8b64c40,0 10px 22px #000a}50%{box-shadow:0 0 0 12px #e8b64c14,0 10px 22px #000a}}
+.tape{position:absolute;left:-4%;right:-4%;height:26px;z-index:7;background:repeating-linear-gradient(45deg,#facc15 0 26px,#111827 26px 52px);color:#111827;font-weight:900;font-size:12px;letter-spacing:.18em;display:flex;align-items:center;justify-content:center;transform:rotate(-2deg);box-shadow:0 8px 18px #0008;pointer-events:none}
+@media(max-width:390px){.spot{width:46px;height:46px;font-size:19px}.spot small{top:50px;font-size:10px}}
 @media(max-width:390px){.editor{grid-template-columns:128px 1fr}.preview svg{width:128px}.dialogue{padding:15px}#dialogText{font-size:17px}.actors{bottom:132px}}
+
+/* Personagem sempre visível: texto abaixo da cena, nunca por cima */
+#game{display:none}
+#game.active{display:flex;flex-direction:column;height:100dvh;min-height:100dvh}
+#game .stage{flex:1 1 auto;min-height:300px}
+#game .actors{bottom:0;height:calc(100% - 78px);max-height:520px}
+#game .dialogue{flex:0 1 auto;margin:0 10px calc(10px + env(safe-area-inset-bottom));max-height:48dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#game .speaker{margin-top:0}
+@media(max-height:640px){#game .stage{min-height:250px}#game .dialogue{max-height:52dvh}#dialogText{font-size:16px;min-height:44px}}
+
+/* ===== Tensão crescente (cap. 1 calmo -> cap. 15 confronto) =====
+   applyTension() ajusta as variáveis a cada capítulo: vinheta vermelha
+   nas bordas, cenário mais escuro/contrastado, barra de progresso
+   dourada->laranja->vermelha, personagem falando e pistas pulsando
+   cada vez mais rápido. */
+:root{--tensao:0;--tensaoCor:#e8b64c;--vinheta:0;--talkDur:.55s;--pulseDur:1.6s;--heartDur:2.6s}
+#game .stage:after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 42%,transparent 52%,rgba(120,10,20,.55) 100%);
+ opacity:var(--vinheta);animation:heartBeat var(--heartDur) ease-in-out infinite}
+@keyframes heartBeat{0%,100%{opacity:calc(var(--vinheta)*.72)}12%{opacity:var(--vinheta)}24%{opacity:calc(var(--vinheta)*.8)}36%{opacity:calc(var(--vinheta)*.95)}}
+#game .bg,#game .decor{filter:saturate(calc(1 + var(--tensao)*.35)) contrast(calc(1 + var(--tensao)*.22)) brightness(calc(1 - var(--tensao)*.16));transition:filter .8s}
+.crimeScene .sceneArt{filter:saturate(calc(1 + var(--tensao)*.3)) contrast(calc(1 + var(--tensao)*.2)) brightness(calc(1 - var(--tensao)*.12))}
+.progress i{background:var(--tensaoCor)}
+#game .dialogue{border-color:var(--tensaoCor);transition:border-color .8s,box-shadow .8s;box-shadow:0 18px 45px #000a,0 0 calc(var(--tensao)*34px) rgba(220,38,38,.45)}
+.actor.speaking{animation-duration:var(--talkDur)}
+.spot{animation-duration:var(--pulseDur)}
+.tensionMeter{font-size:12px;font-weight:800;color:var(--tensaoCor);margin-top:3px;letter-spacing:.04em;transition:color .8s}
+/* Reação tensa: clarão rápido nas bordas quando o personagem reage forte */
+#app.reacaoTensa #game .stage:after{opacity:1;background:radial-gradient(ellipse at 50% 42%,transparent 46%,rgba(190,18,40,.75) 100%)}
+@media(prefers-reduced-motion:reduce){
+ #game .stage:after,.actor.speaking,.spot{animation:none}
+}
 </style>
 </head>
 <body>
@@ -114,11 +173,11 @@ select option{color:#111}
     <span class="badge">Jogo de investigação</span>
     <h1>O Relógio<br>da <span>Meia-Noite</span></h1>
     <p>Um curador é encontrado sem vida, uma pintura valiosa desaparece e três pessoas escondem alguma coisa. Você é o investigador. Converse, observe reações, recolha pistas e faça a acusação final.</p>
-    <div class="heroArt"><div class="clock"></div><div class="silhouette"></div></div>
+    <div class="heroArt"><div class="clock"></div><div class="heroChars" id="heroChars"></div></div>
     <div class="features">
-      <div class="feature"><b>Personagens vivos</b>Expressões mudam a cada reação.</div>
+      <div class="feature"><b>Personagens vivos</b>Cores vivas, expressões e sons a cada reação, trilha em cada capítulo.</div>
       <div class="feature"><b>Suas escolhas</b>Perguntas limitadas, pistas falsas e consequências.</div>
-      <div class="feature"><b>Começo, meio e fim</b>Um caso completo em capítulos.</div>
+      <div class="feature"><b>15 capítulos</b>Começo, meio e fim — a tensão, a trilha e o ritmo apertam até a acusação.</div>
       <div class="feature"><b>Final seu</b>A acusação certa encerra o caso.</div>
     </div>
     <label>Nível de dificuldade</label>
@@ -128,17 +187,21 @@ select option{color:#111}
       <button class="pill" data-diff="dificil" onclick="setDifficulty('dificil')">Difícil</button>
     </div>
     <p id="diffText" style="margin:2px 0 14px;font-size:14px"><b style="color:var(--gold)">Médio:</b> 2 perguntas por suspeito, pistas falsas para confirmar e credibilidade que pode cair. A história continua clara — você nunca fica travado.</p>
-    <button class="primary" onclick="show('create')">Criar meu investigador</button>
+    <button class="secondary soundToggle" onclick="toggleSound()" aria-label="Ligar ou desligar o som" style="margin-bottom:10px">🔊 Som ligado — trilha por capítulo e sons de reação</button>
+    <button class="primary" id="continueBtn" onclick="continueGame()" style="display:none;margin-bottom:10px">▶ Continuar de onde parei</button>
+    <button class="primary" id="createBtn" onclick="show('create')">Criar meu investigador</button>
+    <button class="secondary" id="deleteSaveBtn" onclick="deleteSave()" style="display:none;margin-top:10px">Apagar progresso salvo</button>
     <p class="install">Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
   </section>
 
   <section id="create" class="screen">
     <span class="badge">Seu personagem</span>
     <h2>Monte o investigador</h2>
-    <p>Poucas opções, direto ao ponto: rosto, cabelo, uniforme e um acessório.</p>
+    <p>Poucas opções, direto ao ponto: personagem masculino ou feminino, rosto, cabelo, uniforme e um acessório. A prévia muda na hora.</p>
     <div class="editor">
       <div class="preview" id="preview"></div>
       <div>
+        <label>Personagem</label><div class="pills" id="genderOpts"></div>
         <label for="playerName">Nome</label>
         <input id="playerName" type="text" maxlength="24" value="Alex Ribeiro" autocomplete="off">
         <label>Tom de pele</label><div class="swatches" id="skinOpts"></div>
@@ -159,11 +222,13 @@ select option{color:#111}
       <div class="bg delegacia" id="bg"></div>
       <div class="decor" id="decor"></div>
       <div class="topbar">
-        <div class="chapter"><span id="chapterLabel">Capítulo 1</span><div class="meter" id="credMeter">Credibilidade ★★★</div><div class="progress"><i id="progressBar"></i></div></div>
+        <div class="chapter"><span id="chapterLabel">Capítulo 1</span><div class="meter" id="credMeter">Credibilidade ★★★</div><div class="tensionMeter" id="tensionMeter">Tensão ●○○○○ · O chamado</div><div class="progress"><i id="progressBar"></i></div></div>
+        <button class="iconBtn soundBtn" onclick="toggleSound()" aria-label="Ligar ou desligar o som">🔊</button>
         <button class="iconBtn" onclick="openNotebook()" aria-label="Caderno de pistas">▤<em id="clueCount">0</em></button>
       </div>
       <div class="clueToast" id="clueToast"></div>
       <div class="actors" id="actors"></div>
+      <div class="crimeScene" id="crimeScene"></div>
     </div>
     <div class="dialogue" id="dialogueBox">
       <span class="speaker" id="speaker">Narrador</span>
@@ -200,14 +265,14 @@ select option{color:#111}
 
 <script>
 const $=id=>document.getElementById(id);
-const player={name:'Alex Ribeiro',skin:'#c98d64',hair:'curto',hairColor:'#2b211c',uniform:'#1d3557',accessory:'nenhum'};
+const player={name:'Alex Ribeiro',gender:'masculino',skin:'#c98d64',hair:'curto',hairColor:'#2b211c',uniform:'#1d3557',accessory:'nenhum'};
 const chars={
- jogador:{name:()=>player.name,skin:()=>player.skin,hair:()=>player.hair,hairColor:()=>player.hairColor,clothes:()=>player.uniform,accessory:()=>player.accessory,badge:true},
- delegada:{name:'Delegada Marta',skin:'#8d5a3b',hair:'coque',hairColor:'#171717',clothes:'#3b2d4d',accessory:'brinco'},
- marina:{name:'Marina Prado',skin:'#e8b48f',hair:'longo',hairColor:'#6b341f',clothes:'#7c2d3e',accessory:'nenhum'},
- rafael:{name:'Rafael Costa',skin:'#a96f47',hair:'curto',hairColor:'#111111',clothes:'#24423a',accessory:'bone'},
- otavio:{name:'Otávio Reis',skin:'#e2aa7e',hair:'careca',hairColor:'#777777',clothes:'#51452f',accessory:'oculos'},
- clara:{name:'Clara Nunes',skin:'#f0c49c',hair:'longo',hairColor:'#20242c',clothes:'#315a7d',accessory:'nenhum'}
+ jogador:{gender:()=>player.gender,name:()=>player.name,skin:()=>player.skin,hair:()=>player.hair,hairColor:()=>player.hairColor,clothes:()=>player.uniform,accessory:()=>player.accessory,badge:true},
+ delegada:{gender:'feminino',name:'Delegada Marta',skin:'#8d5a3b',hair:'coque',hairColor:'#171717',clothes:'#6d28d9',accessory:'brinco'},
+ marina:{gender:'feminino',name:'Marina Prado',skin:'#e8b48f',hair:'longo',hairColor:'#6b341f',clothes:'#be123c',accessory:'nenhum'},
+ rafael:{gender:'masculino',name:'Rafael Costa',skin:'#a96f47',hair:'curto',hairColor:'#111111',clothes:'#0f766e',accessory:'bone'},
+ otavio:{gender:'masculino',name:'Otávio Reis',skin:'#e2aa7e',hair:'careca',hairColor:'#777777',clothes:'#92400e',accessory:'oculos'},
+ clara:{gender:'feminino',name:'Clara Nunes',skin:'#f0c49c',hair:'longo',hairColor:'#20242c',clothes:'#0369a1',accessory:'nenhum'}
 };
 const clueDefs={
  relogio:{title:'Relógio parado às 23h47',text:'O relógio da galeria caiu durante a luta e parou exatamente às 23h47.'},
@@ -227,15 +292,186 @@ let difficulty='medio',credibility=3,deductions=0,cleared=new Set(),asked=new Se
 const DIFF={facil:{cred:5,questions:3,label:'Fácil',desc:'3 perguntas por suspeito, dicas nas deduções e mais credibilidade. Para conhecer a história.'},
 medio:{cred:3,questions:2,label:'Médio',desc:'2 perguntas por suspeito, pistas falsas para confirmar e credibilidade que pode cair. A história continua clara — você nunca fica travado.'},
 dificil:{cred:2,questions:2,label:'Difícil',desc:'2 perguntas por suspeito, pouca credibilidade e deduções sem dica na primeira tentativa.'}};
+
+/* ===== Trilha sonora por capítulo + sons de reação (WebAudio, sem arquivos) =====
+   Tudo sintetizado no aparelho: funciona offline, sem baixar música.
+   O navegador só libera áudio após um toque — por isso o som começa no
+   primeiro toque na tela (ou ao ligar o botão de som). */
+let soundOn=true;try{soundOn=localStorage.getItem('relogio-som')!=='off'}catch(e){}
+let AC=null,master=null,musicGain=null,sfxGain=null,musicTimer=null,musicStep=0,currentChapter=0,lastReaction='';
+const mf=m=>440*Math.pow(2,(m-69)/12); // MIDI -> Hz
+/* Cada capítulo tem clima próprio: andamento, acordes, baixo e melodia esparsa.
+   Notas em MIDI; 0 = silêncio naquele passo. 16 passos por ciclo. */
+/* Tensão crescente em 5 atos de 3 capítulos: andamento acelera (step menor),
+   volume sobe, acordes ficam menores/dissonantes e entram camadas de pulso:
+   tick 1 = tique de relógio · 2 = pulso grave · 3 = batimento cardíaco ·
+   4 = batimento + corda dissonante. O cap. 15 é o ponto mais tenso. */
+const THEMES={
+ 0:{name:'Menu',step:.46,wave:'sine',vol:.15,chords:[[57,60,64],[53,57,60],[55,59,62],[57,60,64]],bass:[45,41,43,45],mel:[69,0,0,72,0,0,69,0,65,0,0,69,0,0,0,0],tick:0},
+ 1:{name:'Ato 1 · O chamado',step:.52,wave:'triangle',vol:.14,chords:[[57,60,64],[57,60,64],[53,57,60],[52,55,59]],bass:[45,45,41,40],mel:[69,0,0,0,72,0,69,0,0,0,65,0,64,0,0,0],tick:1},
+ 2:{name:'Ato 2 · Os suspeitos',step:.44,wave:'triangle',vol:.16,chords:[[52,55,59],[52,55,59],[51,55,58],[50,53,57]],bass:[40,40,39,38],mel:[64,0,0,63,0,0,64,0,0,0,62,0,0,0,59,0],tick:2},
+ 3:{name:'Ato 3 · O cerco fecha',step:.37,wave:'sine',vol:.17,chords:[[53,56,60],[52,55,59],[50,53,57],[49,53,56]],bass:[41,40,38,37],mel:[65,0,68,0,0,65,0,63,0,0,62,0,0,60,0,0],tick:3},
+ 4:{name:'Ato 4 · A fuga',step:.31,wave:'triangle',vol:.18,chords:[[52,55,58],[51,54,57],[50,53,56],[49,52,55]],bass:[40,39,38,37],mel:[64,0,63,0,64,0,67,0,63,0,62,0,60,0,59,0],tick:3},
+ 5:{name:'Ato 5 · A acusação',step:.26,wave:'sawtooth',vol:.12,chords:[[57,60,63],[56,59,62],[53,56,60],[52,55,58]],bass:[45,44,41,40],mel:[69,0,72,0,71,0,69,0,68,0,69,0,75,0,74,0],tick:4}
+};
+function initAudio(){
+ if(AC){if(AC.state==='suspended'&&soundOn)AC.resume();return true}
+ const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return false;
+ AC=new Ctx();master=AC.createGain();master.gain.value=soundOn?1:0;master.connect(AC.destination);
+ musicGain=AC.createGain();musicGain.gain.value=.9;musicGain.connect(master);
+ sfxGain=AC.createGain();sfxGain.gain.value=1;sfxGain.connect(master);
+ if(AC.state==='suspended'&&soundOn)AC.resume();
+ return true;
+}
+function tone(freq,dur,type,vol,delay,slideTo,dest){
+ if(!soundOn||!AC)return;const t=AC.currentTime+(delay||0);
+ const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(freq,t);
+ if(slideTo)o.frequency.exponentialRampToValueAtTime(Math.max(30,slideTo),t+dur);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);
+ g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(dest||sfxGain);o.start(t);o.stop(t+dur+.05);
+}
+function noiseHit(dur,vol,delay,filterFreq){
+ if(!soundOn||!AC)return;const t=AC.currentTime+(delay||0);
+ const len=Math.max(1,AC.sampleRate*dur),buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+ const src=AC.createBufferSource();src.buffer=buf;
+ const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=filterFreq||1200;f.Q.value=.8;
+ const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ src.connect(f);f.connect(g);g.connect(sfxGain);src.start(t);
+}
+function playStep(){
+ const th=THEMES[themeFor(currentChapter)]||THEMES[0];if(!th||!AC)return;
+ const step=musicStep%16,bar=Math.floor(musicStep/16)%4;
+ if(step===0){ // acorde de fundo (pad suave) no início de cada compasso
+   th.chords[bar].forEach(m=>tone(mf(m),th.step*15,th.wave,th.vol*.32,0,null,musicGain));
+ }
+ if(step===0||step===8)tone(mf(th.bass[bar]),th.step*3.4,'sine',th.vol*.95,0,null,musicGain); // baixo
+ if(step===4||step===12)tone(mf(th.bass[bar]+7),th.step*1.6,'sine',th.vol*.4,0,null,musicGain);
+ const mel=th.mel[step];
+ if(mel)tone(mf(mel),th.step*2.6,'triangle',th.vol*.85,0,null,musicGain); // melodia
+ if(th.tick>=1&&step%4===2)noiseHit(.03,.04+th.tick*.012,0,3200); // tique do relógio, mais presente a cada ato
+ if(th.tick>=2&&(step===0||step===8))tone(58,.18,'sine',.2,0,42,musicGain); // pulso grave
+ if(th.tick>=3&&(step===2||step===10))tone(52,.15,'sine',.17,0,40,musicGain); // 2ª batida do coração
+ if(th.tick>=3&&(step===4||step===12))tone(mf(th.bass[bar]),th.step*1.8,'sine',th.vol*.8,0,null,musicGain); // baixo dobra o ritmo
+ if(th.tick>=4&&(step===6||step===14)){tone(49,.16,'sine',.2,0,38,musicGain);tone(mf(th.mel[12]||75),th.step*2,'sawtooth',.035,0,null,musicGain)} // batida extra + corda dissonante
+ musicStep++;
+}
+/* Curva de tensão dos 15 capítulos: 5 atos de 3 capítulos, só sobe.
+   1-3 chamado/cena · 4-6 suspeitos · 7-9 Marina/mandado/ateliê ·
+   10-12 cópia/linha do tempo/fuga · 13-15 confronto/delegada/acusação. */
+function tensionFor(n){return n<=0?0:Math.min(5,Math.ceil(n/3))}
+function themeFor(n){return tensionFor(n)}
+const TENSION_LABEL=['','O chamado','Os suspeitos','O cerco fecha','A fuga','A acusação'];
+const TENSION_COR=['#e8b64c','#e8b64c','#f0a13c','#f07f2e','#ef5b2e','#e8322a'];
+function applyTension(n){
+ const t=tensionFor(n),r=document.documentElement.style;
+ r.setProperty('--tensao',(t/5).toFixed(2));
+ r.setProperty('--vinheta',(t===0?0:.14+t*.15).toFixed(2)); // bordas vermelhas crescem
+ r.setProperty('--tensaoCor',TENSION_COR[t]);
+ r.setProperty('--talkDur',(.62-t*.07).toFixed(2)+'s');   // personagem fala mais rápido
+ r.setProperty('--pulseDur',(1.9-t*.24).toFixed(2)+'s');  // pistas pulsam mais rápido
+ r.setProperty('--heartDur',(3.1-t*.42).toFixed(2)+'s');  // vinheta bate como coração
+ const m=$('tensionMeter');
+ if(m)m.textContent=t===0?'':'Tensão '+'●'.repeat(t)+'○'.repeat(5-t)+' · '+TENSION_LABEL[t];
+}
+function startMusic(chapter){
+ currentChapter=chapter;musicStep=0;
+ if(musicTimer){clearInterval(musicTimer);musicTimer=null}
+ if(!soundOn||!initAudio())return;
+ const th=THEMES[themeFor(chapter)]||THEMES[0];
+ playStep();musicTimer=setInterval(playStep,th.step*1000);
+}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
+function chapterSting(n){ // virada de capítulo: mais relógio, acorde e peso a cada ato
+ if(!soundOn||!initAudio())return;
+ const t=tensionFor(n),th=THEMES[themeFor(n)]||THEMES[0];
+ for(let i=0;i<=t;i++)noiseHit(.05,.08+t*.02,i*.22,3400); // tiques contam o ato
+ th.chords[0].forEach((m,i)=>tone(mf(m+12),1.1,'triangle',.07+t*.012,.1+i*.07));
+ tone(mf(th.bass[0]),1.2,'sine',.12+t*.02,.1);
+ if(t>=4)tone(49,.7,'sine',.26,.05,36); // baque grave: fuga/confronto
+ if(t>=5)tone(mf(75),.9,'sawtooth',.05,.18,700); // corda dissonante no ato final
+}
+let reactionTimer=null;
+function reactionTension(expr){ // a reação aperta a cena por ~1s e volta ao ato
+ const forte={raiva:3,surpreso:3,preocupado:2,triste:1,serio:1}[expr]||0;
+ if(!forte)return;
+ const app=$('app');app.classList.add('reacaoTensa');
+ clearTimeout(reactionTimer);reactionTimer=setTimeout(()=>app.classList.remove('reacaoTensa'),650+forte*180);
+ if(!soundOn||!AC)return;
+ const t=tensionFor(currentChapter);
+ tone(55,.34,'sine',.16+forte*.035+t*.012,0,38); // baque grave sob a trilha
+ if(forte>=2)tone(49,.28,'sine',.14,.24,36);     // segunda batida do coração
+ if(forte>=3){tone(mf(74),.5,'sawtooth',.04,0,620);noiseHit(.07,.06,0,2600)} // corda tensa + susto
+ if(musicGain&&AC){ // trilha abaixa um instante para a reação aparecer
+   const g=musicGain.gain,now=AC.currentTime;
+   g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);
+   g.linearRampToValueAtTime(.45,now+.06);g.linearRampToValueAtTime(.9,now+.9);
+ }
+ if(navigator.vibrate&&forte>=3)navigator.vibrate(45);
+}
+function reactionSound(expr){
+ reactionTension(expr);
+ if(!soundOn||!AC)return;
+ switch(expr){
+  case 'surpreso':tone(660,.16,'sine',.14,0,990);noiseHit(.09,.07,0,2400);break; // susto
+  case 'raiva':tone(147,.28,'sawtooth',.1,0,110);tone(156,.28,'sawtooth',.07,0,117);break; // tensão áspera
+  case 'triste':tone(392,.3,'sine',.11,0,330);tone(330,.42,'sine',.09,.18,262);break; // descendo
+  case 'sorriso':[523,659,784].forEach((f,i)=>tone(f,.22,'triangle',.09,i*.07));break; // alívio
+  case 'preocupado':tone(220,.16,'sine',.13,0);tone(208,.2,'sine',.13,.2);break; // dois pulsos
+  case 'pensativo':tone(440,.35,'triangle',.08,0);noiseHit(.03,.04,.3,3200);break; // pluck + tique
+  case 'serio':tone(98,.22,'sine',.16,0,73);break; // peso
+  default:tone(520,.09,'sine',.045,0); // neutro: toque leve
+ }
+}
+function clueSound(suspeita){
+ if(!soundOn||!AC)return;
+ if(suspeita){tone(466,.25,'triangle',.1,0,415);tone(415,.35,'triangle',.09,.16,349)} // dúvida
+ else{[784,988,1175].forEach((f,i)=>tone(f,.3,'sine',.09,i*.08))} // pista: sininho
+}
+function clearedSound(){if(!soundOn||!AC)return;[659,523].forEach((f,i)=>tone(f,.25,'triangle',.09,i*.1))}
+function badSound(){if(!soundOn||!AC)return;tone(233,.35,'sawtooth',.09,0,175);tone(220,.4,'sawtooth',.07,.12,147)}
+function successSound(){if(!soundOn||!AC)return;[523,659,784,1047].forEach((f,i)=>tone(f,.4,'triangle',.1,i*.09))}
+function endingSound(good){
+ stopMusic();if(!soundOn||!initAudio())return;
+ if(good){[57,60,64,69,72].forEach((m,i)=>tone(mf(m),1.4,'triangle',.11,i*.16));tone(mf(45),2,'sine',.15,0)}
+ else{[57,56,53,50].forEach((m,i)=>tone(mf(m),1.1,'triangle',.1,i*.34));noiseHit(.06,.1,1.5,3200)}
+}
+function updateSoundButtons(){
+ document.querySelectorAll('.soundBtn').forEach(b=>b.textContent=soundOn?'🔊':'🔇');
+ document.querySelectorAll('.soundToggle').forEach(b=>b.textContent=soundOn?'🔊 Som ligado — trilha por capítulo e sons de reação':'🔇 Som desligado — toque para ligar');
+}
+function toggleSound(){
+ soundOn=!soundOn;try{localStorage.setItem('relogio-som',soundOn?'on':'off')}catch(e){}
+ updateSoundButtons();
+ if(soundOn){if(initAudio()){if(master)master.gain.value=1;startMusic(currentChapter);reactionSound('sorriso')}}
+ else{stopMusic();if(master)master.gain.value=0}
+}
+document.addEventListener('pointerdown',()=>{if(soundOn&&initAudio()&&!musicTimer)startMusic(currentChapter)},{once:true});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)stopMusic();
+ else if(soundOn&&AC&&!musicTimer)startMusic(currentChapter);
+});
+updateSoundButtons();
+
 function setDifficulty(d){difficulty=d;document.querySelectorAll('#diffRow .pill').forEach(b=>b.classList.toggle('sel',b.dataset.diff===d));
  $('diffText').innerHTML=`<b style="color:var(--gold)">${DIFF[d].label}:</b> ${DIFF[d].desc}`}
 function updateCred(){const m=$('credMeter');if(m)m.textContent='Credibilidade '+'★'.repeat(Math.max(0,credibility))+'☆'.repeat(Math.max(0,DIFF[difficulty].cred-credibility))}
-function loseCred(reason){if(credibility>0)credibility--;updateCred();const t=$('clueToast');t.innerHTML=`<b style="color:var(--red)">Credibilidade caiu</b><br>${reason}`;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);if(navigator.vibrate)navigator.vibrate([40,40,40])}
-function clearClue(id){if(clues.has(id)&&!cleared.has(id)){cleared.add(id);updateClues()}}
+function loseCred(reason){badSound();setTimeout(()=>{if(typeof saveGame==='function')saveGame()},0);if(credibility>0)credibility--;updateCred();const t=$('clueToast');t.innerHTML=`<b style="color:var(--red)">Credibilidade caiu</b><br>${reason}`;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);if(navigator.vibrate)navigator.vibrate([40,40,40])}
+function clearClue(id){if(clues.has(id)&&!cleared.has(id)){cleared.add(id);clearedSound();updateClues()}}
 
 function val(v){return typeof v==='function'?v():v}
 function portrait(id,expr='neutro'){
  const c=chars[id],skin=val(c.skin),hair=val(c.hair),hc=val(c.hairColor),clothes=val(c.clothes),acc=val(c.accessory);
+ const fem=val(c.gender)==='feminino';
+ const look={ // identidade visual viva de cada personagem
+  jogador:{iris:'#3b2f2f',accent:'#f4c95d',detail:'uniforme'},
+  delegada:{iris:'#2f1d12',accent:'#c084fc',detail:'blazer'},
+  marina:{iris:'#5b3413',accent:'#fb7185',detail:'avental'},
+  rafael:{iris:'#1f2937',accent:'#34d399',detail:'colete'},
+  otavio:{iris:'#475569',accent:'#f59e0b',detail:'terno'},
+  clara:{iris:'#1d4ed8',accent:'#38bdf8',detail:'lenco'}
+ }[id]||{iris:'#17203a',accent:'#e8b64c',detail:'blazer'};
  const brows={
   neutro:'M82 112 L122 108 M178 108 L218 112',serio:'M82 106 L124 116 M176 116 L218 106',
   surpreso:'M84 98 Q103 88 122 98 M178 98 Q197 88 216 98',preocupado:'M84 116 L124 102 M176 102 L216 116',
@@ -247,50 +483,76 @@ function portrait(id,expr='neutro'){
   preocupado:'M128 192 Q150 180 172 192',raiva:'M126 194 Q150 178 174 194',triste:'M128 194 Q150 180 172 194',
   sorriso:'M124 180 Q150 204 176 180',pensativo:'M132 190 Q154 184 172 190'
  }[expr]||'M126 184 Q150 190 174 184';
- const eyes=expr==='surpreso'
-  ?'<circle cx="103" cy="132" r="13" fill="#fff"/><circle cx="197" cy="132" r="13" fill="#fff"/><circle cx="103" cy="134" r="5" fill="#17203a"/><circle cx="197" cy="134" r="5" fill="#17203a"/>'
+ const eye=(cx)=>expr==='surpreso'
+  ?`<circle cx="${cx}" cy="132" r="14" fill="#fff"/><circle cx="${cx}" cy="134" r="7" fill="${look.iris}"/><circle cx="${cx}" cy="134" r="3" fill="#0b1020"/><circle cx="${cx+3}" cy="130" r="2.4" fill="#fff"/>`
   :expr==='triste'
-  ?'<path d="M88 136 Q103 126 118 136 M182 136 Q197 126 212 136" stroke="#17203a" stroke-width="6" fill="none" stroke-linecap="round"/>'
-  :'<ellipse cx="103" cy="132" rx="14" ry="9" fill="#fff"/><ellipse cx="197" cy="132" rx="14" ry="9" fill="#fff"/><circle cx="103" cy="133" r="5" fill="#17203a"/><circle cx="197" cy="133" r="5" fill="#17203a"/>';
+  ?`<path d="M${cx-15} 136 Q${cx} 126 ${cx+15} 136" stroke="#17203a" stroke-width="6" fill="none" stroke-linecap="round"/>`
+  :`<ellipse cx="${cx}" cy="132" rx="15" ry="10" fill="#fff"/><circle cx="${cx}" cy="133" r="6.5" fill="${look.iris}"/><circle cx="${cx}" cy="133" r="3" fill="#0b1020"/><circle cx="${cx+2.5}" cy="130" r="2.2" fill="#fff"/><path d="M${cx-15} 128 Q${cx} 119 ${cx+15} 128" stroke="#17203a" stroke-width="4" fill="none" stroke-linecap="round"/>`;
  const hairShape={
-  curto:`<path d="M66 112 Q62 35 150 30 Q238 35 234 112 Q218 72 184 66 Q120 54 82 82 Q68 94 66 112Z" fill="${hc}"/>`,
-  longo:`<path d="M58 250 Q42 48 150 28 Q258 48 242 250 L204 250 Q222 130 202 78 Q150 52 98 78 Q78 130 96 250Z" fill="${hc}"/>`,
-  coque:`<circle cx="150" cy="28" r="34" fill="${hc}"/><path d="M68 108 Q72 38 150 36 Q228 38 232 108 Q205 66 150 64 Q95 66 68 108Z" fill="${hc}"/>`,
-  careca:`<path d="M72 92 Q92 48 150 46 Q208 48 228 92 Q190 66 150 66 Q110 66 72 92Z" fill="${hc}" opacity=".55"/>`
+  curto:`<path d="M64 116 Q56 30 150 26 Q244 30 236 116 Q226 66 188 60 Q150 44 104 62 Q72 74 64 116Z" fill="${hc}"/><path d="M84 66 Q126 38 188 52" stroke="#ffffff38" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+  longo:`<path d="M54 286 Q34 44 150 24 Q266 44 246 286 L206 286 Q226 140 204 76 Q150 48 96 76 Q74 140 94 286Z" fill="${hc}"/><path d="M76 96 Q66 190 78 262 M224 96 Q234 190 222 262" stroke="#ffffff2e" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M96 62 Q150 40 204 62" stroke="#ffffff30" stroke-width="8" fill="none" stroke-linecap="round"/>`,
+  coque:`<circle cx="150" cy="26" r="36" fill="${hc}"/><path d="M126 12 Q150 -2 176 14" stroke="#ffffff38" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M66 110 Q68 34 150 32 Q232 34 234 110 Q206 62 150 60 Q94 62 66 110Z" fill="${hc}"/><path d="M88 62 Q150 42 212 62" stroke="#ffffff30" stroke-width="8" fill="none" stroke-linecap="round"/>`,
+  careca:`<path d="M70 96 Q90 42 150 40 Q210 42 230 96 Q192 64 150 64 Q108 64 70 96Z" fill="${hc}" opacity=".5"/><path d="M96 66 Q128 48 168 54" stroke="#ffffff55" stroke-width="7" fill="none" stroke-linecap="round"/>`
  }[hair]||'';
  const accessory=
-  acc==='oculos'?'<g fill="none" stroke="#111827" stroke-width="6"><rect x="78" y="116" width="52" height="34" rx="12"/><rect x="170" y="116" width="52" height="34" rx="12"/><path d="M130 130 H170"/></g>':
-  acc==='bone'?`<path d="M62 82 Q150 18 238 82 L258 96 Q150 72 42 96Z" fill="#17203a"/><rect x="128" y="38" width="44" height="24" rx="6" fill="#e8b64c"/>`:
-  acc==='chapeu'?`<path d="M72 78 Q150 8 228 78Z" fill="#17203a"/><ellipse cx="150" cy="84" rx="112" ry="18" fill="#0d1528"/><rect x="72" y="66" width="156" height="14" fill="#e8b64c"/>`:
-  acc==='brinco'?'<circle cx="61" cy="158" r="7" fill="#e8b64c"/><circle cx="239" cy="158" r="7" fill="#e8b64c"/>':'';
- const sweat=expr==='preocupado'||expr==='surpreso'?'<path d="M238 96 Q252 120 238 132 Q224 120 238 96Z" fill="#7dd3fc"/>':'';
- const blush=expr==='sorriso'?'<ellipse cx="82" cy="164" rx="18" ry="9" fill="#ff9aa5" opacity=".55"/><ellipse cx="218" cy="164" rx="18" ry="9" fill="#ff9aa5" opacity=".55"/>':'';
+  acc==='oculos'?'<g fill="#ffffff14" stroke="#111827" stroke-width="6"><rect x="76" y="114" width="54" height="36" rx="13"/><rect x="170" y="114" width="54" height="36" rx="13"/><path d="M130 128 H170" fill="none"/></g>':
+  acc==='bone'?`<path d="M60 84 Q150 14 240 84 L264 100 Q150 72 36 100Z" fill="#17203a"/><path d="M60 84 Q150 14 240 84" fill="none" stroke="${look.accent}" stroke-width="6"/><rect x="126" y="34" width="48" height="26" rx="7" fill="#e8b64c"/><path d="M150 40 l4 8 9 1 -7 6 2 9 -8-5 -8 5 2-9 -7-6 9-1Z" fill="#7c5510"/>`:
+  acc==='chapeu'?`<path d="M70 80 Q150 4 230 80Z" fill="#17203a"/><ellipse cx="150" cy="86" rx="116" ry="19" fill="#0d1528"/><rect x="70" y="64" width="160" height="15" fill="#e8b64c"/>`:
+  acc==='brinco'?'<circle cx="59" cy="160" r="8" fill="#e8b64c"/><circle cx="59" cy="160" r="3" fill="#fff7d6"/><circle cx="241" cy="160" r="8" fill="#e8b64c"/><circle cx="241" cy="160" r="3" fill="#fff7d6"/>':
+  acc==='barba'?`<path d="M76 148 Q80 242 150 250 Q220 242 224 148 Q216 216 182 228 Q150 238 118 228 Q84 216 76 148Z" fill="${hc}" opacity=".94"/><path d="M104 224 Q150 242 196 224" stroke="#ffffff26" stroke-width="7" fill="none" stroke-linecap="round"/>`:'';
+ const sweat=expr==='preocupado'||expr==='surpreso'?'<path d="M240 92 Q256 118 240 132 Q224 118 240 92Z" fill="#7dd3fc"/><path d="M60 92 Q46 118 60 132 Q74 118 60 92Z" fill="#7dd3fc" opacity=".8"/>':'';
+ const vein=expr==='raiva'?'<path d="M226 84 l10 10 M236 84 l-10 10" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>':'';
+ const lashes=fem?'<path d="M80 124 L68 114 M90 120 L82 108 M220 124 L232 114 M210 120 L218 108" stroke="#17203a" stroke-width="5" stroke-linecap="round"/>':'';
+ const torso=fem?'M52 430 Q58 300 114 258 L150 282 L186 258 Q242 300 248 430Z':'M30 430 Q40 288 110 254 L150 280 L190 254 Q260 288 270 430Z';
+ const blush=expr==='sorriso'||fem?`<ellipse cx="80" cy="164" rx="19" ry="10" fill="#ff8fa3" opacity="${expr==='sorriso'?.65:.32}"/><ellipse cx="220" cy="164" rx="19" ry="10" fill="#ff8fa3" opacity="${expr==='sorriso'?.65:.32}"/>`:'';
+ const lips=fem?`<path d="M128 182 Q150 172 172 182 Q150 196 128 182Z" fill="#d94f70" opacity=".85"/>`:'';
+ const outfit={
+  uniforme:`<path d="M104 262 L150 338 L196 262 L214 276 L150 386 L86 276Z" fill="#00000030"/><path d="M126 252 L150 286 L174 252 L196 262 L150 338 L104 262Z" fill="#f8fafc"/><path d="M142 282 h16 l6 92 h-28Z" fill="#17203a"/><rect x="52" y="300" width="52" height="16" rx="8" fill="${look.accent}" transform="rotate(18 78 308)"/><rect x="196" y="300" width="52" height="16" rx="8" fill="${look.accent}" transform="rotate(-18 222 308)"/><rect x="66" y="356" width="46" height="34" rx="6" fill="#0000002b"/><rect x="188" y="356" width="46" height="34" rx="6" fill="#0000002b"/><circle cx="150" cy="392" r="6" fill="${look.accent}"/><rect x="216" y="316" width="20" height="42" rx="6" fill="#111827"/><circle cx="226" cy="328" r="5" fill="#38bdf8"/><path d="M226 316 v-22" stroke="#111827" stroke-width="5" stroke-linecap="round"/>`,
+  blazer:`<path d="M104 262 L150 340 L196 262 L216 278 L150 392 L84 278Z" fill="#00000030"/><path d="M124 252 L150 288 L176 252 L196 262 L150 340 L104 262Z" fill="#fdf4ff"/><path d="M122 286 Q150 308 178 286" stroke="${look.accent}" stroke-width="6" fill="none"/><circle cx="150" cy="302" r="8" fill="${look.accent}"/><circle cx="150" cy="378" r="6" fill="${look.accent}"/>`,
+  avental:`<path d="M112 262 L150 292 L188 262 L202 430 L98 430Z" fill="#f1e3cf"/><path d="M112 262 L98 430 M188 262 L202 430" stroke="#c9a876" stroke-width="7"/><rect x="122" y="356" width="56" height="42" rx="8" fill="#e2cda9"/><circle cx="128" cy="322" r="10" fill="#2563eb"/><circle cx="172" cy="338" r="8" fill="#dc2626"/><circle cx="150" cy="316" r="6" fill="#f59e0b"/><path d="M176 356 l18-34" stroke="#7c4a21" stroke-width="7" stroke-linecap="round"/><path d="M194 322 l6-14 6 12Z" fill="#2563eb"/>`,
+  colete:`<path d="M96 266 L150 300 L204 266 L222 430 L78 430Z" fill="#111827"/><path d="M96 266 L78 430 M204 266 L222 430" stroke="${look.accent}" stroke-width="10"/><rect x="104" y="330" width="92" height="18" rx="9" fill="${look.accent}"/><text x="150" y="344" text-anchor="middle" font-size="13" font-weight="900" fill="#052e22">SEGURANÇA</text><rect x="196" y="282" width="20" height="42" rx="6" fill="#111827"/><circle cx="206" cy="294" r="5" fill="#34d399"/>`,
+  terno:`<path d="M102 262 L150 342 L198 262 L218 280 L150 394 L82 280Z" fill="#00000030"/><path d="M124 252 L150 288 L176 252 L198 262 L150 342 L102 262Z" fill="#fff7ed"/><path d="M142 282 h16 l7 96 h-30Z" fill="#991b1b"/><rect x="196" y="330" width="34" height="20" rx="4" fill="#f8fafc" transform="rotate(-8 213 340)"/><circle cx="150" cy="392" r="6" fill="${look.accent}"/>`,
+  lenco:`<path d="M108 258 Q150 292 192 258 L204 300 Q150 332 96 300Z" fill="${look.accent}"/><path d="M176 292 l22 58 -34 8 -8-54Z" fill="#0284c7"/><circle cx="150" cy="282" r="9" fill="#e0f2fe"/><path d="M104 262 L150 340 L196 262 L214 278 L150 386 L86 278Z" fill="#00000022"/>`
+ }[look.detail];
+ const badge=c.badge?`<g><circle cx="${fem?202:210}" cy="336" r="21" fill="#f4c95d" stroke="#b97f16" stroke-width="4"/><path d="M${fem?202:210} 321 l5 10 11 1 -8 7 2 11 -10-6 -10 6 2-11 -8-7 11-1Z" fill="#7c5510"/></g>`:'';
  return `<svg viewBox="0 0 300 430" role="img" aria-label="${val(c.name)} ${expr}">
-  <path d="M38 430 Q48 292 112 258 L150 282 L188 258 Q252 292 262 430Z" fill="${clothes}"/>
-  <path d="M112 258 L150 330 L188 258 L168 246 L150 274 L132 246Z" fill="#f5f1e8"/>
-  <path d="M132 246 L150 274 L168 246 L188 258 L150 330 L112 258Z" fill="#00000022"/>
-  ${c.badge?'<circle cx="205" cy="330" r="20" fill="#e8b64c"/><path d="M205 316 L211 328 L224 329 L214 337 L217 350 L205 343 L193 350 L196 337 L186 329 L199 328Z" fill="#7c5510"/>':''}
-  <rect x="128" y="214" width="44" height="58" rx="18" fill="${skin}"/>
-  <ellipse cx="62" cy="142" rx="18" ry="28" fill="${skin}"/><ellipse cx="238" cy="142" rx="18" ry="28" fill="${skin}"/>
-  <ellipse cx="150" cy="138" rx="88" ry="104" fill="${skin}"/>
-  ${hairShape}${eyes}
-  <path d="${brows}" stroke="#2b211c" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <path d="M150 140 Q142 164 152 170" stroke="#00000033" stroke-width="5" fill="none" stroke-linecap="round"/>
-  ${blush}<path d="${mouth}" stroke="#7c3434" stroke-width="7" fill="${expr==='surpreso'?'#7c3434':'none'}" stroke-linecap="round"/>
-  ${accessory}${sweat}</svg>`;
+  <ellipse cx="150" cy="424" rx="112" ry="14" fill="#000" opacity=".28"/>
+  <path d="${torso}" fill="${clothes}"/>
+  <path d="${torso}" fill="none" stroke="${look.accent}" stroke-width="5" opacity=".55"/>
+  <path d="M52 430 Q66 330 96 286 L112 430Z M248 430 Q234 330 204 286 L188 430Z" fill="#ffffff14"/>
+  ${outfit}${badge}
+  <rect x="${fem?134:126}" y="208" width="${fem?32:48}" height="64" rx="16" fill="${skin}"/>
+  <path d="M${fem?134:126} 226 Q150 246 ${fem?166:174} 226 L${fem?166:174} 252 Q150 266 ${fem?134:126} 252Z" fill="#00000024"/>
+  <ellipse cx="${fem?66:60}" cy="142" rx="17" ry="29" fill="${skin}"/><ellipse cx="${fem?234:240}" cy="142" rx="17" ry="29" fill="${skin}"/>
+  <ellipse cx="${fem?66:60}" cy="142" rx="8" ry="16" fill="#0000001c"/><ellipse cx="${fem?234:240}" cy="142" rx="8" ry="16" fill="#0000001c"/>
+  <ellipse cx="150" cy="138" rx="${fem?81:89}" ry="105" fill="${skin}"/>
+  <ellipse cx="118" cy="96" rx="42" ry="52" fill="#ffffff2b"/>
+  <path d="M${fem?214:222} 70 Q238 138 ${fem?214:222} 208 Q232 138 ${fem?214:222} 70Z" fill="#00000014"/>
+  ${hairShape}${eye(103)}${eye(197)}
+  <path d="${brows}" stroke="#2b211c" stroke-width="${fem?5:7}" fill="none" stroke-linecap="round"/>
+  <path d="M150 140 Q140 164 153 171 Q146 176 140 172" stroke="#00000038" stroke-width="5" fill="none" stroke-linecap="round"/>
+  ${blush}${lashes}${lips}<path d="${mouth}" stroke="${fem?'#a83a52':'#7c3434'}" stroke-width="${fem?7:7}" fill="${expr==='surpreso'?'#7c3434':'none'}" stroke-linecap="round"/>
+  ${accessory}${sweat}${vein}</svg>`;
 }
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
 function optionGroup(el,items,key,render){
- el.innerHTML='';items.forEach(item=>{const b=document.createElement('button');b.type='button';b.className=render.className;if(render.style)b.style.setProperty('--c',item.value);b.textContent=render.label?item.label:'';b.setAttribute('aria-label',item.label);if(player[key]===item.value)b.classList.add('sel');b.onclick=()=>{player[key]=item.value;refreshEditor()};el.appendChild(b)});
+ el.innerHTML='';items.forEach(item=>{const b=document.createElement('button');b.type='button';b.className=render.className;if(render.style)b.style.setProperty('--c',item.value);b.textContent=render.label?item.label:'';b.setAttribute('aria-label',item.label);if(player[key]===item.value)b.classList.add('sel');b.onclick=()=>{player[key]=item.value;if(render.onPick)render.onPick(item.value);refreshEditor()};el.appendChild(b)});
 }
 function refreshEditor(){
  player.name=$('playerName').value.trim()||'Alex Ribeiro';
  $('preview').innerHTML=portrait('jogador','serio');
+ const hero=$('heroChars');if(hero)hero.innerHTML=`<div class="hc side">${portrait('marina','preocupado')}</div><div class="hc">${portrait('jogador','serio')}</div><div class="hc side">${portrait('delegada','neutro')}</div>`;
+ optionGroup($('genderOpts'),[{label:'♂ Masculino',value:'masculino'},{label:'♀ Feminino',value:'feminino'}],'gender',{className:'pill',label:true,onPick:g=>{
+   if(g==='feminino'){if(player.hair==='careca')player.hair='longo';if(player.accessory==='barba')player.accessory='brinco'}
+   else{if(player.hair==='coque')player.hair='curto';if(player.accessory==='brinco')player.accessory='nenhum'}
+ }});
  optionGroup($('skinOpts'),[{label:'Pele clara',value:'#f0c49c'},{label:'Pele média',value:'#c98d64'},{label:'Pele morena',value:'#8d5a3b'},{label:'Pele escura',value:'#5d3825'}],'skin',{className:'swatch'});
  optionGroup($('hairOpts'),[{label:'Curto',value:'curto'},{label:'Longo',value:'longo'},{label:'Coque',value:'coque'},{label:'Careca',value:'careca'}],'hair',{className:'pill',label:true});
  optionGroup($('hairColorOpts'),[{label:'Preto',value:'#171717'},{label:'Castanho',value:'#5b3520'},{label:'Loiro',value:'#c99a4a'},{label:'Grisalho',value:'#9ca3af'}],'hairColor',{className:'swatch'});
  optionGroup($('uniformOpts'),[{label:'Azul policial',value:'#1d3557'},{label:'Preto',value:'#20242c'},{label:'Verde',value:'#24423a'},{label:'Vinho',value:'#5b2333'}],'uniform',{className:'swatch'});
- optionGroup($('accessoryOpts'),[{label:'Nenhum',value:'nenhum'},{label:'Óculos',value:'oculos'},{label:'Boné',value:'bone'},{label:'Chapéu',value:'chapeu'}],'accessory',{className:'pill',label:true});
+ optionGroup($('accessoryOpts'),player.gender==='feminino'
+  ?[{label:'Nenhum',value:'nenhum'},{label:'Óculos',value:'oculos'},{label:'Brincos',value:'brinco'},{label:'Boné',value:'bone'},{label:'Chapéu',value:'chapeu'}]
+  :[{label:'Nenhum',value:'nenhum'},{label:'Óculos',value:'oculos'},{label:'Barba',value:'barba'},{label:'Boné',value:'bone'},{label:'Chapéu',value:'chapeu'}],'accessory',{className:'pill',label:true});
 }
 $('playerName').addEventListener('input',refreshEditor);refreshEditor();
 
@@ -304,16 +566,17 @@ function script(){return[
  chapter(1,'Capítulo 1 · O chamado','delegacia'),
  say('delegada','serio','{nome}, acorde. Às 23h47, o curador da Galeria Aurora foi encontrado sem vida. A pintura mais valiosa do acervo desapareceu.',['delegada','jogador']),
  say('jogador','surpreso','Sem arrombamento? E ninguém viu nada?', ['jogador','delegada']),
- say('delegada','preocupado','Nada. Três pessoas estavam no prédio: Marina, a restauradora; Rafael, o segurança; e Otávio, um colecionador endividado.',['delegada','jogador']),
+ say('delegada','preocupado','Nada. Três pessoas estavam no prédio: Marina, a restauradora; Rafael, o segurança; e Otávio, um colecionador endividado. Clara, da recepção, encontrou o corpo.',['delegada','jogador']),
  choice('Como você começa?',[
   {label:'“Vou observar as reações de cada um.”',trust:1,reply:[say('delegada','sorriso','Boa. Às vezes o rosto entrega antes da boca.',['delegada','jogador'])]},
   {label:'“Primeiro, a cena do crime. Sem tocar em nada.”',trust:1,reply:[say('delegada','neutro','Procedimento correto. A galeria está isolada.',['delegada','jogador'])]},
   {label:'“Um deles já está mentindo. Eu sinto.”',cred:-1,reply:[say('delegada','raiva','Sentimento não prende ninguém, {nome}. Traga provas — e cuidado: acusar sem prova derruba sua credibilidade.',['delegada','jogador'])]}
  ],['jogador','delegada']),
- chapter(2,'Capítulo 2 · A galeria','galeria'),
+ chapter(2,'Capítulo 2 · A cena do crime','galeria'),
  say('clara','triste','Eu encontrei o senhor Heitor perto da moldura vazia. O relógio tinha caído... ele marcava 23h47.',['clara','jogador']),
- say('jogador','pensativo','Clara, fique aqui. Vou examinar a sala com calma.',['jogador','clara']),
- {t:'investigate'},
+ say('jogador','pensativo','Clara, fique aqui. Vou examinar a sala com calma, pista por pista.',['jogador','clara']),
+ {t:'investigate',scene:'galeria'},
+ chapter(3,'Capítulo 3 · O que a cena prova','galeria'),
  deduce('Antes de interrogar: o que a cena prova até agora?',[
    {label:'Um ladrão de fora arrombou a galeria.',correct:false},
    {label:'Alguém de dentro, com chave e acesso às câmeras.',correct:true},
@@ -321,68 +584,225 @@ function script(){return[
   'Pense na porta intacta e na câmera desligada por dentro.',
   'Porta sem arrombamento + câmera desligada = alguém de dentro, com chave reserva e conhecimento da rotina. Guarde isso: nem toda pista vistosa é a pista certa.'),
  say('jogador','serio','Sem arrombamento, câmera desligada e tinta fresca. Isso não foi um roubo comum. Foi planejado por alguém de dentro. Mas há pistas chamativas demais... vou confirmar cada uma antes de acusar.',['jogador']),
- chapter(3,'Capítulo 3 · Os suspeitos','interrogatorio'),
  say('delegada','serio','Regra do interrogatório, {nome}: você tem poucas perguntas com cada suspeito antes de eles chamarem um advogado. Escolha bem. Acusar sem prova custa credibilidade — e pista suspeita precisa ser confirmada.',['delegada','jogador']),
+ chapter(4,'Capítulo 4 · Rafael, o segurança','interrogatorio'),
  interrogate('rafael','Eu faço a ronda de hora em hora. Às 23h40, estava tudo normal. Depois, a câmera apagou.',[
   {id:'raf-camera',label:'“Quem sabia desligar as câmeras?”',clue:'camera',reply:[say('rafael','surpreso','Eu... e a Marina. Ela pediu acesso ao sistema semana passada para “proteger as obras da luz”.',['rafael','jogador'])]},
   {id:'raf-posto',label:'“Você saiu do posto?”',trust:1,reply:[say('rafael','triste','Saí por quatro minutos para pegar água. Foi meu erro, mas eu não matei ninguém.',['rafael','jogador'])]},
   {id:'raf-luva',label:'“E a sua luva perto da porta?”',clear:'luva',reply:[say('rafael','neutro','Perdi na ronda das 22h, antes do crime. A Clara viu e me avisou. Pode confirmar com ela.',['rafael','jogador']),say('jogador','pensativo','Luva explicada: pista falsa descartada. Bom que perguntei antes de acusar.',['jogador','rafael'])]},
   {id:'raf-acusar',label:'“Você desligou a câmera e matou Heitor!”',cred:-1,close:true,reply:[say('rafael','raiva','Sem prova, investigador? Então falo só com meu advogado.',['rafael','jogador'])]}
  ]),
+ chapter(5,'Capítulo 5 · Otávio, o colecionador','interrogatorio'),
  interrogate('otavio','Sim, devo dinheiro. Não, não roubei a pintura. Estava num leilão com duzentas testemunhas!',[
   {id:'ota-alibi',label:'Verificar o álibi com calma.',clue:'divida',trust:1,reply:[say('jogador','neutro','O leilão confirma: Otávio aparece nas imagens às 23h47. Ele não estava na galeria.',['jogador','otavio']),say('otavio','sorriso','Finalmente alguém com bom senso.',['otavio','jogador'])]},
   {id:'ota-bilhete',label:'“E o bilhete “você vai pagar”?”',clear:'bilhete',reply:[say('otavio','preocupado','Escrevi para o Heitor semana passada... sobre a dívida que ELE tinha comigo. “Você vai pagar o que me deve.” Não era ameaça de morte.',['otavio','jogador']),say('jogador','pensativo','Bilhete explicado: era cobrança, não ameaça. Pista falsa descartada.',['jogador','otavio'])]},
   {id:'ota-divida',label:'Pressionar sobre a dívida.',reply:[say('otavio','raiva','Dever não é matar. E meu advogado vai adorar essa conversa.',['otavio','jogador'])]},
   {id:'ota-acusar',label:'“Você roubou a pintura para pagar a dívida!”',cred:-1,close:true,reply:[say('otavio','raiva','Acusação sem prova? Nos vemos no tribunal, investigador.',['otavio','jogador'])]}
  ]),
+ chapter(6,'Capítulo 6 · Clara, a recepcionista','interrogatorio'),
  interrogate('clara','Eu só trabalho na recepção... mas naquela noite vi mais do que contei.',[
   {id:'cla-corredor',label:'“O que você viu no corredor?”',clue:'chave',reply:[say('clara','preocupado','Às 23h35, alguém de casaco vermelho entrou pela porta dos fundos com chave. Não vi o rosto... mas o casaco eu reconheceria.',['clara','jogador'])]},
   {id:'cla-perfume',label:'“E o perfume doce no corredor?”',clear:'perfume',reply:[say('clara','sorriso','É o meu! Passei perfume antes de sair, às 23h. Desculpa a confusão.',['clara','jogador']),say('jogador','pensativo','Perfume explicado: pista falsa descartada.',['jogador','clara'])]},
   {id:'cla-luva',label:'“Você viu a luva do Rafael?”',clear:'luva',reply:[say('clara','neutro','Vi ele perder na ronda das 22h e avisei. Isso foi bem antes do crime.',['clara','jogador'])]},
   {id:'cla-medo',label:'“Você está escondendo algo?”',cred:-1,close:true,reply:[say('clara','triste','Eu... só estou com medo. Não vou falar mais nada.',['clara','jogador'])]}
  ]),
+ chapter(7,'Capítulo 7 · Marina, a restauradora','interrogatorio'),
  interrogate('marina','Eu restaurei aquela pintura por meses. Por que destruiria meu próprio trabalho?',[
   {id:'mar-tinta',label:'“Por que há tinta azul fresca na moldura?”',clue:'tinta',reply:[say('marina','surpreso','Eu... toquei na moldura ontem. A tinta devia estar seca.',['marina','jogador']),say('jogador','pensativo','Devia. Mas não estava.',['jogador','marina'])]},
   {id:'mar-onde',label:'“Onde você estava às 23h47?”',reply:[say('marina','preocupado','No ateliê, sozinha. Trabalhando até tarde, como sempre.',['marina','jogador'])]},
   {id:'mar-casaco',label:'“Seu casaco vermelho... posso ver?”',clue:'fibra',reply:[say('marina','surpreso','Meu casaco? Ele está... no ateliê. Por quê?',['marina','jogador']),say('jogador','serio','Porque uma fibra vermelha igual à dele ficou presa na moldura.',['jogador','marina'])]},
   {id:'mar-acusar',label:'“Foi você, Marina!”',cred:-1,close:true,reply:[say('marina','raiva','Prove. Até lá, falo só com meu advogado.',['marina','jogador'])]}
  ]),
- deduce('A delegada só consegue um mandado. Qual pista justifica revistar o ateliê?',[
+ chapter(8,'Capítulo 8 · O mandado','delegacia'),
+ say('delegada','preocupado','O juiz só concede um mandado, {nome}. Preciso da pista certa, não da mais chamativa.',['delegada','jogador']),
+ deduce('Qual pista justifica revistar o ateliê?',[
   {label:'A luva de Rafael e o bilhete de Otávio.',correct:false},
   {label:'A tinta azul fresca, a fibra vermelha e o acesso às câmeras.',correct:true},
   {label:'O perfume no corredor e a dívida de Otávio.',correct:false}],
  'Separe pista confirmada de pista chamativa: o que liga uma pessoa à moldura e ao sistema?',
  'Tinta azul de restauração + fibra do casaco vermelho + acesso às câmeras apontam para a restauradora. Luva, bilhete e perfume têm explicação simples — eram pistas falsas.'),
- chapter(4,'Capítulo 4 · O ateliê','atelie'),
- say('delegada','serio','Consegui mandado para o ateliê. Se houver uma cópia da pintura, ela estará aqui.',['delegada','jogador']),
- say('jogador','pensativo','Atrás das telas antigas... uma pintura embrulhada. E um recibo de solvente e pigmento azul.',['jogador','delegada']),
+ say('delegada','sorriso','Mandado concedido. Vamos ao ateliê antes que ela suma com as provas.',['delegada','jogador']),
+ chapter(9,'Capítulo 9 · O ateliê','atelie'),
+ say('jogador','pensativo','Cheira a solvente e tinta fresca. Toque nas pistas espalhadas pelo ateliê.',['jogador']),
+ {t:'investigate',scene:'atelie'},
+ chapter(10,'Capítulo 10 · A cópia perfeita','atelie'),
+ say('jogador','surpreso','Atrás das telas antigas... uma pintura embrulhada. E um recibo de solvente e pigmento azul.',['jogador','delegada']),
  clue('copia'),clue('recibo'),
  say('delegada','surpreso','É uma cópia perfeita. Ela ia trocar a original e vender a verdadeira sem ninguém perceber.',['delegada','jogador']),
- say('jogador','serio','Mas Heitor descobriu naquela noite. Houve luta, o relógio caiu às 23h47... e ela fugiu com a original.',['jogador','delegada']),
- chapter(5,'Capítulo 5 · A acusação','galeria'),
+ choice('O que você faz com a cópia?',[
+  {label:'Fotografar, lacrar e registrar tudo.',trust:1,reply:[say('delegada','sorriso','Prova preservada. É assim que se fecha um caso.',['delegada','jogador'])]},
+  {label:'Levar direto para confrontar Marina.',reply:[say('delegada','preocupado','Cuidado: prova sem registro pode ser contestada no tribunal.',['delegada','jogador'])]}
+ ],['jogador','delegada']),
+ chapter(11,'Capítulo 11 · A linha do tempo','delegacia'),
+ say('delegada','serio','Antes do confronto, monte a noite na ordem certa. O tribunal vai perguntar.',['delegada','jogador']),
+ deduce('Qual é a sequência da noite do crime?',[
+  {label:'23h47 luta → 23h35 casaco vermelho → 23h41 câmera desligada.',correct:false},
+  {label:'23h35 casaco vermelho entra → 23h41 câmera desligada → 23h47 luta e relógio cai.',correct:true},
+  {label:'23h41 câmera desligada → 23h47 casaco entra → 23h35 luta.',correct:false}],
+ 'Comece pelo que Clara viu no corredor, depois a câmera, por último o relógio.',
+ '23h35: casaco vermelho entra com chave. 23h41: câmera desligada por dentro. 23h47: Heitor surpreende a troca, há luta e o relógio cai. A linha do tempo fecha.'),
+ say('jogador','serio','Heitor descobriu a troca naquela noite. Houve luta... e ela fugiu com a original.',['jogador','delegada']),
+ chapter(12,'Capítulo 12 · A fuga','rua'),
+ say('rafael','surpreso','Investigador! A Marina acabou de sair pelos fundos com uma mala grande, rumo à estação!',['rafael','jogador']),
+ choice('Marina está fugindo. E agora?',[
+  {label:'Correr atrás e bloquear a saída.',trust:1,reply:[say('jogador','serio','Marina! Parada! A galeria inteira já sabe da cópia.',['jogador','marina']),say('marina','surpreso','Você... achou a cópia?', ['marina','jogador'])]},
+  {label:'Chamar reforço e cercar a rua.',trust:1,reply:[say('delegada','serio','Viaturas a caminho. Ela não sai desta rua, {nome}.',['delegada','jogador']),say('marina','preocupado','Eu só queria ir embora...',['marina','jogador'])]},
+  {label:'Gritar que ela é a assassina para a rua ouvir.',cred:-1,reply:[say('marina','raiva','Você não prova nada! E todo mundo ouviu você me acusar sem prova.',['marina','jogador']),say('delegada','raiva','{nome}... isso pode custar o caso no tribunal.',['delegada','jogador'])]}
+ ],['jogador','rafael']),
+ chapter(13,'Capítulo 13 · O confronto','galeria'),
  say('marina','raiva','Vocês não têm nada contra mim. Nada!',['marina','jogador']),
- say('jogador','serio','Tenho o caderno cheio, Marina. Agora vou apresentar a acusação diante da delegada.',['jogador','marina']),
+ say('jogador','serio','Tenho tinta fresca, fibra do seu casaco, acesso às câmeras, uma cópia escondida e um recibo. Quer mesmo continuar?',['jogador','marina']),
+ say('marina','triste','Eu só ia trocar o quadro... o Heitor não devia estar lá. Ele agarrou meu braço, a gente caiu... eu entrei em pânico.',['marina','jogador']),
+ choice('Como você responde?',[
+  {label:'“Conte tudo à delegada. A verdade ajuda você.”',trust:1,reply:[say('marina','triste','Tá bom... eu conto. Mas quero meu advogado presente.',['marina','jogador'])]},
+  {label:'“Você vai pagar por tudo, Marina.”',reply:[say('marina','raiva','Então não falo mais nada. Advogado. Agora.',['marina','jogador'])]}
+ ],['jogador','marina']),
+ chapter(14,'Capítulo 14 · Diante da delegada','delegacia'),
+ say('delegada','serio','Última revisão, {nome}: culpado, prova decisiva, motivo e como entrou. Pista falsa na acusação derruba o caso — reveja o caderno se precisar.',['delegada','jogador']),
+ say('jogador','pensativo','Luva, bilhete e perfume tinham explicação. O resto aponta para uma pessoa só.',['jogador','delegada']),
+ chapter(15,'Capítulo 15 · A acusação final','galeria'),
+ say('jogador','serio','Agora vou apresentar a acusação completa.',['jogador','marina']),
  {t:'final'}
 ]}
+
 function startGame(){
- refreshEditor();queue=script();stepIndex=0;clues=new Set();cleared=new Set();asked=new Set();trust=0;deductions=0;credibility=DIFF[difficulty].cred;flags={};examined=new Set();updateClues();updateCred();show('game');runStep();
+ initAudio();lastReaction='';refreshEditor();queue=script();stepIndex=0;clues=new Set();cleared=new Set();asked=new Set();trust=0;deductions=0;credibility=DIFF[difficulty].cred;flags={};examined=new Set();updateClues();updateCred();show('game');runStep();
 }
+/* ===== Salvar progresso + Continuar (automático, no aparelho) ===== */
+const SAVE_KEY='relogio-meia-noite-progresso-v1';
+function saveGame(){
+ try{
+  if(!queue.length||stepIndex>=queue.length)return;
+  const q=queue.map(st=>st.t==='resumeInterrogate'?{t:st.t,refIndex:queue.indexOf(st.ref)}:st);
+  localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,savedAt:Date.now(),player,difficulty,stepIndex,queue:q,
+   clues:[...clues],cleared:[...cleared],asked:[...asked],examined:[...examined],
+   trust,credibility,deductions,questionsLeft}));
+  refreshContinue();
+ }catch(e){}
+}
+function loadSave(){try{const raw=localStorage.getItem(SAVE_KEY);return raw?JSON.parse(raw):null}catch(e){return null}}
+function clearSave(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}refreshContinue()}
+function saveChapterLabel(sv){
+ let label='Capítulo 1';
+ (sv.queue||[]).slice(0,(sv.stepIndex||0)+1).forEach(st=>{if(st.t==='chapter')label=st.title});
+ return label;
+}
+function refreshContinue(){
+ const btn=$('continueBtn'),del=$('deleteSaveBtn'),create=$('createBtn');if(!btn)return;
+ const sv=loadSave();
+ if(sv&&sv.queue&&sv.stepIndex<sv.queue.length){
+  btn.style.display='block';if(del)del.style.display='block';
+  const when=sv.savedAt?new Date(sv.savedAt).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+  btn.innerHTML='▶ Continuar de onde parei<small style="display:block;font-weight:700;opacity:.75;margin-top:3px">'+saveChapterLabel(sv)+(when?' · salvo em '+when:'')+'</small>';
+  if(create)create.textContent='Novo jogo · criar investigador';
+ }else{
+  btn.style.display='none';if(del)del.style.display='none';
+  if(create)create.textContent='Criar meu investigador';
+ }
+}
+function continueGame(){
+ const sv=loadSave();if(!sv)return;
+ Object.assign(player,sv.player||{});
+ difficulty=sv.difficulty||'medio';setDifficulty(difficulty);
+ $('playerName').value=player.name;refreshEditor();
+ queue=(sv.queue||[]).map(st=>st.t==='resumeInterrogate'?{t:st.t,ref:null,refIndex:st.refIndex}:st);
+ queue.forEach(st=>{if(st.t==='resumeInterrogate')st.ref=queue[st.refIndex]});
+ stepIndex=sv.stepIndex||0;clues=new Set(sv.clues||[]);cleared=new Set(sv.cleared||[]);
+ asked=new Set(sv.asked||[]);examined=new Set(sv.examined||[]);
+ trust=sv.trust||0;credibility=sv.credibility!=null?sv.credibility:DIFF[difficulty].cred;
+ deductions=sv.deductions||0;questionsLeft=sv.questionsLeft!=null?sv.questionsLeft:DIFF[difficulty].questions;
+ lastReaction='';updateClues();updateCred();
+ let chap=null;queue.slice(0,stepIndex+1).forEach(st=>{if(st.t==='chapter')chap=st});
+ if(chap){$('chapterLabel').textContent=chap.title;$('progressBar').style.width=Math.round(chap.n/15*100)+'%';setDecor(chap.bg);currentChapter=chap.n;applyTension(chap.n)}
+ show('game');initAudio();if(soundOn)startMusic(currentChapter);runStep();
+}
+function deleteSave(){if(confirm('Apagar o progresso salvo e começar do zero?'))clearSave()}
+window.addEventListener('beforeunload',saveGame);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});
 function setActors(ids,active,expr){
+ const rk=active+':'+expr;if(rk!==lastReaction){lastReaction=rk;reactionSound(expr)}
  currentActors=ids||[active];
  $('actors').innerHTML=currentActors.map(id=>`<div class="actor ${id===active?'speaking react':'dim'}" id="actor-${id}">${portrait(id,id===active?expr:'neutro')}</div>`).join('');
 }
+function bgArt(bg){
+ const floor=(c1,c2)=>`<rect y="470" width="560" height="230" fill="${c1}"/><path d="M0 470 L560 470 L560 700 L0 700Z" fill="${c2}" opacity=".55"/><path d="M60 700 L210 470 M280 700 L300 470 M500 700 L390 470" stroke="#ffffff14" stroke-width="6"/>`;
+ const painting=(x,y,w,h,c1,c2,c3)=>`<g><rect x="${x-8}" y="${y-8}" width="${w+16}" height="${h+16}" rx="6" fill="#b98a3e"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c1}"/><circle cx="${x+w*.68}" cy="${y+h*.3}" r="${w*.17}" fill="${c2}"/><path d="M${x} ${y+h} L${x+w*.38} ${y+h*.45} L${x+w*.62} ${y+h*.72} L${x+w*.82} ${y+h*.5} L${x+w} ${y+h}Z" fill="${c3}"/></g>`;
+ const win=(x,y,w,h)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#0f2a52" stroke="#dbeafe" stroke-width="7"/><circle cx="${x+w*.72}" cy="${y+42}" r="22" fill="#fef3c7"/><path d="M${x+w/2} ${y} V${y+h} M${x} ${y+h/2} H${x+w}" stroke="#dbeafe" stroke-width="5"/><circle cx="${x+28}" cy="${y+34}" r="3" fill="#fff"/><circle cx="${x+52}" cy="${y+78}" r="2.5" fill="#fff"/><circle cx="${x+w-30}" cy="${y+96}" r="3" fill="#fff"/></g>`;
+ const scenes={
+ delegacia:`<rect width="560" height="700" fill="#155e75"/><rect width="560" height="470" fill="#0e7490"/><rect y="440" width="560" height="30" fill="#164e63"/>${floor('#334155','#0f172a')}${win(392,92,132,190)}
+  <g><circle cx="104" cy="150" r="58" fill="#f4c95d"/><circle cx="104" cy="150" r="46" fill="#1d4ed8"/><path d="M104 116 l10 22 24 3 -18 16 5 24 -21-13 -21 13 5-24 -18-16 24-3Z" fill="#fde68a"/></g>
+  <g><rect x="196" y="96" width="168" height="196" rx="10" fill="#7c2d12"/><rect x="208" y="108" width="144" height="172" fill="#fef3c7"/><rect x="222" y="124" width="48" height="58" fill="#fda4af"/><rect x="292" y="124" width="48" height="58" fill="#93c5fd"/><rect x="252" y="208" width="52" height="58" fill="#86efac"/><path d="M246 182 L316 182 L278 208 L246 182 M316 182 L278 266" stroke="#dc2626" stroke-width="4" fill="none"/><circle cx="246" cy="182" r="6" fill="#dc2626"/><circle cx="316" cy="182" r="6" fill="#dc2626"/><circle cx="278" cy="208" r="6" fill="#dc2626"/></g>
+  <g><rect x="24" y="356" width="104" height="150" rx="8" fill="#475569"/><path d="M24 406 H128 M24 456 H128" stroke="#1e293b" stroke-width="6"/><rect x="62" y="378" width="28" height="8" rx="4" fill="#cbd5e1"/><rect x="62" y="428" width="28" height="8" rx="4" fill="#cbd5e1"/></g>
+  <g><rect x="330" y="452" width="230" height="26" rx="6" fill="#92400e"/><rect x="352" y="478" width="26" height="92" fill="#78350f"/><rect x="512" y="478" width="26" height="92" fill="#78350f"/><path d="M452 452 L486 392 L522 452Z" fill="#facc15" opacity=".9"/><circle cx="486" cy="392" r="17" fill="#fef9c3"/></g>`,
+ galeria:`<rect width="560" height="700" fill="#4c1d95"/><rect width="560" height="470" fill="#6d28d9"/><path d="M0 0 H560 L470 470 H90Z" fill="#7c3aed" opacity=".55"/>${floor('#3b0764','#17082e')}
+  <path d="M96 0 L176 250 L40 250Z M464 0 L520 250 L386 250Z" fill="#fde68a" opacity=".18"/>
+  ${painting(38,120,104,142,'#0ea5e9','#fef08a','#166534')}${painting(418,120,104,142,'#f43f5e','#fde68a','#581c87')}
+  <g><rect x="206" y="96" width="148" height="196" rx="8" fill="none" stroke="#f4c95d" stroke-width="16"/><rect x="224" y="114" width="112" height="160" fill="#2e1065"/><path d="M224 274 L336 114" stroke="#a78bfa" stroke-width="5" stroke-dasharray="10 12"/></g>
+  <ellipse cx="280" cy="592" rx="218" ry="58" fill="#be123c"/><ellipse cx="280" cy="592" rx="178" ry="42" fill="#881337"/><ellipse cx="280" cy="592" rx="120" ry="27" fill="#e11d48" opacity=".65"/>
+  <circle cx="280" cy="58" r="34" fill="#fef3c7" stroke="#b98a3e" stroke-width="8"/><path d="M280 58 V38 M280 58 L296 70" stroke="#17203a" stroke-width="6" stroke-linecap="round"/>`,
+ atelie:`<rect width="560" height="700" fill="#065f46"/><rect width="560" height="470" fill="#047857"/>${floor('#713f12','#451a03')}${win(402,84,126,176)}
+  <g><path d="M84 470 L150 210 L216 470 M150 210 V470" stroke="#92400e" stroke-width="13" fill="none" stroke-linecap="round"/>${painting(92,226,116,146,'#f59e0b','#fff7ed','#065f46')}</g>
+  <g><rect x="252" y="150" width="118" height="14" rx="6" fill="#92400e"/><rect x="266" y="104" width="24" height="46" rx="6" fill="#2563eb"/><rect x="300" y="94" width="24" height="56" rx="6" fill="#dc2626"/><rect x="334" y="110" width="24" height="40" rx="6" fill="#facc15"/></g>
+  <g><rect x="404" y="330" width="118" height="150" rx="8" fill="#f1e3cf" transform="rotate(5 463 405)"/><rect x="388" y="316" width="118" height="150" rx="8" fill="#bae6fd" transform="rotate(-4 447 391)"/><circle cx="447" cy="376" r="34" fill="#f43f5e" opacity=".8"/></g>
+  <g><rect x="36" y="452" width="250" height="24" rx="6" fill="#92400e"/><circle cx="92" cy="432" r="24" fill="#2563eb"/><circle cx="142" cy="436" r="20" fill="#dc2626"/><circle cx="188" cy="432" r="22" fill="#facc15"/><path d="M226 452 l34-62" stroke="#7c4a21" stroke-width="9" stroke-linecap="round"/></g>
+  <circle cx="300" cy="70" r="30" fill="#fef9c3"/><path d="M300 0 V42" stroke="#451a03" stroke-width="6"/>`,
+ interrogatorio:`<rect width="560" height="700" fill="#1e3a5f"/><rect width="560" height="470" fill="#274b73"/>${floor('#1e293b','#020617')}
+  <g><rect x="150" y="92" width="260" height="168" rx="10" fill="#0f2a52" stroke="#93c5fd" stroke-width="8"/><path d="M176 244 L300 108 L338 108 L214 244Z" fill="#dbeafe" opacity=".22"/><circle cx="214" cy="150" r="30" fill="#0b1020" opacity=".75"/><path d="M164 244 Q214 186 264 244Z" fill="#0b1020" opacity=".75"/></g>
+  <circle cx="492" cy="128" r="42" fill="#fef3c7" stroke="#334155" stroke-width="8"/><path d="M492 128 V102 M492 128 L512 142" stroke="#17203a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M280 286 L150 520 H410Z" fill="#fde68a" opacity=".2"/><circle cx="280" cy="282" r="26" fill="#fef9c3"/><path d="M280 240 V262" stroke="#111827" stroke-width="8"/>
+  <g><rect x="92" y="500" width="376" height="30" rx="8" fill="#475569"/><rect x="126" y="530" width="28" height="96" fill="#334155"/><rect x="406" y="530" width="28" height="96" fill="#334155"/><rect x="238" y="466" width="84" height="36" rx="8" fill="#111827"/><circle cx="262" cy="484" r="11" fill="#334155"/><circle cx="298" cy="484" r="11" fill="#334155"/><circle cx="280" cy="484" r="5" fill="#ef4444"/></g>`,
+ rua:`<rect width="560" height="700" fill="#0b1e4b"/><circle cx="462" cy="92" r="42" fill="#fef3c7"/><circle cx="446" cy="82" r="38" fill="#0b1e4b" opacity=".25"/>
+  ${[40,110,190,300,380].map((x,i)=>`<circle cx="${x}" cy="${52+i*22}" r="3" fill="#fff"/>`).join('')}
+  <g fill="#16295c"><rect x="0" y="190" width="118" height="300"/><rect x="128" y="140" width="104" height="350"/><rect x="356" y="168" width="96" height="322"/><rect x="462" y="220" width="98" height="270"/></g>
+  ${[28,66,154,196,382,418,486,522].map((x,i)=>`<rect x="${x}" y="${216+(i%4)*58}" width="24" height="32" fill="${i%3?'#facc15':'#7dd3fc'}" opacity=".92"/>`).join('')}
+  <rect y="490" width="560" height="210" fill="#111827"/><path d="M0 586 H560" stroke="#facc15" stroke-width="7" stroke-dasharray="44 30"/><ellipse cx="280" cy="650" rx="250" ry="34" fill="#38bdf8" opacity=".14"/>
+  <g><rect x="252" y="286" width="10" height="230" fill="#0f172a"/><circle cx="257" cy="272" r="30" fill="#fef9c3"/><circle cx="257" cy="272" r="58" fill="#facc15" opacity=".18"/></g>
+  <g><rect x="330" y="402" width="196" height="48" rx="10" fill="#7c2d12"/><text x="428" y="434" text-anchor="middle" font-size="25" font-weight="900" fill="#fde68a">GALERIA AURORA</text></g>`
+ };
+ return `<svg viewBox="0 0 560 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scenes[bg]||scenes.delegacia}</svg>`;
+}
+function crimeArt(kind){
+ if(kind==='atelie')return `<svg viewBox="0 0 560 700" preserveAspectRatio="none" aria-hidden="true">
+  <rect width="560" height="700" fill="#047857"/><rect y="470" width="560" height="230" fill="#713f12"/>
+  <rect x="430" y="70" width="104" height="170" rx="8" fill="#0f2a52" stroke="#dbeafe" stroke-width="7"/><circle cx="500" cy="112" r="20" fill="#fef3c7"/><path d="M482 70 V240 M430 155 H534" stroke="#dbeafe" stroke-width="5"/>
+  <g><rect x="52" y="300" width="150" height="14" rx="6" fill="#92400e"/><rect x="66" y="252" width="28" height="48" rx="7" fill="#2563eb"/><rect x="104" y="240" width="28" height="60" rx="7" fill="#dc2626"/><rect x="142" y="258" width="28" height="42" rx="7" fill="#facc15"/></g>
+  <path d="M470 250 v34" stroke="#451a03" stroke-width="7"/><path d="M438 284 Q470 262 502 284 L516 430 Q470 452 424 430Z" fill="#be123c"/><path d="M470 284 V438" stroke="#881337" stroke-width="7"/>
+  <g><path d="M196 486 L252 300 L308 486 M252 300 V486" stroke="#92400e" stroke-width="12" fill="none"/><rect x="198" y="316" width="108" height="132" fill="#f59e0b" stroke="#b98a3e" stroke-width="10"/><circle cx="268" cy="362" r="24" fill="#fff7ed"/><path d="M198 448 L244 386 L278 420 L306 392 V448Z" fill="#065f46"/></g>
+  <g><rect x="356" y="356" width="132" height="168" rx="8" fill="#f1e3cf" transform="rotate(6 422 440)"/><rect x="338" y="340" width="132" height="168" rx="8" fill="#bae6fd" transform="rotate(-5 404 424)"/><rect x="366" y="368" width="76" height="96" fill="#f43f5e" opacity=".85" transform="rotate(-5 404 424)"/><circle cx="416" cy="402" r="22" fill="#fde68a"/></g>
+  <g><rect x="36" y="500" width="250" height="24" rx="6" fill="#92400e"/><rect x="58" y="524" width="24" height="86" fill="#78350f"/><rect x="238" y="524" width="24" height="86" fill="#78350f"/>
+  <rect x="132" y="462" width="66" height="42" rx="5" fill="#fff7ed" transform="rotate(-7 165 483)"/><path d="M142 478 h44 M142 490 h34" stroke="#475569" stroke-width="4"/>
+  <circle cx="238" cy="482" r="22" fill="#2563eb"/><circle cx="238" cy="482" r="10" fill="#93c5fd"/></g>
+  <g fill="#fef3c7" opacity=".85"><ellipse cx="250" cy="616" rx="17" ry="30" transform="rotate(18 250 616)"/><ellipse cx="306" cy="648" rx="17" ry="30" transform="rotate(18 306 648)"/><ellipse cx="196" cy="652" rx="17" ry="30" transform="rotate(18 196 652)"/></g>
+  <g font-weight="900" font-size="20" fill="#111827"><path d="M404 520 l24 42 h-48Z" fill="#facc15"/><text x="404" y="552" text-anchor="middle">1</text><path d="M165 520 l24 42 h-48Z" fill="#facc15"/><text x="165" y="552" text-anchor="middle">2</text></g>
+ </svg>`;
+ return `<svg viewBox="0 0 560 700" preserveAspectRatio="none" aria-hidden="true">
+  <rect width="560" height="700" fill="#6d28d9"/><path d="M0 0 H560 L470 470 H90Z" fill="#7c3aed" opacity=".6"/><rect y="470" width="560" height="230" fill="#2e1065"/>
+  <path d="M90 0 L180 260 L30 260Z M470 0 L530 260 L390 260Z" fill="#fde68a" opacity=".16"/>
+  <g><rect x="28" y="118" width="104" height="146" fill="#0ea5e9" stroke="#b98a3e" stroke-width="12"/><circle cx="96" cy="162" r="22" fill="#fef08a"/><path d="M28 264 L72 196 L104 232 L132 204 V264Z" fill="#166534"/></g>
+  <g><rect x="202" y="112" width="156" height="204" fill="#2e1065" stroke="#f4c95d" stroke-width="17"/><path d="M216 300 L344 128" stroke="#a78bfa" stroke-width="5" stroke-dasharray="10 12"/><circle cx="344" cy="300" r="13" fill="#2563eb"/><path d="M344 300 q26 22 8 48" stroke="#e11d48" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+  <g><rect x="452" y="196" width="92" height="274" rx="8" fill="#451a03"/><rect x="466" y="214" width="64" height="96" fill="#78350f"/><rect x="466" y="330" width="64" height="110" fill="#78350f"/><circle cx="470" cy="340" r="8" fill="#f4c95d"/></g>
+  <g><rect x="470" y="66" width="62" height="34" rx="9" fill="#111827" transform="rotate(18 501 83)"/><circle cx="522" cy="96" r="13" fill="#38bdf8"/><circle cx="522" cy="96" r="6" fill="#0f172a"/><path d="M492 66 V38 H528" stroke="#111827" stroke-width="8" fill="none"/></g>
+  <ellipse cx="280" cy="604" rx="224" ry="62" fill="#be123c"/><ellipse cx="280" cy="604" rx="176" ry="44" fill="#881337"/>
+  <path d="M150 560 Q230 512 330 548 Q410 574 452 540" stroke="#fff" stroke-width="7" fill="none" stroke-dasharray="16 12" opacity=".85"/>
+  <g><circle cx="212" cy="548" r="46" fill="#fef3c7" stroke="#b98a3e" stroke-width="10"/><path d="M212 548 V520 M212 548 L234 562" stroke="#17203a" stroke-width="7" stroke-linecap="round"/><path d="M182 516 L240 580 M244 522 L188 582" stroke="#94a3b8" stroke-width="4"/></g>
+  <g fill="#f8fafc" opacity=".9"><ellipse cx="252" cy="620" rx="16" ry="29" transform="rotate(16 252 620)"/><ellipse cx="306" cy="650" rx="16" ry="29" transform="rotate(16 306 650)"/></g>
+  <g><path d="M408 574 q34-28 52 4 q12 24-12 40 q-34 20-52-8 q-12-22 12-36Z" fill="#1f2937"/><path d="M424 578 l-8-34 M442 576 l2-36 M458 584 l14-30" stroke="#1f2937" stroke-width="13" stroke-linecap="round"/></g>
+  <g><rect x="300" y="486" width="58" height="42" rx="5" fill="#fff7ed" transform="rotate(-10 329 507)"/><path d="M310 500 h38 M310 513 h30" stroke="#475569" stroke-width="4"/></g>
+  <g><rect x="448" y="448" width="30" height="48" rx="9" fill="#f9a8d4"/><rect x="456" y="430" width="14" height="20" rx="4" fill="#f4c95d"/><circle cx="463" cy="472" r="9" fill="#fff"/></g>
+  <g font-weight="900" font-size="19" fill="#111827"><path d="M352 548 l22 38 h-44Z" fill="#facc15"/><text x="352" y="578" text-anchor="middle">3</text><path d="M132 596 l22 38 h-44Z" fill="#facc15"/><text x="132" y="626" text-anchor="middle">4</text><path d="M486 540 l22 38 h-44Z" fill="#facc15"/><text x="486" y="570" text-anchor="middle">5</text></g>
+ </svg>`;
+}
 function setDecor(bg){
  $('bg').className='bg '+bg;
- $('decor').innerHTML=bg==='galeria'?'<div class="frame"></div><div class="window"></div><div class="desk"></div>':
- bg==='atelie'?'<div class="frame"></div><div class="lamp"></div><div class="desk"></div>':
- bg==='rua'?'<div class="window"></div><div class="lamp"></div>':'<div class="window"></div><div class="desk"></div><div class="lamp"></div>';
+ $('decor').innerHTML=bgArt(bg);
 }
 function runStep(){
- const s=queue[stepIndex];$('actionArea').innerHTML='';$('nextRow').style.display='flex';
+ const s=queue[stepIndex];saveGame();$('actionArea').innerHTML='';$('nextRow').style.display='flex';
+ if(!s||s.t!=='investigate'){$('crimeScene').className='crimeScene';$('crimeScene').innerHTML='';$('actors').style.visibility='visible'}
  if(!s)return;
  if(s.t==='chapter'){
-  $('chapterLabel').textContent=s.title;$('progressBar').style.width=(s.n*18)+'%';setDecor(s.bg);
-  $('speaker').textContent='Novo capítulo';$('dialogText').textContent=s.title;setActors(['jogador'],'jogador','serio');return;
+  $('chapterLabel').textContent=s.title;$('progressBar').style.width=Math.round(s.n/15*100)+'%';setDecor(s.bg);
+  $('speaker').textContent='Novo capítulo';$('dialogText').textContent=s.title;setActors(['jogador'],'jogador','serio');applyTension(s.n);chapterSting(s.n);startMusic(s.n);return;
  }
  if(s.t==='clue'){addClue(s.id);stepIndex++;runStep();return}
  if(s.t==='say'){
@@ -398,7 +818,7 @@ function runStep(){
     queue.splice(stepIndex+1,0,...(op.reply||[]));stepIndex++;runStep();
   };box.appendChild(b)});$('actionArea').appendChild(box);return;
  }
- if(s.t==='investigate'){showInvestigation();return}
+ if(s.t==='investigate'){showInvestigation(s.scene||'galeria');return}
  if(s.t==='interrogate'){questionsLeft=DIFF[difficulty].questions;showInterrogate(s);return}
  if(s.t==='resumeInterrogate'){$('speaker').textContent=player.name;$('dialogText').textContent='Mais alguma pergunta?';setActors(['jogador',s.ref.who],'jogador','pensativo');$('nextRow').style.display='none';renderQuestions(s.ref);return}
  if(s.t==='deduce'){showDeduce(s);return}
@@ -453,7 +873,7 @@ function showDeduce(s){
   const b=document.createElement('button');b.className='choice';b.textContent=op.label;
   b.onclick=()=>{
    if(op.correct){
-     deductions++;$('dialogText').textContent='✓ '+s.explain;setActors(['jogador'],'jogador','sorriso');
+     deductions++;successSound();$('dialogText').textContent='✓ '+s.explain;setActors(['jogador'],'jogador','sorriso');
      $('actionArea').innerHTML='';$('nextRow').style.display='flex';
    }else{
      s.tries++;
@@ -477,9 +897,9 @@ function showDeduce(s){
 }
 function nextStep(){stepIndex++;runStep()}
 function addClue(id){
- if(clues.has(id))return;clues.add(id);updateClues();
+ if(clues.has(id))return;clues.add(id);clueSound(!!clueDefs[id].suspeita);updateClues();
  const t=$('clueToast');t.innerHTML=clueDefs[id].suspeita?`<b style="color:var(--red)">Pista suspeita — confirme antes de acusar</b><br>${clueDefs[id].title}`:`<b>Nova pista</b><br>${clueDefs[id].title}`;t.classList.add('show');
- setTimeout(()=>t.classList.remove('show'),2600);if(navigator.vibrate)navigator.vibrate(35);
+ setTimeout(()=>t.classList.remove('show'),2600);if(navigator.vibrate)navigator.vibrate(35);if(typeof saveGame==='function')saveGame();
 }
 function updateClues(){
  $('clueCount').textContent=clues.size;
@@ -494,28 +914,74 @@ function updateClues(){
 }
 function openNotebook(){updateClues();$('notebook').classList.add('open');$('scrim').classList.add('open')}
 function closeNotebook(){$('notebook').classList.remove('open');$('scrim').classList.remove('open')}
-function showInvestigation(){
+function showInvestigation(kind){
+ kind=kind||'galeria';
+ const atelie=kind==='atelie';
+ setDecor(atelie?'atelie':'galeria');
  $('actionArea').innerHTML='';
- $('speaker').textContent='Examinar a galeria';$('dialogText').textContent='Toque nos pontos da cena. Examine pelo menos cinco. Atenção: nem tudo que chama atenção é pista verdadeira.';
- setActors(['jogador'],'jogador','pensativo');$('nextRow').style.display='none';
- const spots=[
-  {id:'relogio',label:'Relógio caído',sub:'Vidro quebrado no chão',clue:'relogio',text:'Parado às 23h47. Foi a hora da luta.'},
-  {id:'moldura',label:'Moldura vazia',sub:'Algo brilha na madeira',clue:'tinta',text:'Tinta azul cobalto ainda fresca.'},
-  {id:'porta',label:'Porta dos fundos',sub:'Fechadura intacta',clue:'chave',text:'Sem arrombamento. Usaram chave reserva.'},
-  {id:'camera',label:'Câmera',sub:'Luz apagada',clue:'camera',text:'Sem imagens das 23h41 às 23h50.'},
-  {id:'tecido',label:'Fibra no canto',sub:'Um fio vermelho',clue:'fibra',text:'Fibra vermelha presa na moldura.'},
-  {id:'chao',label:'Pegadas',sub:'Pó branco no piso',text:'Gesso de restauração. Alguém veio do ateliê.'},
-  {id:'luva',label:'Luva no chão',sub:'Perto da porta',clue:'luva',text:'Uma luva de segurança. Suspeita... ou só esquecida na ronda? Confirme com Rafael ou Clara.'},
-  {id:'bilhete',label:'Bilhete amassado',sub:'Perto da moldura',clue:'bilhete',text:'“Você vai pagar”, assinado Otávio. Ameaça... ou cobrança? Confirme com ele.'},
-  {id:'perfume',label:'Cheiro no corredor',sub:'Perfume doce e forte',clue:'perfume',text:'Perfume recente na porta dos fundos. De quem? Confirme antes de concluir.'}
+ $('speaker').textContent=atelie?'Examinar o ateliê':'Cena do crime · Galeria Aurora';
+ $('dialogText').textContent=atelie
+  ?'Toque nas pistas espalhadas pelo ateliê. Examine pelo menos quatro pontos.'
+  :'A cena está na tela: toque nas pistas espalhadas pela galeria. Examine pelo menos cinco. Nem tudo que chama atenção é pista verdadeira.';
+ $('nextRow').style.display='none';
+ $('actors').style.visibility='hidden';
+ const spots=atelie?[
+  {id:'at-copia',icon:'🖼️',label:'Telas encostadas',x:72,y:58,clue:'copia',text:'Atrás das telas antigas: uma cópia quase perfeita da pintura! Era para trocar pela original.'},
+  {id:'at-recibo',icon:'🧾',label:'Recibo na mesa',x:30,y:68,clue:'recibo',text:'Recibo de solvente e pigmento azul, comprados por Marina no dia do crime, fora do material oficial.'},
+  {id:'at-casaco',icon:'🧥',label:'Casaco vermelho',x:84,y:50,clue:'fibra',text:'O casaco vermelho de Marina. A fibra da moldura é igual a este tecido.'},
+  {id:'at-tintas',icon:'🎨',label:'Tintas',x:22,y:42,clue:'tinta',text:'Tinta azul cobalto de restauração — a mesma que estava fresca na moldura.'},
+  {id:'at-cavalete',icon:'🖌️',label:'Cavalete',x:45,y:56,text:'Pincéis ainda úmidos de azul. Alguém pintou aqui na noite do crime.'},
+  {id:'at-janela',icon:'🪟',label:'Janela',x:86,y:22,text:'Janela fechada por dentro. Ninguém fugiu por aqui.'},
+  {id:'at-pegadas',icon:'👣',label:'Pegadas',x:48,y:90,text:'Pegadas de gesso indo da porta até as telas encostadas.'}
+ ]:[
+  {id:'camera',icon:'📹',label:'Câmera',x:88,y:15,clue:'camera',text:'Câmera desligada das 23h41 às 23h50. Alguém conhecia o sistema.'},
+  {id:'moldura',icon:'🖼️',label:'Moldura vazia',x:50,y:32,clue:'tinta',text:'Tinta azul cobalto ainda fresca na moldura vazia.'},
+  {id:'porta',icon:'🚪',label:'Porta dos fundos',x:88,y:48,clue:'chave',text:'Fechadura intacta, sem arrombamento. Usaram a chave reserva.'},
+  {id:'tecido',icon:'🧶',label:'Fibra vermelha',x:63,y:47,clue:'fibra',text:'Uma fibra vermelha presa na moldura, igual ao casaco de Marina.'},
+  {id:'bilhete',icon:'✉️',label:'Bilhete amassado',x:59,y:70,clue:'bilhete',text:'“Você vai pagar”, assinado Otávio. Ameaça... ou cobrança? Confirme com ele.'},
+  {id:'perfume',icon:'🧴',label:'Perfume',x:83,y:66,clue:'perfume',text:'Perfume doce e forte perto da porta dos fundos. De quem seria? Confirme antes de concluir.'},
+  {id:'relogio',icon:'🕛',label:'Relógio caído',x:38,y:78,clue:'relogio',text:'Relógio quebrado, parado às 23h47. Foi a hora da luta.'},
+  {id:'luva',icon:'🧤',label:'Luva no chão',x:76,y:84,clue:'luva',text:'Uma luva de segurança. Suspeita... ou só esquecida na ronda? Confirme com Rafael ou Clara.'},
+  {id:'chao',icon:'👣',label:'Pegadas',x:50,y:90,text:'Pegadas em pó branco de gesso. Alguém veio do ateliê de restauração.'}
  ];
- const grid=document.createElement('div');grid.className='hotspots';
- spots.forEach(sp=>{const b=document.createElement('button');b.className='hotspot'+(examined.has(sp.id)?' done':'');b.innerHTML=`${examined.has(sp.id)?'✓ ':''}${sp.label}<small>${sp.sub}</small>`;
-  b.onclick=()=>{examined.add(sp.id);if(sp.clue)addClue(sp.clue);$('dialogText').textContent=sp.text;setActors(['jogador'],'jogador',sp.clue?'surpreso':'pensativo');showInvestigationKeep(grid,spots)};grid.appendChild(b)});
- $('actionArea').appendChild(grid);
- const cont=document.createElement('button');cont.className='primary';cont.style.marginTop='12px';cont.textContent=examined.size>=5?'Continuar a investigação':'Examine '+(5-examined.size)+' ponto(s) a mais';cont.disabled=examined.size<5;cont.style.opacity=cont.disabled?.45:1;cont.onclick=()=>{stepIndex++;runStep()};$('actionArea').appendChild(cont);
+ const need=atelie?4:5;
+ const doneCount=()=>spots.filter(sp=>examined.has(sp.id)).length;
+ const cs=$('crimeScene');cs.className='crimeScene open';
+ cs.innerHTML=`<div class="sceneArt">${crimeArt(kind)}</div>
+  <div class="tape" style="top:114px">${atelie?'ÁREA ISOLADA · NÃO ULTRAPASSE':'CENA DO CRIME · NÃO ULTRAPASSE'}</div>
+  <div class="sceneTag">${atelie?'🔎 ATELIÊ':'🔎 CENA DO CRIME'}</div>
+  <div class="sceneCount" id="sceneCount"></div>
+  <div id="sceneActor" style="position:absolute;left:0;bottom:0;height:36%;z-index:7;pointer-events:none;filter:drop-shadow(0 12px 12px #000a)">${portrait('jogador','pensativo')}</div>`;
+ const cont=document.createElement('button');cont.className='primary';cont.style.marginTop='12px';
+ const refresh=()=>{
+  $('sceneCount').textContent='Examinados '+doneCount()+'/'+spots.length;
+  cont.textContent=doneCount()>=need?'Continuar a investigação':'Examine '+(need-doneCount())+' ponto(s) a mais na cena';
+  cont.disabled=doneCount()<need;cont.style.opacity=cont.disabled?.45:1;
+ };
+ spots.forEach(sp=>{
+  const b=document.createElement('button');b.type='button';
+  b.className='spot'+(examined.has(sp.id)?' done':'')+(sp.x>80?' edgeR':sp.x<20?' edgeL':'')+(sp.y>=85?' edgeB':'');
+  b.style.left=sp.x+'%';b.style.top=sp.y+'%';
+  b.setAttribute('aria-label',sp.label);
+  b.innerHTML=(examined.has(sp.id)?'✓':sp.icon)+`<small>${sp.label}</small>`;
+  b.onclick=()=>{
+   const first=!examined.has(sp.id);examined.add(sp.id);
+   if(sp.clue)addClue(sp.clue);
+   $('dialogText').textContent=sp.text;
+   const sa=$('sceneActor');if(sa)sa.innerHTML=portrait('jogador',sp.clue?'surpreso':'pensativo');
+   if(first)reactionSound(sp.clue?'surpreso':'pensativo');
+   b.classList.add('done');b.innerHTML='✓'+`<small>${sp.label}</small>`;
+   refresh();if(typeof saveGame==='function')saveGame();
+  };
+  cs.appendChild(b);
+ });
+ cont.onclick=()=>{stepIndex++;runStep()};
+ $('actionArea').appendChild(cont);
+ const hint=document.createElement('div');hint.className='hint';
+ hint.textContent='Toque nos círculos dourados sobre as pistas. Verde ✓ = já examinado. O caderno (▤) guarda tudo.';
+ $('actionArea').appendChild(hint);
+ refresh();
 }
-function showInvestigationKeep(){const msg=$('dialogText').textContent;showInvestigation();$('dialogText').textContent=msg}
 function showFinal(){
  $('speaker').textContent='Acusação final';$('dialogText').textContent='Monte a acusação completa: culpado, prova decisiva, motivo e como entrou. Pista falsa na acusação derruba o caso. Sua credibilidade: '+'★'.repeat(Math.max(0,credibility))+'.';
  setActors(['jogador','marina'],'jogador','serio');$('nextRow').style.display='none';
@@ -557,11 +1023,14 @@ function finish(){
  }
  $('endingTitle').textContent=title;$('endingText').textContent=text;$('endingSeal').textContent=seal;
  $('endingBadge').textContent='Dificuldade '+DIFF[difficulty].label+' · Acusação '+Math.max(0,score)+'/6';
+ clearSave();applyTension(0);endingSound(culprit==='marina'&&score>=4);
  $('statClues').textContent=[...clues].filter(id=>!clueDefs[id].suspeita).length+'/'+Object.values(clueDefs).filter(d=>!d.suspeita).length;
- $('statTrust').textContent=trust;$('statDeduce').textContent=deductions+'/2';$('statCred').textContent='★'.repeat(Math.max(0,credibility))||'0';
- show('ending');
+ $('statTrust').textContent=trust;$('statDeduce').textContent=deductions+'/3';$('statCred').textContent='★'.repeat(Math.max(0,credibility))||'0';
+ $('crimeScene').className='crimeScene';show('ending');
 }
+document.addEventListener('click',e=>{const b=e.target.closest('.choice,.hotspot,.pill,.swatch');if(b&&soundOn&&AC)tone(700,.06,'sine',.04,0)});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+refreshContinue();
 </script>
 </body>
 </html>
