@@ -165,22 +165,97 @@ select option{color:#111}
 @media(prefers-reduced-motion:reduce){
  #game .stage:after,.actor.speaking,.spot{animation:none}
 }
+
+/* ===== Tela inicial: suspense policial (dossiê do caso) ===== */
+#home{position:relative;isolation:isolate;background:
+ radial-gradient(120% 55% at 85% -5%,#7f1d2d55,transparent 55%),
+ radial-gradient(120% 55% at 8% -5%,#1d4ed855,transparent 55%),
+ radial-gradient(90% 45% at 50% 30%,#26365f66,transparent 70%),
+ linear-gradient(180deg,#0a0f22,#05070d 70%)}
+#home:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.16;
+ background:repeating-linear-gradient(105deg,transparent 0 26px,#cfe4ff 26px 27px,transparent 27px 54px);
+ background-size:220px 220px;animation:chuva .55s linear infinite}
+#home:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(45% 22% at 0% 0%,#3b82f655,transparent 70%),radial-gradient(45% 22% at 100% 0%,#ef444455,transparent 70%);
+ animation:giroflex 3.4s ease-in-out infinite}
+@keyframes chuva{from{background-position:0 -220px}to{background-position:-60px 0}}
+@keyframes giroflex{0%,100%{opacity:.35}25%{opacity:.9}50%{opacity:.3}75%{opacity:.85}}
+#home>*{position:relative;z-index:1}
+.caseBar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#cbd5e1}
+.caseBar .dept{border:1px solid #ffffff2b;background:#05070d99;border-radius:8px;padding:7px 10px}
+.caseBar .stamp{color:#f87171;border:2px solid #ef4444;border-radius:6px;padding:5px 9px;font-weight:900;transform:rotate(-4deg);background:#ef444414;box-shadow:0 0 18px #ef444433}
+#home .badge{margin-top:16px;color:#fca5a5;border-color:#ef444466;background:#ef444414}
+#home h1{text-transform:uppercase;letter-spacing:.01em;text-shadow:0 4px 0 #00000088,0 14px 34px #000c;margin:14px 0 8px}
+#home h1 span{color:var(--gold);box-shadow:inset 0 -10px 0 #b91c1c66}
+.tagline{font-family:Georgia,serif;font-style:italic;font-size:18px;color:#e7e5e4;margin:0 0 14px}
+.caseSummary{border:1px solid #ffffff22;border-left:4px solid #dc2626;background:linear-gradient(180deg,#111827e6,#0b1122e6);border-radius:14px;padding:14px 16px;box-shadow:0 16px 34px #0009}
+.caseSummary .csLabel{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.2em;color:#f87171;text-transform:uppercase}
+.caseSummary p{margin:7px 0 0;color:#dbe2f0}
+.caseMeta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
+.caseMeta span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:800;color:#fde68a;background:#05070dbb;border:1px solid #e8b64c55;border-radius:999px;padding:7px 11px}
+.caseMeta span b{color:#fff}
+#home .heroArt{height:330px;margin:14px 0 6px;border-radius:22px;border:1px solid #ffffff2e;box-shadow:0 24px 50px #000c,inset 0 0 0 1px #000;
+ background:
+  radial-gradient(60% 42% at 50% 0%,#fde68a33,transparent 70%),
+  linear-gradient(180deg,#1e2a4d 0 58%,#0a0f24 59% 100%)}
+#home .heroArt:before{inset:auto -10% -30% -10%;height:52%;background:linear-gradient(175deg,#16213f,#05070d);transform:none;border-top:2px solid #e8b64c33}
+.heroWindow{position:absolute;right:16px;top:16px;width:104px;height:140px;border:6px solid #0f172a;outline:1px solid #ffffff33;border-radius:4px;background:linear-gradient(180deg,#93c5fd44,#1e3a5f66);overflow:hidden}
+.heroWindow:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:5px;background:#0f172a}
+.heroWindow:after{content:"";position:absolute;left:0;right:0;top:48%;height:5px;background:#0f172a}
+.heroMoon{position:absolute;right:34px;top:26px;width:34px;height:34px;border-radius:50%;background:#fef9c3;box-shadow:0 0 26px #fde68a}
+.heroFrame{position:absolute;left:16px;top:22px;width:86px;height:112px;border:8px solid #92400e;background:radial-gradient(circle at 62% 30%,#fde68a,#9b4d6d 45%,#1e293b 78%);box-shadow:0 14px 28px #000a;transform:rotate(-2deg)}
+.heroFrame.empty{background:repeating-linear-gradient(45deg,#111827 0 10px,#1f2937 10px 20px);border-color:#78350f}
+.heroSpot{position:absolute;left:50%;top:-10px;width:260px;height:300px;transform:translateX(-50%);background:conic-gradient(from 168deg at 50% 0%,transparent 0deg,#fde68a2e 24deg,transparent 48deg);pointer-events:none}
+#home .clock{right:auto;left:50%;top:14px;transform:translateX(-50%);width:92px;height:92px;border-width:7px;background:radial-gradient(circle,#fff7ed,#f7ead0 70%);box-shadow:0 0 38px #e8b64c66,0 12px 24px #000a}
+#home .clock:before{width:30px}
+#home .clock:after{width:38px;background:#b91c1c}
+.evidence{position:absolute;z-index:3;width:30px;height:30px;display:grid;place-items:center;background:#facc15;color:#111827;font-weight:900;font-size:15px;clip-path:polygon(50% 0,100% 100%,0 100%);padding-top:9px;filter:drop-shadow(0 6px 8px #000a)}
+.evidence.e1{left:24px;bottom:64px}.evidence.e2{right:30px;bottom:96px}.evidence.e3{left:46%;bottom:52px}
+.heroTape{position:absolute;left:-4%;right:-4%;bottom:16px;z-index:4;height:27px;transform:rotate(-2.2deg);background:repeating-linear-gradient(45deg,#facc15 0 24px,#111827 24px 48px);color:#111827;font-weight:900;font-size:11px;letter-spacing:.16em;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px #000b;white-space:nowrap;overflow:hidden}
+.heroTape span{background:#facc15;padding:2px 10px}
+#home .heroChars{height:252px;bottom:8px;z-index:2}
+#home .features{gap:9px;margin:12px 0 4px}
+#home .feature{position:relative;background:linear-gradient(180deg,#141d36,#0b1122);border:1px solid #ffffff1f;border-top:3px solid #dc2626;border-radius:12px;padding:12px}
+#home .feature b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#fde68a}
+#home label{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:#cbd5e1}
+#home .pill{border-radius:10px;background:#05070dbb}
+#home .pill.sel{background:linear-gradient(135deg,#f4c95d,#d99a25)}
+#home .primary{text-transform:uppercase;letter-spacing:.06em;border-radius:14px}
+#home #continueBtn{background:linear-gradient(135deg,#ef4444,#991b1b);color:#fff;box-shadow:0 12px 30px #dc262655}
+#home .secondary{background:#05070dbb;border-color:#ffffff30}
+.warnLine{text-align:center;font-family:Georgia,serif;font-style:italic;color:#fca5a5;margin:14px 0 2px}
+#home .install{color:#94a3b8}
+@media(max-width:390px){#home .heroArt{height:300px}#home .heroChars{height:228px}.heroFrame{width:70px;height:94px}.heroWindow{width:86px;height:118px}}
+@media(prefers-reduced-motion:reduce){#home:before,#home:after{animation:none}}
 </style>
 </head>
 <body>
 <main id="app">
   <section id="home" class="screen active">
-    <span class="badge">Jogo de investigação</span>
+    <div class="caseBar"><span class="dept">🚔 Departamento de Homicídios</span><span class="stamp">Sigiloso</span></div>
+    <span class="badge">Caso nº 00:00 · Jogo de investigação</span>
     <h1>O Relógio<br>da <span>Meia-Noite</span></h1>
-    <p>Um curador é encontrado sem vida, uma pintura valiosa desaparece e três pessoas escondem alguma coisa. Você é o investigador. Converse, observe reações, recolha pistas e faça a acusação final.</p>
-    <div class="heroArt"><div class="clock"></div><div class="heroChars" id="heroChars"></div></div>
-    <div class="features">
-      <div class="feature"><b>Personagens vivos</b>Cores vivas, expressões e sons a cada reação, trilha em cada capítulo.</div>
-      <div class="feature"><b>Suas escolhas</b>Perguntas limitadas, pistas falsas e consequências.</div>
-      <div class="feature"><b>15 capítulos</b>Começo, meio e fim — a tensão, a trilha e o ritmo apertam até a acusação.</div>
-      <div class="feature"><b>Final seu</b>A acusação certa encerra o caso.</div>
+    <p class="tagline">“Quando o relógio parou, alguém começou a mentir.”</p>
+    <div class="caseSummary">
+      <span class="csLabel">▸ Resumo do caso</span>
+      <p>Um curador é encontrado sem vida, uma pintura valiosa desaparece e três pessoas escondem alguma coisa. Você é o investigador: converse, observe as reações, recolha as pistas e faça a acusação final.</p>
     </div>
-    <label>Nível de dificuldade</label>
+    <div class="caseMeta"><span><b>15</b> capítulos</span><span><b>4</b> suspeitos</span><span><b>1</b> culpado</span><span><b>4</b> finais</span></div>
+    <div class="heroArt">
+      <div class="heroWindow"></div><div class="heroMoon"></div>
+      <div class="heroFrame"></div><div class="heroSpot"></div>
+      <div class="clock"></div>
+      <div class="heroChars" id="heroChars"></div>
+      <span class="evidence e1">1</span><span class="evidence e2">2</span><span class="evidence e3">3</span>
+      <div class="heroTape"><span>CENA DO CRIME · NÃO ULTRAPASSE · CENA DO CRIME</span></div>
+    </div>
+    <div class="features">
+      <div class="feature"><b>🎙 Interrogatórios vivos</b>Expressões, sons de reação e trilha em cada capítulo.</div>
+      <div class="feature"><b>🔎 Pistas falsas</b>Perguntas limitadas: nem toda pista diz a verdade.</div>
+      <div class="feature"><b>⏱ Tensão crescente</b>Começo, meio e fim — o cerco aperta até a acusação.</div>
+      <div class="feature"><b>⚖ Acusação final</b>Culpado, prova e motivo: o final é seu.</div>
+    </div>
+    <label>Nível da investigação</label>
     <div class="diffRow" id="diffRow">
       <button class="pill" data-diff="facil" onclick="setDifficulty('facil')">Fácil</button>
       <button class="pill sel" data-diff="medio" onclick="setDifficulty('medio')">Médio</button>
@@ -189,8 +264,9 @@ select option{color:#111}
     <p id="diffText" style="margin:2px 0 14px;font-size:14px"><b style="color:var(--gold)">Médio:</b> 2 perguntas por suspeito, pistas falsas para confirmar e credibilidade que pode cair. A história continua clara — você nunca fica travado.</p>
     <button class="secondary soundToggle" onclick="toggleSound()" aria-label="Ligar ou desligar o som" style="margin-bottom:10px">🔊 Som ligado — trilha por capítulo e sons de reação</button>
     <button class="primary" id="continueBtn" onclick="continueGame()" style="display:none;margin-bottom:10px">▶ Continuar de onde parei</button>
-    <button class="primary" id="createBtn" onclick="show('create')">Criar meu investigador</button>
+    <button class="primary" id="createBtn" onclick="show('create')">🕵 Criar meu investigador</button>
     <button class="secondary" id="deleteSaveBtn" onclick="deleteSave()" style="display:none;margin-top:10px">Apagar progresso salvo</button>
+    <p class="warnLine">Todo suspeito mente. Nem toda pista diz a verdade.</p>
     <p class="install">Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
   </section>
 
