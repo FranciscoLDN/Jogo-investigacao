@@ -172,13 +172,17 @@ select option{color:#111}
  radial-gradient(120% 55% at 8% -5%,#1d4ed855,transparent 55%),
  radial-gradient(90% 45% at 50% 30%,#26365f66,transparent 70%),
  linear-gradient(180deg,#0a0f22,#05070d 70%)}
-#home:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.16;
+/* Chuva e giroflex em camada fixa do tamanho da tela (não da página
+   inteira) e animados por transform/opacidade: o navegador move a
+   camada pronta sem repintar — repintar a página toda a cada quadro
+   travava a tela e cortava a música no celular. */
+#home:before{content:"";position:fixed;left:0;right:0;top:-240px;bottom:-240px;width:min(100%,560px);margin:auto;z-index:0;pointer-events:none;opacity:.16;
  background:repeating-linear-gradient(105deg,transparent 0 26px,#cfe4ff 26px 27px,transparent 27px 54px);
- background-size:220px 220px;animation:chuva .55s linear infinite}
-#home:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background-size:220px 220px;will-change:transform;animation:chuva .55s linear infinite}
+#home:after{content:"";position:fixed;left:0;right:0;top:0;height:100dvh;width:min(100%,560px);margin:auto;z-index:0;pointer-events:none;
  background:radial-gradient(45% 22% at 0% 0%,#3b82f655,transparent 70%),radial-gradient(45% 22% at 100% 0%,#ef444455,transparent 70%);
- animation:giroflex 3.4s ease-in-out infinite}
-@keyframes chuva{from{background-position:0 -220px}to{background-position:-60px 0}}
+ will-change:opacity;animation:giroflex 3.4s ease-in-out infinite}
+@keyframes chuva{from{transform:translate3d(60px,-220px,0)}to{transform:translate3d(0,0,0)}}
 @keyframes giroflex{0%,100%{opacity:.35}25%{opacity:.9}50%{opacity:.3}75%{opacity:.85}}
 #home>*{position:relative;z-index:1}
 .caseBar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#cbd5e1}
@@ -242,10 +246,10 @@ select option{color:#111}
  border-radius:999px;padding:10px 15px;box-shadow:0 10px 24px #0009}
 .musicHint.playing{border-color:#49d69a88;color:#bbf7d0}
 .musicHint .eq{display:inline-flex;gap:2.5px;align-items:flex-end;height:14px}
-.musicHint .eq i{width:3.5px;height:5px;background:currentColor;border-radius:2px}
+.musicHint .eq i{width:3.5px;height:14px;background:currentColor;border-radius:2px;transform-origin:bottom;transform:scaleY(.36)}
 .musicHint.playing .eq i{animation:eqB .7s ease-in-out infinite alternate}
 .musicHint.playing .eq i:nth-child(2){animation-delay:.18s}.musicHint.playing .eq i:nth-child(3){animation-delay:.36s}
-@keyframes eqB{from{height:4px}to{height:14px}}
+@keyframes eqB{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
 @media(max-width:390px){.gameLogo{width:92px;height:92px;border-radius:24px}.heroClock{width:108px;height:108px}}
 @media(prefers-reduced-motion:reduce){.musicHint.playing .eq i{animation:none}}
 
@@ -552,7 +556,7 @@ select option{color:#111}
     <button class="primary" id="createBtn" onclick="show('create')">🕵 Criar seu investigador</button>
     <button class="secondary" id="deleteSaveBtn" onclick="deleteSave()" style="display:none;margin-top:10px">Apagar progresso salvo</button>
     <p class="warnLine">Todo suspeito mente. Nem toda pista diz a verdade.</p>
-    <p class="install">Versão 22 · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
+    <p class="install">Versão 23 · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
   </section>
 
   <section id="create" class="screen">
@@ -663,7 +667,7 @@ dificil:{cred:2,questions:2,label:'Difícil',desc:'2 perguntas por suspeito, pou
    O navegador só libera áudio após um toque — por isso a trilha da tela
    inicial começa no primeiro toque (ou ao ligar o botão de som). */
 let soundOn=true;try{soundOn=localStorage.getItem('relogio-som')!=='off'}catch(e){}
-let AC=null,master=null,musicGain=null,sfxGain=null,reverbSend=null,rainGain=null,victoryGain=null,lastEndingKind='';
+let AC=null,master=null,musicGain=null,sfxGain=null,reverbSend=null,rainGain=null,victoryGain=null,noiseBuf=null,reverbWet=null,lastEndingKind='';
 let musicTimer=null,musicStep=0,nextStepTime=0,currentChapter=0,lastReaction='';
 const mf=m=>440*Math.pow(2,(m-69)/12); // MIDI -> Hz
 
@@ -680,12 +684,12 @@ const HOME_THEME={
 };
 
 function makeReverb(){
- const len=Math.floor(AC.sampleRate*2.8),buf=AC.createBuffer(2,len,AC.sampleRate);
+ const len=Math.floor(AC.sampleRate*1.7),buf=AC.createBuffer(2,len,AC.sampleRate); // impulso curto: reverberador leve, sem cortar no celular
  for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);
   for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
  const conv=AC.createConvolver();conv.buffer=buf;
- const wet=AC.createGain();wet.gain.value=.32;
- conv.connect(wet);wet.connect(master);
+ reverbWet=AC.createGain();reverbWet.gain.value=.28;
+ conv.connect(reverbWet);reverbWet.connect(master);
  reverbSend=AC.createGain();reverbSend.gain.value=1;reverbSend.connect(conv);
 }
 function startRain(){
@@ -700,7 +704,7 @@ function startRain(){
 function initAudio(){
  if(AC){if(AC.state==='suspended'&&soundOn)AC.resume();return true}
  const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return false;
- try{AC=new Ctx()}catch(e){AC=null;return false}
+ try{AC=new Ctx({latencyHint:'playback'})}catch(e){try{AC=new Ctx()}catch(_){AC=null;return false}} // buffer maior = menos cortes
  const comp=AC.createDynamicsCompressor();
  comp.threshold.value=-18;comp.knee.value=18;comp.ratio.value=4;
  comp.attack.value=.004;comp.release.value=.24;
@@ -726,7 +730,7 @@ function pianoNote(midi,delay,dur,vol,dest){
  f.frequency.exponentialRampToValueAtTime(Math.max(500,freq*2),t+dur);
  const out=AC.createGain();out.gain.value=1;
  f.connect(out);out.connect(dest||sfxGain);sendReverb(out,.42);
- [[1,'triangle',1,1],[2,'sine',.34,.62],[3,'sine',.13,.34],[4,'sine',.05,.2]].forEach(([mult,type,amp,decay])=>{
+ [[1,'triangle',1,1],[2,'sine',.34,.62],[3,'sine',.13,.34]].forEach(([mult,type,amp,decay])=>{
   const o=AC.createOscillator(),g=AC.createGain();
   o.type=type;o.frequency.value=freq*mult;
   const peak=vol*amp,d=Math.max(.12,dur*decay);
@@ -745,16 +749,14 @@ function stringPad(chord,delay,dur,vol,dest){
  const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=1150;f.Q.value=.5;
  const out=AC.createGain();
  out.gain.setValueAtTime(0,t);
- out.gain.linearRampToValueAtTime(vol,t+Math.min(.7,dur*.28));
- out.gain.setValueAtTime(vol,t+Math.max(.7,dur-.55));
+ out.gain.linearRampToValueAtTime(vol*1.35,t+Math.min(.7,dur*.28));
+ out.gain.setValueAtTime(vol*1.35,t+Math.max(.7,dur-.55));
  out.gain.linearRampToValueAtTime(0,t+dur);
  f.connect(out);out.connect(dest||musicGain);sendReverb(out,.55);
- chord.forEach(midi=>{
-  [-5,5].forEach(cents=>{
-   const o=AC.createOscillator();o.type='sawtooth';
-   o.frequency.value=mf(midi);o.detune.value=cents;
-   o.connect(f);o.start(t);o.stop(t+dur+.05);
-  });
+ chord.forEach((midi,i)=>{ // um oscilador por nota, desafinação alternada
+  const o=AC.createOscillator();o.type='sawtooth';
+  o.frequency.value=mf(midi);o.detune.value=i%2?5:-5;
+  o.connect(f);o.start(t);o.stop(t+dur+.05);
  });
 }
 function bassNote(midi,delay,dur,vol,dest){
@@ -787,16 +789,16 @@ function bellNote(freq,delay,vol,dest){
 function noiseHit(dur,vol,delay,filterFreq,dest){
  if(!soundOn||!AC)return;
  const t=AC.currentTime+(delay||0);
- const len=Math.max(1,Math.floor(AC.sampleRate*dur)),buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
- for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
- const src=AC.createBufferSource();src.buffer=buf;
+ if(!noiseBuf){noiseBuf=AC.createBuffer(1,Math.floor(AC.sampleRate*.12),AC.sampleRate);
+  const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ const src=AC.createBufferSource();src.buffer=noiseBuf;
  const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=filterFreq||1800;f.Q.value=1.1;
  const g=AC.createGain();
  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
- src.connect(f);f.connect(g);g.connect(dest||sfxGain);src.start(t);
+ src.connect(f);f.connect(g);g.connect(dest||sfxGain);src.start(t);src.stop(t+dur+.02);
 }
-function clockTick(delay,strong){
- noiseHit(.018,strong?.026:.016,delay,strong?2900:2300,musicGain);
+function clockTick(delay,strong,dest){
+ noiseHit(.018,strong?.026:.016,delay,strong?2900:2300,dest||musicGain);
 }
 function heartbeat(delay,vol,dest){
  if(!soundOn||!AC)return;
@@ -828,10 +830,20 @@ function playHomeStep(stepIndex,when){
  if(step===0)bellNote(146.83,delay,.045); // sino grave, uma vez por ciclo
  if(step===30)heartbeat(delay,.075,musicGain); // coração antes de o motivo recomeçar
 }
+/* Folga de 0,45s de notas já agendadas: se a tela engasgar (rolagem,
+   troca de história, aparelho ocupado), a música continua tocando do
+   relógio de áudio em vez de cortar esperando o JavaScript. Se o
+   engasgo passar da folga, os passos atrasados são pulados mantendo o
+   compasso — nunca dispara rajada de notas atrasadas de uma vez. */
+const MUSIC_LOOKAHEAD=.45;
 function scheduler(){
  if(!AC||currentChapter!==0)return;
- if(nextStepTime<AC.currentTime-.12)nextStepTime=AC.currentTime+.05; // volta de suspensão sem disparar centenas de notas
- while(nextStepTime<AC.currentTime+.16){
+ const now=AC.currentTime;
+ if(nextStepTime<now+.02){
+  const missed=Math.ceil((now+.06-nextStepTime)/HOME_THEME.step);
+  musicStep+=missed;nextStepTime+=missed*HOME_THEME.step;
+ }
+ while(nextStepTime<now+MUSIC_LOOKAHEAD){
   playHomeStep(musicStep,nextStepTime);
   nextStepTime+=HOME_THEME.step;musicStep++;
  }
@@ -871,17 +883,29 @@ function startMusic(chapter){
   try{const r=AC.resume&&AC.resume();if(r&&r.then)r.then(()=>{if(soundOn&&currentChapter===0&&!musicTimer)startMusic(0)}).catch(()=>{})}catch(e){}
   updateSoundButtons();return;
  }
- musicStep=0;nextStepTime=AC.currentTime+.07;setRain(.012);
- scheduler();musicTimer=setInterval(scheduler,25);
+ musicStep=0;nextStepTime=AC.currentTime+.12;setRain(.012);fadeMusicGain(.9,.12);
+ scheduler();musicTimer=setInterval(scheduler,90);
  updateSoundButtons();
+}
+function fadeGain(node,level,secs){
+ if(!node||!AC)return;
+ const now=AC.currentTime;
+ try{node.gain.cancelScheduledValues(now);
+  node.gain.setValueAtTime(node.gain.value,now);
+  node.gain.linearRampToValueAtTime(level,now+secs)}catch(e){node.gain.value=level}
+}
+function fadeMusicGain(level,secs){
+ fadeGain(musicGain,level,secs);
+ fadeGain(reverbWet,level>0?.28:0,secs); // eco junto: nota agendada não vaza ao sair da tela inicial
 }
 function stopMusic(){
  if(musicTimer){clearInterval(musicTimer);musicTimer=null}
+ fadeMusicGain(0,.09); // corta também as notas já agendadas na folga
  setRain(0);updateSoundButtons();
 }
 function resumeAC(){try{const r=AC&&AC.resume&&AC.resume();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 function unlockAudio(){ // toque libera o áudio; música só se estiver na tela inicial
- if(!soundOn)return;
+ if(!soundOn||(AC&&AC.state==='running'&&musicTimer))return;
  if(initAudio()&&AC.state!=='running')resumeAC();
  if(currentChapter===0&&!musicTimer)startMusic(0);
 }
@@ -905,6 +929,7 @@ function reactionTension(expr){ // reação forte aperta a cena por ~1s
 function reactionSound(expr){
  reactionTension(expr);
  if(!soundOn||!initAudio())return;
+ fadeGain(reverbWet,.28,.05);
  if(AC.state!=='running')resumeAC();
  switch(expr){
   case 'surpreso':pianoNote(74,0,.7,.075);pianoNote(77,.09,.9,.06);noiseHit(.05,.018,0,2600);break;
@@ -912,7 +937,7 @@ function reactionSound(expr){
   case 'triste':pianoNote(65,0,.9,.065);pianoNote(64,.22,1,.055);pianoNote(62,.46,1.2,.05);break;
   case 'sorriso':pianoNote(65,0,.8,.05);pianoNote(69,.12,.9,.05);pianoNote(74,.26,1.1,.045);break;
   case 'preocupado':pianoNote(57,0,.7,.065);pianoNote(56,.26,.9,.06);break;
-  case 'pensativo':pianoNote(62,0,1,.055);clockTick(.34,false);break;
+  case 'pensativo':pianoNote(62,0,1,.055);clockTick(.34,false,sfxGain);break;
   case 'serio':pianoNote(50,0,1.1,.08);pianoNote(38,.02,1.2,.06);break;
   default:pianoNote(69,0,.55,.028); // neutro: toque leve de piano
  }
@@ -943,7 +968,7 @@ function stopVictoryMusic(fade){
 function playVictoryMusic(kind){
  if(!soundOn||!initAudio())return;
  if(AC.state!=='running')resumeAC();
- stopMusic();stopVictoryMusic(.04);
+ stopMusic();stopVictoryMusic(.04);fadeGain(reverbWet,.28,.1);
  victoryGain=AC.createGain();victoryGain.gain.value=.96;victoryGain.connect(master);
  const out=victoryGain,perfect=kind==='perfect';
  const finalChord=perfect?[50,54,57,62,66]:[50,53,57,62,65];
@@ -1146,7 +1171,47 @@ function portrait(id,expr='neutro'){
    <path d="M80 80 C118 68 182 68 220 80 L222 96 C186 84 114 84 78 96Z" fill="#e8b64c"/>
    <path d="M66 106 Q150 124 234 106 L230 120 Q150 136 70 120Z" fill="#000000" opacity=".2"/>`:
   acc==='brinco'?`<circle cx="${fx-6}" cy="176" r="5" fill="#f4c95d"/><circle cx="${fx-6}" cy="192" r="10" fill="none" stroke="#e8b64c" stroke-width="4"/>
-   <circle cx="${fxr+6}" cy="176" r="5" fill="#f4c95d"/><circle cx="${fxr+6}" cy="192" r="10" fill="none" stroke="#e8b64c" stroke-width="4"/>`:'';
+   <circle cx="${fxr+6}" cy="176" r="5" fill="#f4c95d"/><circle cx="${fxr+6}" cy="192" r="10" fill="none" stroke="#e8b64c" stroke-width="4"/>`:
+  acc==='oculos-sol'?`<g><path d="M${150-eyeDX-36} 148 L${fx-4} 140 M${150+eyeDX+36} 148 L${fxr+4} 140" stroke="#0b0f1a" stroke-width="7" stroke-linecap="round"/>
+   <path d="M${150-eyeDX-37} 140 h74 l-7 42 q-30 14 -60 0Z" fill="#0b1220"/><path d="M${150+eyeDX-37} 140 h74 l-7 42 q-30 14 -60 0Z" fill="#0b1220"/>
+   <path d="M${150-eyeDX-26} 178 L${150-eyeDX+16} 144 M${150+eyeDX-26} 178 L${150+eyeDX+16} 144" stroke="#7dd3fc" stroke-width="8" opacity=".45" stroke-linecap="round"/>
+   <path d="M${150-eyeDX+37} 148 Q150 140 ${150+eyeDX-37} 148" stroke="#0b0f1a" stroke-width="7" fill="none"/></g>`:
+  acc==='gorro'?`<path d="M52 108 C52 44 96 14 150 14 C204 14 248 44 248 108 L52 108Z" fill="#7f1d2d"/>
+   <path d="M76 96 C78 56 104 30 138 22 M224 96 C222 56 196 30 162 22 M108 100 C110 62 126 38 146 28 M192 100 C190 62 174 38 154 28" stroke="#5b1220" stroke-width="5" fill="none" opacity=".65"/>
+   <circle cx="150" cy="16" r="17" fill="#f8fafc"/><circle cx="143" cy="11" r="6" fill="#ffffff"/>
+   <rect x="46" y="96" width="208" height="30" rx="15" fill="#991b2f"/>
+   <path d="M66 100 v22 M90 100 v22 M114 100 v22 M138 100 v22 M162 100 v22 M186 100 v22 M210 100 v22 M234 100 v22" stroke="#5b1220" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+   ${shine('M84 52 Q118 28 160 26',7,.35)}`:
+  acc==='fone'?`<path d="M${fx-8} 160 C${fx-14} 52 92 18 150 18 C208 18 ${fxr+14} 52 ${fxr+8} 160" fill="none" stroke="#111827" stroke-width="15" stroke-linecap="round"/>
+   <path d="M${fx-8} 160 C${fx-14} 52 92 18 150 18 C208 18 ${fxr+14} 52 ${fxr+8} 160" fill="none" stroke="${look.accent}" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+   <ellipse cx="${fx-8}" cy="162" rx="19" ry="31" fill="#111827"/><ellipse cx="${fxr+8}" cy="162" rx="19" ry="31" fill="#111827"/>
+   <ellipse cx="${fx-8}" cy="162" rx="10" ry="21" fill="#1f2a44"/><ellipse cx="${fxr+8}" cy="162" rx="10" ry="21" fill="#1f2a44"/>
+   <circle cx="${fx-8}" cy="162" r="5" fill="${look.accent}"/><circle cx="${fxr+8}" cy="162" r="5" fill="${look.accent}"/>
+   <path d="M${fxr+6} 190 Q${fxr-8} 226 196 236" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+   <circle cx="192" cy="237" r="8" fill="#111827"/><circle cx="192" cy="237" r="3.5" fill="#38bdf8"/>`:
+  acc==='cachecol'?`<path d="M84 262 Q150 292 216 262 L224 300 Q150 332 76 300Z" fill="#0e7490"/>
+   <path d="M84 262 Q150 292 216 262 L220 282 Q150 312 80 282Z" fill="#155e75"/>
+   <path d="M178 296 L206 296 L216 372 L182 372Z" fill="#0e7490"/>
+   <path d="M182 322 h30 M186 348 h28" stroke="#f4c95d" stroke-width="7"/>
+   <path d="M186 372 v14 M198 372 v14 M210 372 v14" stroke="#0e7490" stroke-width="6" stroke-linecap="round"/>
+   ${shine('M96 272 Q150 296 204 272',6,.35)}`:
+  acc==='colar'?`<path d="M104 272 Q150 330 196 272" fill="none" stroke="#e8b64c" stroke-width="5" stroke-dasharray="1 9" stroke-linecap="round"/>
+   <circle cx="150" cy="320" r="17" fill="#f4c95d" stroke="#b97f16" stroke-width="3.5"/>
+   <path d="M157 308 a13 13 0 1 0 6 17 a10.5 10.5 0 1 1 -6 -17Z" fill="#7c5510"/>`:
+  acc==='tiara'?`<path d="M${fx+8} 116 C${fx+16} 54 104 30 150 30 C196 30 ${fxr-16} 54 ${fxr-8} 116" fill="none" stroke="#e8b64c" stroke-width="9" stroke-linecap="round"/>
+   <path d="M150 22 l7 14 15 2 -11 10 3 15 -14-8 -14 8 3-15 -11-10 15-2Z" fill="#f4c95d" stroke="#b97f16" stroke-width="2.5"/>
+   <circle cx="${fx+34}" cy="58" r="6" fill="#f9a8d4"/><circle cx="${fxr-34}" cy="58" r="6" fill="#f9a8d4"/>
+   <circle cx="112" cy="36" r="5" fill="#7dd3fc"/><circle cx="188" cy="36" r="5" fill="#7dd3fc"/>`:
+  acc==='laco'?`<g transform="rotate(14 204 58)"><path d="M204 58 L152 26 Q138 58 152 90Z" fill="#e11d63"/><path d="M204 58 L256 26 Q270 58 256 90Z" fill="#e11d63"/>
+   <path d="M204 58 L164 38 Q156 58 164 78Z M204 58 L244 38 Q252 58 244 78Z" fill="#fb7185"/>
+   <circle cx="204" cy="58" r="14" fill="#be123c"/><circle cx="199" cy="52" r="4.5" fill="#ffffff" opacity=".65"/></g>`:
+  acc==='bigode'?`<path d="M104 218 Q128 200 150 212 Q172 200 196 218 Q188 238 164 234 Q150 232 150 224 Q150 232 136 234 Q112 238 104 218Z" fill="url(#${uid}hair)"/>
+   <path d="M114 220 Q132 210 146 216 M186 220 Q168 210 154 216" stroke="${hairL}" stroke-width="3.5" fill="none" opacity=".5" stroke-linecap="round"/>`:
+  acc==='bandana'?`<path d="M${fx-6} 118 C${fx-2} 58 96 26 150 26 C204 26 ${fxr+2} 58 ${fxr+6} 118 C${fxr-30} 100 104 100 ${fx-6} 118Z" fill="#14532d"/>
+   <path d="M${fx-6} 118 C104 100 ${fxr-30} 100 ${fxr+6} 118 L${fxr+2} 134 C${fxr-32} 117 104 117 ${fx-2} 134Z" fill="#166534"/>
+   <circle cx="104" cy="62" r="6" fill="#fde68a"/><circle cx="150" cy="48" r="6" fill="#fde68a"/><circle cx="196" cy="62" r="6" fill="#fde68a"/>
+   <circle cx="126" cy="86" r="5" fill="#fde68a" opacity=".85"/><circle cx="176" cy="86" r="5" fill="#fde68a" opacity=".85"/>
+   <path d="M${fxr+2} 112 q26 6 22 34 q-16-4-24-18Z" fill="#14532d"/><circle cx="${fxr+4}" cy="114" r="9" fill="#166534"/>`:'';
  const wrinkles=
   expr==='surpreso'?`<path d="M104 100 Q150 92 196 100 M114 88 Q150 81 186 88" stroke="${skinDD}" stroke-width="2.6" fill="none" opacity=".26" stroke-linecap="round"/>`:
   expr==='raiva'||expr==='preocupado'?`<path d="M141 118 L143 140 M159 118 L157 140" stroke="${skinDD}" stroke-width="3" fill="none" opacity=".4" stroke-linecap="round"/>`:
@@ -1497,8 +1562,8 @@ function refreshEditor(){
  inEditor=true;$('preview').innerHTML=portrait('jogador','serio');inEditor=false;
  renderHero();
  optionGroup($('genderOpts'),[{label:'♂ Masculino',value:'masculino'},{label:'♀ Feminino',value:'feminino'}],'gender',{className:'pill',label:true,onPick:g=>{
-   if(g==='feminino'){if(player.hair==='careca')player.hair='longo';if(player.accessory==='barba')player.accessory='brinco'}
-   else{if(player.hair==='coque')player.hair='curto';if(player.accessory==='brinco')player.accessory='nenhum'}
+   if(g==='feminino'){if(player.hair==='careca')player.hair='longo';if(['barba','bigode','bandana'].includes(player.accessory))player.accessory='brinco'}
+   else{if(player.hair==='coque')player.hair='curto';if(['brinco','tiara','laco'].includes(player.accessory))player.accessory='nenhum'}
  }});
  if(SKIN_OLD[player.skin])player.skin=SKIN_OLD[player.skin];
  const skinSel=SKIN_TONES.find(t=>t.value===player.skin)||SKIN_TONES[2];player.skin=skinSel.value;$('skinName').textContent=skinSel.label;
@@ -1508,9 +1573,10 @@ function refreshEditor(){
  if(UNIFORM_OLD[player.uniform])player.uniform=UNIFORM_OLD[player.uniform];
  const uniformSel=UNIFORMS.find(u=>u.value===player.uniform)||UNIFORMS[0];player.uniform=uniformSel.value;$('uniformName').textContent=uniformSel.label;
  optionGroup($('uniformOpts'),UNIFORMS,'uniform',{className:'swatch'});
+ const ACC_COMUNS=[{label:'Nenhum',value:'nenhum'},{label:'Óculos',value:'oculos'},{label:'Óculos de sol',value:'oculos-sol'},{label:'Boné',value:'bone'},{label:'Chapéu',value:'chapeu'},{label:'Gorro',value:'gorro'},{label:'Fone',value:'fone'},{label:'Cachecol',value:'cachecol'},{label:'Colar',value:'colar'}];
  optionGroup($('accessoryOpts'),player.gender==='feminino'
-  ?[{label:'Nenhum',value:'nenhum'},{label:'Óculos',value:'oculos'},{label:'Brincos',value:'brinco'},{label:'Boné',value:'bone'},{label:'Chapéu',value:'chapeu'}]
-  :[{label:'Nenhum',value:'nenhum'},{label:'Óculos',value:'oculos'},{label:'Barba',value:'barba'},{label:'Boné',value:'bone'},{label:'Chapéu',value:'chapeu'}],'accessory',{className:'pill',label:true});
+  ?[...ACC_COMUNS,{label:'Brincos',value:'brinco'},{label:'Tiara',value:'tiara'},{label:'Laço',value:'laco'}]
+  :[...ACC_COMUNS,{label:'Barba',value:'barba'},{label:'Bigode',value:'bigode'},{label:'Bandana',value:'bandana'}],'accessory',{className:'pill',label:true});
 }
 $('playerName').addEventListener('input',e=>{player.name=e.target.value.trim()||'Alex Ribeiro'});refreshEditor();
 
