@@ -191,7 +191,8 @@ select option{color:#111}
 #home .badge{margin-top:16px;color:#fca5a5;border-color:#ef444466;background:#ef444414}
 #home h1{text-transform:uppercase;letter-spacing:.01em;text-shadow:0 4px 0 #00000088,0 14px 34px #000c;margin:14px 0 8px}
 #home h1 span{color:var(--gold);box-shadow:inset 0 -10px 0 #b91c1c66}
-.tagline{font-family:Georgia,serif;font-style:italic;font-size:18px;color:#e7e5e4;margin:0 0 14px}
+.tagline{font-family:Georgia,serif;font-style:italic;font-size:18px;color:#e7e5e4;margin:0 0 8px}
+.producer{display:inline-flex;align-self:flex-start;padding:5px 11px;border:1px solid #e8b64c88;border-radius:999px;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:#05070d99;margin:0 0 14px}
 .caseSummary{border:1px solid #ffffff22;border-left:4px solid #dc2626;background:linear-gradient(180deg,#111827e6,#0b1122e6);border-radius:14px;padding:14px 16px;box-shadow:0 16px 34px #0009}
 .caseSummary .csLabel{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.2em;color:#f87171;text-transform:uppercase}
 .caseSummary p{margin:7px 0 0;color:#dbe2f0}
@@ -579,6 +580,7 @@ select option{color:#111}
       <h1 id="gameTitle">Casos da<br><span>Meia-Noite</span></h1>
     </div>
     <p class="tagline" id="tagline">20 histórias totalmente diferentes que vão te surpreender.</p>
+    <p class="producer">JWJ Produções</p>
     <button class="musicHint" id="musicHint" onclick="homeMusicTap()"><span class="eq"><i></i><i></i><i></i></span><span id="musicHintText">Toque para ouvir a trilha de suspense</span></button>
     <div class="storyHead"><label>Escolha uma história</label><span class="storyProgress" id="storyProgress">0/20 resolvidas</span></div>
     <div class="storyGrid" id="storyGrid" aria-label="Histórias de terror variado"></div>
@@ -611,7 +613,7 @@ select option{color:#111}
     <button class="primary" id="createBtn" onclick="show('create')">🕵 Novo jogo</button>
     <button class="secondary" id="deleteSaveBtn" onclick="deleteSave()" style="display:none;margin-top:10px">Apagar progresso salvo</button>
     <p class="warnLine">Todo suspeito mente. Nem toda pista diz a verdade.</p>
-    <p class="install">Versão 28 · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
+    <p class="install">Versão 29 · JWJ Produções · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
   </section>
 
   <section id="create" class="screen">

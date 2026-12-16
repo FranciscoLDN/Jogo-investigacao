@@ -1,5 +1,7 @@
 # Casos da Meia-Noite — Terror Variado
 
+**JWJ Produções**
+
 Jogo de investigação de terror para celular (iPhone e Android), em português, com **20 histórias diferentes**, cada uma com um tema próprio — **sem repetir criatura**: se já teve lobisomem, não tem outro; se já teve fantasma, não tem outro. **O personagem muda a cada história** — policial, detetive, pessoa comum e outras profissões — com elenco diferente em cada caso e roupa própria do papel.
 
 ## As 20 histórias

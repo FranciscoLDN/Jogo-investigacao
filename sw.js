@@ -1,4 +1,4 @@
-const CACHE='casos-meia-noite-v28-pistas-topo-livres';
+const CACHE='casos-meia-noite-v29-jwj-producoes';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{
  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));
