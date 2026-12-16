@@ -499,6 +499,34 @@ select option{color:#111}
 .storyCard .sIcon{width:58px;height:58px}
 .storyCard:after{content:"☠";color:#7f1d1d;opacity:.22}
 @media (prefers-reduced-motion:reduce){.scaryEyes{animation:none}}
+
+/* Pistas do topo livres (v28): a fileira de cima nascia a 27% da cena e
+   ficava atrás da barra do capítulo e dos selos CENA DO CRIME/Examinados.
+   Na investigação a barra compacta, os selos descem para logo abaixo dela
+   e as fileiras são distribuídas entre uma faixa livre no topo e a fita
+   policial embaixo, conforme a altura real da cena. A caixa de texto
+   também compacta só nessa tela, ganhando altura para a cena. */
+#game.investigating{--spotTop:calc(140px + env(safe-area-inset-top));--spotSpan:calc(238px + env(safe-area-inset-top))}
+#game.investigating .chapter{padding:7px 11px}
+#game.investigating .meter,#game.investigating .tensionMeter{display:none}
+#game.investigating .sceneTag,#game.investigating .sceneCount{top:calc(64px + env(safe-area-inset-top));font-size:11px;padding:6px 10px}
+#game.investigating .sceneTag{max-width:56%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#game.investigating .dialogue{padding:12px 14px}
+#game.investigating #dialogText{font-size:16px;line-height:1.42;min-height:0}
+#game.investigating .speaker{margin-bottom:7px}
+#game.investigating .hint{display:none}
+#game.investigating #actionArea .primary{min-height:48px;padding:12px 16px;margin-top:10px!important}
+.spot{width:84px;height:92px}
+.spot .clue3d{width:80px;height:74px}
+.spot small{top:74px;max-width:92px;font-size:10.5px;line-height:1.08;padding:3px 7px}
+.spot.edgeB small{top:74px;bottom:auto}
+@media(max-width:390px){.spot{width:80px;height:88px}.spot .clue3d{width:76px;height:70px}.spot small{top:70px;max-width:86px;font-size:10px}}
+@media(max-height:640px){
+ #game.investigating{--spotTop:calc(126px + env(safe-area-inset-top));--spotSpan:calc(218px + env(safe-area-inset-top))}
+ #game.investigating .dialogue{max-height:40dvh}
+ .spot{width:74px;height:80px}.spot .clue3d{width:70px;height:64px}
+ .spot small,.spot.edgeB small{top:63px;font-size:9.5px;max-width:82px}
+}
 </style>
 </head>
 <body>
@@ -583,7 +611,7 @@ select option{color:#111}
     <button class="primary" id="createBtn" onclick="show('create')">🕵 Novo jogo</button>
     <button class="secondary" id="deleteSaveBtn" onclick="deleteSave()" style="display:none;margin-top:10px">Apagar progresso salvo</button>
     <p class="warnLine">Todo suspeito mente. Nem toda pista diz a verdade.</p>
-    <p class="install">Versão 27 · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
+    <p class="install">Versão 28 · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
   </section>
 
   <section id="create" class="screen">
@@ -4748,7 +4776,7 @@ function setDecor(bg){
 function runStep(){
  const s=queue[stepIndex];saveGame();$('actionArea').innerHTML='';$('nextRow').style.display='flex';
  if(s&&s.t!=='clue')pulseDialogue();
- if(!s||s.t!=='investigate'){$('crimeScene').className='crimeScene';$('crimeScene').innerHTML='';$('actors').style.visibility='visible'}
+ if(!s||s.t!=='investigate'){$('game').classList.remove('investigating');$('crimeScene').className='crimeScene';$('crimeScene').innerHTML='';$('actors').style.visibility='visible'}
  if(!s)return;
  if(s.t==='chapter'){
   $('chapterLabel').textContent=s.title;$('progressBar').style.width=Math.round(s.n/15*100)+'%';setDecor(s.bg);
@@ -4915,6 +4943,7 @@ function layoutSpots(spots){
 }
 function showInvestigation(kind){
  kind=kind==='scene2'?'scene2':'scene1';
+ $('game').classList.add('investigating');
  const st=currentStory,scene=st[kind],second=kind==='scene2';
  setDecor(second?'story-secondary':'story-primary');
  $('actionArea').innerHTML='';
@@ -4939,7 +4968,7 @@ function showInvestigation(kind){
  spots.forEach((sp,spotIndex)=>{
   const b=document.createElement('button');b.type='button';b.style.animationDelay=(spotIndex*.07)+'s, '+(spotIndex*.11)+'s';
   b.className='spot'+(examined.has(sp.id)?' done':'')+(sp.x>80?' edgeR':sp.x<20?' edgeL':'')+(sp.y>=85?' edgeB':'');
-  b.style.left=sp.x+'%';b.style.top=sp.y+'%';
+  b.style.left=sp.x+'%';const spotRow=sp.y<=27?0:sp.y<=52?1:2;b.style.top='calc(var(--spotTop) + (100% - var(--spotSpan)) * '+(spotRow/2)+')';
   b.setAttribute('aria-label',sp.label);
   b.innerHTML=clueObjectArt(sp,spotIndex,examined.has(sp.id))+`<small>${escHtml(sp.label)}</small>`;
   b.onclick=()=>{
