@@ -326,7 +326,25 @@ select option{color:#111}
 .chapterScan{position:absolute;z-index:2;top:-15%;bottom:-15%;left:0;width:34%;pointer-events:none;opacity:0;
  background:linear-gradient(90deg,transparent,rgba(254,243,199,.34),rgba(254,243,199,.06),transparent);transform:skewX(-12deg)}
 .chapterOverlay.show .chapterScan{animation:chapterScan 3s ease-in-out both}
-.chapterCreature{position:absolute;z-index:1;top:12%;left:0;font-size:clamp(58px,17vw,92px);opacity:0;filter:drop-shadow(0 18px 20px #000c)}
+.chapterCreature{position:absolute;z-index:2;top:2%;left:0;font-size:clamp(150px,42vw,240px);line-height:1;opacity:0;filter:drop-shadow(0 24px 26px #000d) drop-shadow(0 0 34px rgba(220,38,38,.45))}
+.chapterCreatureShadow{position:absolute;z-index:1;top:-4%;left:0;font-size:clamp(210px,58vw,330px);line-height:1;opacity:0;filter:blur(7px) brightness(0);pointer-events:none}
+.chapterOverlay.show .chapterCreatureShadow{animation:chapterCreatureShadow 3s ease-in-out both}
+.chapterGlow{position:absolute;z-index:0;top:-12%;left:50%;width:130%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle,rgba(220,38,38,.34),rgba(220,38,38,.1) 42%,transparent 68%)}
+.chapterOverlay.show .chapterGlow{animation:chapterGlow 3s ease-in-out both}
+.chapterClaws{position:absolute;z-index:3;top:9%;right:7%;display:flex;gap:9px;opacity:0;pointer-events:none}
+.chapterClaws i{display:block;width:7px;height:104px;border-radius:99px;background:linear-gradient(180deg,#fecaca,#dc2626 55%,transparent);transform:rotate(17deg);box-shadow:0 0 16px rgba(220,38,38,.75)}
+.chapterClaws i:nth-child(2){height:128px;margin-top:-8px}.chapterClaws i:nth-child(3){height:92px;margin-top:8px}
+.chapterOverlay.show .chapterClaws{animation:chapterClaws 3s ease-in-out both}
+@keyframes chapterCreatureShadow{0%{transform:translate(-70%,26px) scale(.9);opacity:0}26%{opacity:.5}58%{transform:translate(34vw,6px) scale(1.08);opacity:.55}100%{transform:translate(96vw,22px) scale(.96);opacity:0}}
+@keyframes chapterGlow{0%,100%{opacity:0}24%,76%{opacity:1}52%{opacity:.72}}
+@keyframes chapterClaws{0%,46%{opacity:0;transform:translateY(-26px)}60%{opacity:1;transform:none}84%,100%{opacity:0;transform:translateY(18px)}}
+#home .heroCreature{position:absolute;z-index:2;top:-16px;right:-8px;font-size:168px;line-height:1;opacity:.94;pointer-events:none;filter:drop-shadow(0 20px 22px #000c) drop-shadow(0 0 30px rgba(220,38,38,.5));animation:heroCreatureFloat 3.6s ease-in-out infinite}
+#home .heroCreature:before{content:"";position:absolute;inset:6% -14% -8% -14%;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(220,38,38,.36),transparent 68%)}
+@keyframes heroCreatureFloat{0%,100%{transform:translateY(0) rotate(-3deg) scale(1)}50%{transform:translateY(-13px) rotate(2deg) scale(1.05)}}
+.choice.twist{border:2px solid var(--gold);background:linear-gradient(135deg,rgba(232,182,76,.24),rgba(220,38,38,.16));box-shadow:0 10px 26px rgba(0,0,0,.42),0 0 0 3px rgba(232,182,76,.16)}
+.qCount.twistHint{color:#fca5a5}
+.whatsappBtn{width:100%;border:0;border-radius:16px;padding:16px 18px;font-weight:900;min-height:56px;color:#06281a;background:linear-gradient(180deg,#4be38a,#1fa855);box-shadow:0 14px 30px rgba(31,168,85,.32)}
+.whatsappBtn:active{transform:translateY(1px)}
 .chapterOverlay.show .chapterCreature{animation:chapterCreature 3s ease-in-out both}
 .chapterMagnifier{position:absolute;z-index:5;left:8%;bottom:13%;font-size:clamp(46px,14vw,72px);opacity:0;filter:drop-shadow(0 14px 16px #000c)}
 .chapterOverlay.show .chapterMagnifier{animation:chapterMagnifier 3s ease-in-out both}
@@ -337,7 +355,7 @@ select option{color:#111}
 @keyframes chapterOverlay{0%{opacity:0;visibility:visible}8%,88%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 @keyframes chapterProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes chapterScan{0%{transform:translateX(-130%) skewX(-12deg);opacity:0}14%{opacity:1}82%{opacity:1}100%{transform:translateX(390%) skewX(-12deg);opacity:0}}
-@keyframes chapterCreature{0%{transform:translate(-110%,18px) rotate(-5deg) scale(.9);opacity:0}22%{opacity:.92}58%{transform:translate(52vw,-14px) rotate(3deg) scale(1.04);opacity:.92}100%{transform:translate(112vw,16px) rotate(6deg) scale(.94);opacity:0}}
+@keyframes chapterCreature{0%{transform:translate(-112%,34px) rotate(-6deg) scale(.86);opacity:0}24%{opacity:1}46%{transform:translate(30vw,-6px) rotate(-2deg) scale(1.18);opacity:1}62%{transform:translate(42vw,2px) rotate(2deg) scale(1.24);opacity:1}100%{transform:translate(114vw,30px) rotate(6deg) scale(.94);opacity:0}}
 @keyframes chapterMagnifier{0%{transform:translate(-70px,36px) rotate(-18deg);opacity:0}18%{opacity:1}42%{transform:translate(24vw,-34px) rotate(8deg)}68%{transform:translate(52vw,18px) rotate(-7deg)}88%{opacity:1}100%{transform:translate(72vw,-22px) rotate(12deg);opacity:0}}
 @keyframes chapterMarker{0%{transform:scale(.25) translateY(22px);opacity:0}18%,82%{transform:scale(1) translateY(0);opacity:1}100%{transform:scale(.8) translateY(-12px);opacity:0}}
 .chapterOverlay.show .chapterCard{animation:chapterCard 3s cubic-bezier(.2,.9,.25,1) both}
@@ -441,7 +459,7 @@ select option{color:#111}
  .spot,.spot.done:after,#sceneActor.sceneReact,.arrestScene.play .arrestLights,.arrestScene.play .arrestActor,
  .arrestScene.play .arrestCuffs,.arrestScene.play .arrestBars,.arrestScene.play .arrestStamp,
  .arrestScene.play .arrestCaption span,.arrestScene.play .arrestReplay{animation:none!important}
- .chapterOverlay.show{opacity:1;visibility:visible}.chapterOverlay.show .chapterScan,.chapterOverlay.show .chapterCreature,.chapterOverlay.show .chapterMagnifier,.chapterOverlay.show .chapterMarker{display:none}.arrestCaption .cap1,.arrestCaption .cap2{opacity:0}.arrestCaption .cap3{opacity:1}
+ .chapterOverlay.show{opacity:1;visibility:visible}.chapterOverlay.show .chapterScan,.chapterOverlay.show .chapterCreature,.chapterOverlay.show .chapterCreatureShadow,.chapterOverlay.show .chapterGlow,.chapterOverlay.show .chapterClaws,.chapterOverlay.show .chapterMagnifier,.chapterOverlay.show .chapterMarker{display:none}#home .heroCreature{animation:none}.arrestCaption .cap1,.arrestCaption .cap2{opacity:0}.arrestCaption .cap3{opacity:1}
 }
 
 /* Fundos temáticos, pistas 3D e tela principal sem marcador no rosto */
@@ -535,6 +553,7 @@ select option{color:#111}
       <div class="heroWindow"></div><div class="heroMoon"></div>
       <div class="heroFrame"></div><div class="heroSpot"></div>
       <svg class="heroClock" viewBox="0 0 512 512" aria-hidden="true"><use href="#logoRelogio"/></svg>
+      <div class="heroCreature" id="heroCreature" aria-hidden="true"></div>
       <div class="heroChars" id="heroChars"></div>
       <div class="heroTape"><span>CENA DO CRIME · NÃO ULTRAPASSE · CENA DO CRIME</span></div>
     </div>
@@ -556,7 +575,7 @@ select option{color:#111}
     <button class="primary" id="createBtn" onclick="show('create')">🕵 Criar seu investigador</button>
     <button class="secondary" id="deleteSaveBtn" onclick="deleteSave()" style="display:none;margin-top:10px">Apagar progresso salvo</button>
     <p class="warnLine">Todo suspeito mente. Nem toda pista diz a verdade.</p>
-    <p class="install">Versão 25 · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
+    <p class="install">Versão 26 · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
   </section>
 
   <section id="create" class="screen">
@@ -620,6 +639,8 @@ select option{color:#111}
       <div class="stat"><b id="statDeduce">0</b>deduções corretas</div>
       <div class="stat"><b id="statCred">0</b>credibilidade final</div>
     </div>
+    <button class="whatsappBtn" onclick="shareResultWhatsApp()">💬 Compartilhar resultado no WhatsApp</button>
+    <div style="height:10px"></div>
     <button class="primary" onclick="startGame()">Jogar esta história de novo</button>
     <div style="height:10px"></div>
     <button class="secondary" onclick="show('home')">Escolher outra história</button>
@@ -664,7 +685,7 @@ let chars={
 };
 let clueDefs={};
 let queue=[],stepIndex=0,clues=new Set(),trust=0,flags={},currentActors=[],examined=new Set();
-let difficulty='medio',credibility=3,deductions=0,cleared=new Set(),asked=new Set(),questionsLeft=2;
+let difficulty='medio',credibility=3,deductions=0,cleared=new Set(),asked=new Set(),questionsLeft=2,twistsUsed=0,lastResult=null;
 const SAVE_KEY='relogio-meia-noite-progresso-v1';
 let chapterAnimationTimer=null,chapterAnimationActive=false;
 const DIFF={facil:{cred:5,questions:3,label:'Fácil',desc:'3 perguntas por suspeito, dicas nas deduções e mais credibilidade. Para conhecer a história.'},
@@ -1574,6 +1595,7 @@ function clueObjectArt(sp,index,done){
 
 function renderHero(){const hero=$('heroChars');if(hero)hero.innerHTML=`<div class="hc side">${portrait(chars.s1?'s1':'delegada','preocupado')}</div><div class="hc">${portrait('jogador','serio')}</div><div class="hc side">${portrait('delegada','neutro')}</div>`;
  const bg=$('heroThemeBg'),art=$('heroArt');
+ const hc=$('heroCreature');if(hc&&currentStory)hc.textContent=currentStory.creatureIcon||'👻';
  if(bg&&currentStory){bg.innerHTML=storyBgArt('story-primary',currentStory,'hero');if(art){art.dataset.themed='1';art.dataset.story=currentStory.id;art.setAttribute('aria-label','Cenário de '+currentStory.title)}}
 }
 function refreshEditor(){
@@ -4514,7 +4536,7 @@ function interrogate(who,intro,options){return{t:'interrogate',who,intro,options
 function deduce(prompt,options,hint,explain){return{t:'deduce',prompt,options,hint,explain,tries:0}}
 function chapter(n,title,bg){return{t:'chapter',n,title,bg}}
 function startGame(){
- finishChapterAnimation();initAudio();setupStory(selectedStoryId);stopMusic();currentChapter=1;lastReaction='';refreshEditor();queue=buildScript(currentStory);stepIndex=0;clues=new Set();cleared=new Set();asked=new Set();trust=0;deductions=0;credibility=DIFF[difficulty].cred;flags={};examined=new Set();updateClues();updateCred();show('game');runStep();
+ finishChapterAnimation();initAudio();setupStory(selectedStoryId);stopMusic();currentChapter=1;lastReaction='';refreshEditor();queue=buildScript(currentStory);stepIndex=0;clues=new Set();cleared=new Set();asked=new Set();trust=0;deductions=0;twistsUsed=0;lastResult=null;credibility=DIFF[difficulty].cred;flags={};examined=new Set();updateClues();updateCred();show('game');runStep();
 }
 /* ===== Salvar progresso + Continuar (automático, no aparelho) ===== */
 function saveGame(){
@@ -4523,7 +4545,7 @@ function saveGame(){
   const q=queue.map(st=>st.t==='resumeInterrogate'?{t:st.t,refIndex:queue.indexOf(st.ref)}:st);
   localStorage.setItem(SAVE_KEY,JSON.stringify({v:2,savedAt:Date.now(),storyId:currentStory?currentStory.id:selectedStoryId,player,difficulty,stepIndex,queue:q,
    clues:[...clues],cleared:[...cleared],asked:[...asked],examined:[...examined],
-   trust,credibility,deductions,questionsLeft}));
+   trust,credibility,deductions,questionsLeft,twistsUsed}));
   if($('home')&&$('home').classList.contains('active'))refreshContinue();
  }catch(e){}
 }
@@ -4583,7 +4605,7 @@ function continueGameInner(sv){
  queue.forEach(st=>{if(st.t==='resumeInterrogate')st.ref=queue[st.refIndex]});
  stepIndex=sv.stepIndex||0;clues=new Set(sv.clues||[]);cleared=new Set(sv.cleared||[]);
  asked=new Set(sv.asked||[]);examined=new Set(sv.examined||[]);
- trust=sv.trust||0;credibility=sv.credibility!=null?sv.credibility:DIFF[difficulty].cred;
+ trust=sv.trust||0;twistsUsed=sv.twistsUsed||0;credibility=sv.credibility!=null?sv.credibility:DIFF[difficulty].cred;
  deductions=sv.deductions||0;questionsLeft=sv.questionsLeft!=null?sv.questionsLeft:DIFF[difficulty].questions;
  lastReaction='';updateClues();updateCred();
  let chap=null;queue.slice(0,stepIndex+1).forEach(st=>{if(st.t==='chapter')chap=st});
@@ -4617,7 +4639,7 @@ function showChapterAnimation(s){
  finishChapterAnimation();
  const creature=(currentStory&&currentStory.creatureIcon)||'👻';
  const chapterName=String(s.title||'').replace(/^Capítulo \d+ · /,'')||('Capítulo '+s.n);
- ov.innerHTML=`<div class="chapterThemeBg" aria-hidden="true">${currentStory?storyBgArt(s.bg,currentStory,'chapter'):''}</div><div class="chapterCreature" aria-hidden="true">${creature}</div><div class="chapterScan" aria-hidden="true"></div><div class="chapterMarker m1" aria-hidden="true"></div><div class="chapterMarker m2" aria-hidden="true"></div><div class="chapterMarker m3" aria-hidden="true"></div><div class="chapterMagnifier" aria-hidden="true">🔎</div><div class="chapterCard"><small>Capítulo ${s.n} de 15</small><b>${escHtml(chapterName)}</b><div class="chapterProgress"><u></u></div><i></i></div>`;
+ ov.innerHTML=`<div class="chapterThemeBg" aria-hidden="true">${currentStory?storyBgArt(s.bg,currentStory,'chapter'):''}</div><div class="chapterGlow" aria-hidden="true"></div><div class="chapterCreatureShadow" aria-hidden="true">${creature}</div><div class="chapterCreature" aria-hidden="true">${creature}</div><div class="chapterClaws" aria-hidden="true"><i></i><i></i><i></i></div><div class="chapterScan" aria-hidden="true"></div><div class="chapterMarker m1" aria-hidden="true"></div><div class="chapterMarker m2" aria-hidden="true"></div><div class="chapterMarker m3" aria-hidden="true"></div><div class="chapterMagnifier" aria-hidden="true">🔎</div><div class="chapterCard"><small>Capítulo ${s.n} de 15</small><b>${escHtml(chapterName)}</b><div class="chapterProgress"><u></u></div><i></i></div>`;
  ov.setAttribute('aria-label','Capítulo '+s.n+' de 15: '+chapterName);
  chapterAnimationActive=true;
  const btn=$('nextBtn');if(btn){btn.disabled=false;btn.textContent='Pular animação ›'}
@@ -4711,6 +4733,32 @@ function runStep(){
  if(s.t==='deduce'){showDeduce(s);return}
  if(s.t==='final'){showFinal();return}
 }
+
+/* Reviravolta: resposta que entrega pista ou desmonta pista falsa abre uma
+   contradição — o jogador pode apertar nela com uma pergunta extra. */
+function twistBeat(s,op){
+ const who=s.who,name=val(chars[who].name),first=name.split(' ')[0];
+ const clueId=op.clear||op.clue,def=clueDefs[clueId]||{};
+ const theme=(currentStory&&currentStory.theme)||'lenda';
+ if(op.clear)return[
+  say('jogador','surpreso','Espera, '+first+'. Então “'+(def.title||'essa pista')+'” era uma armadilha para culpar a lenda do '+theme.toLowerCase()+'... Quem montou isso sabia exatamente onde olhar.',['jogador',who]),
+  say(who,'surpreso','Eu... eu não tinha pensado assim. Se foi armadilha, o culpado conhece todo mundo aqui.',[who,'jogador'])];
+ return[
+  say('jogador','surpreso','Isso muda o rumo do caso, '+first+'. “'+(def.title||'Essa pista')+'” não combina com a história que contaram sobre o '+theme.toLowerCase()+'.',['jogador',who]),
+  say(who,'preocupado','...Você percebeu rápido demais. Talvez eu tenha escondido uma parte.',[who,'jogador'])];
+}
+function twistOption(s,op){
+ const who=s.who,name=val(chars[who].name),first=name.split(' ')[0];
+ const clueId=op.clear||op.clue,def=clueDefs[clueId]||{};
+ const theme=(currentStory&&currentStory.theme)||'lenda';
+ return{id:'twist-'+op.id,twist:true,trust:1,
+  label:'⚡ Apertar na contradição: “'+first+', o que você ainda não contou?”',
+  reply:[
+   say('jogador','serio','Sem rodeio agora. “'+(def.title||'Essa pista')+'” derruba a versão da lenda do '+theme.toLowerCase()+'. Quem ganha com todo mundo acreditando nela?',['jogador',who]),
+   say(who,'surpreso','Tá bom! Eu vi movimento onde não devia ter ninguém — e fiquei quieto porque achei que a culpa ia cair em mim.',[who,'jogador']),
+   say(who,'triste','Não fui eu. Mas quem fez isso contou com o medo de todo mundo para ninguém fazer a pergunta certa. Você fez.',[who,'jogador']),
+   say('jogador','pensativo','Então o terror era o disfarce perfeito. Anotado — isso vai pesar na acusação.',['jogador',who])]};
+}
 function showInterrogate(s){
  const who=s.who;
  if(!chars[who]){stepIndex++;runStep();return}
@@ -4722,12 +4770,14 @@ function showInterrogate(s){
 function renderQuestions(s){
  $('actionArea').innerHTML='';
  const info=document.createElement('div');info.className='qCount';
- info.textContent=questionsLeft>0?`Perguntas restantes com ${val(chars[s.who].name)}: ${questionsLeft} — escolha bem.`:'Sem perguntas restantes. Hora de seguir.';
+ const twistOpen=s.options.some(o=>o.twist&&!asked.has(o.id));
+ if(twistOpen)info.classList.add('twistHint');
+ info.textContent=questionsLeft>0?(twistOpen?'⚡ Reviravolta: uma contradição apareceu — aperte nela. Perguntas restantes: '+questionsLeft:`Perguntas restantes com ${val(chars[s.who].name)}: ${questionsLeft} — escolha bem.`):'Sem perguntas restantes. Hora de seguir.';
  $('actionArea').appendChild(info);
  const box=document.createElement('div');box.className='choices';
  s.options.forEach(op=>{
   if(asked.has(op.id))return;
-  const b=document.createElement('button');b.className='choice';b.textContent=op.label;b.disabled=questionsLeft<=0;b.style.opacity=b.disabled?.4:1;
+  const b=document.createElement('button');b.className='choice'+(op.twist?' twist':'');b.textContent=op.label;b.disabled=questionsLeft<=0;b.style.opacity=b.disabled?.4:1;
   b.onclick=()=>{
    asked.add(op.id);questionsLeft--;
    if(op.trust)trust+=op.trust;
@@ -4735,7 +4785,12 @@ function renderQuestions(s){
    if(op.clear)clearClue(op.clear);
    if(op.cred)loseCred(val(chars[s.who].name)+' se fechou. Acusação sem prova tem consequência.');
    if(op.close)questionsLeft=0;
+   if(op.twist)twistsUsed++;
    const replies=[...(op.reply||[])];
+   if(!op.twist&&(op.clue||op.clear)){
+     replies.push(...twistBeat(s,op));
+     if(questionsLeft>0&&!s.options.some(o=>o.id==='twist-'+op.id))s.options.push(twistOption(s,op));
+   }
    if(questionsLeft>0&&s.options.some(o=>!asked.has(o.id))){
      queue.splice(stepIndex+1,0,...replies,{t:'resumeInterrogate',ref:s});
    }else{
@@ -4935,6 +4990,24 @@ const REAL_SUPERNATURAL={
  'mumia-museu':'Mas nem tudo era truque: de dentro do sarcófago fechado veio uma batida lenta, e a poeira desenhou pegadas que terminavam na parede. A múmia era real — só não era a culpada.',
  'abducao-observatorio':'Mas nem tudo era truque: quando o drone foi apreendido, luzes silenciosas voltaram a girar sobre a serra e sumiram sem deixar rastro. A visita era real — só não era o crime.'
 };
+
+function shareResultWhatsApp(){
+ const r=lastResult||{};
+ const icon=r.creatureIcon||'👻';
+ const lines=[
+  icon+' *Casos da Meia-Noite* — Um terror em cada caso',
+  '',
+  r.title?('*'+r.title+'*'):'Terminei um caso!',
+  r.storyTitle?('📖 Caso '+(r.storyNo||'')+': '+r.storyTitle+(r.theme?' ('+r.theme+')':'')):'',
+  r.score!=null?('⚖️ Acusação: '+r.score+'/6 · '+(r.difficulty||'')):'',
+  r.clues?('🔎 Pistas: '+r.clues+' · 🧩 Deduções: '+(r.deductions||'0/3')):'',
+  r.twists?('⚡ Reviravoltas aproveitadas: '+r.twists):'',
+  '',
+  'São 20 histórias totalmente diferentes que vão te surpreender. Você consegue resolver sem acusar a pessoa errada?',
+  'https://jogo-investigacao-neon.vercel.app/'
+ ].filter(Boolean);
+ window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank');
+}
 function finish(){
  const st=currentStory;
  const culprit=$('culprit').value,evidence=$('evidence').value,motive=$('motive').value,entry=$('entry').value;
@@ -4962,6 +5035,9 @@ function finish(){
   try{localStorage.setItem('casos-meia-noite-resolvidas',JSON.stringify(completedStories))}catch(e){}
  }
  if((endingKind==='perfect'||endingKind==='cost')&&REAL_SUPERNATURAL[st.id])text+=' '+REAL_SUPERNATURAL[st.id];
+ lastResult={title,storyTitle:st.title,storyNo:st.no,theme:st.theme,creatureIcon:st.creatureIcon,score:Math.max(0,score),difficulty:DIFF[difficulty].label,
+  clues:[...clues].filter(id=>clueDefs[id]&&!clueDefs[id].suspeita).length+'/'+Object.values(clueDefs).filter(d=>!d.suspeita).length,
+  deductions:deductions+'/3',twists:twistsUsed,endingKind};
  $('endingTitle').textContent=title;$('endingText').textContent=text;$('endingSeal').textContent=seal;
  $('endingBadge').textContent='Caso '+st.no+' · '+st.title+' · '+DIFF[difficulty].label+' · Acusação '+Math.max(0,score)+'/6';
  clearSave();applyTension(0);endingSound(endingKind);
