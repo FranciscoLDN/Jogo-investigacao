@@ -528,6 +528,68 @@ select option{color:#111}
  .spot{width:74px;height:80px}.spot .clue3d{width:70px;height:64px}
  .spot small,.spot.edgeB small{top:63px;font-size:9.5px;max-width:82px}
 }
+.padFocus{outline:3px solid var(--gold)!important;outline-offset:2px;box-shadow:0 0 0 5px #e8b64c55,0 0 22px #e8b64caa!important}
+#padToast{position:fixed;z-index:90;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,20px);width:min(92vw,520px);background:#101a30f5;border:1px solid #e8b64c88;color:var(--text);border-radius:16px;padding:13px 16px;font-weight:800;text-align:center;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 18px 45px #000c}
+#padToast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== Botão horizontal + layout deitado bonito (Versão 31) ===== */
+#landscapeBtn{position:fixed;z-index:120;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));border:1px solid #e8b64c99;background:linear-gradient(180deg,#17233fe8,#05070de8);color:#fde68a;border-radius:999px;padding:11px 15px;font-weight:900;font-size:14px;box-shadow:0 12px 28px #000b,inset 0 1px 0 #ffffff2b;backdrop-filter:blur(10px)}
+#landscapeBtn:active{transform:scale(.97)}
+#landscapeBtn.on{background:linear-gradient(135deg,#f4c95d,#d99a25);color:#201503}
+body:has(#game.active) #landscapeBtn,body:has(.sheet.open) #landscapeBtn{bottom:auto;top:calc(96px + env(safe-area-inset-top))}
+@media (orientation:landscape) and (min-width:600px){
+ #app{width:min(100%,1180px)}
+ #home:before,#home:after{width:min(100%,1180px)}
+ .screen{padding-left:28px;padding-right:28px}
+ /* Tela inicial em duas colunas: capa à esquerda, escolhas à direita */
+ #home.active{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);column-gap:28px;align-content:start}
+ #home .caseBar{grid-column:1/-1;grid-row:1}
+ #home .badge{grid-column:1;grid-row:2;justify-self:start}
+ #home .titleRow{grid-column:1;grid-row:3}
+ #home .tagline{grid-column:1;grid-row:4}
+ #home .producer{grid-column:1;grid-row:5;justify-self:start}
+ #home .musicHint{grid-column:1;grid-row:6;justify-self:start}
+ #home .heroArt{grid-column:1;grid-row:7;height:min(42dvh,340px);margin:8px 0 4px}
+ #home .features{grid-column:1;grid-row:8;grid-template-columns:1fr 1fr}
+ #home .storyHead{grid-column:2;grid-row:2;margin-top:16px}
+ #home .storyGrid{grid-column:2;grid-row:3}
+ #home .caseSummary{grid-column:2;grid-row:4}
+ #home .caseMeta{grid-column:2;grid-row:5}
+ #home>label{grid-column:2;grid-row:6}
+ #home .diffRow{grid-column:2;grid-row:7}
+ #home #diffText{grid-column:2;grid-row:8}
+ #home .soundToggle{grid-column:2;grid-row:9}
+ #home #continueBtn{grid-column:2;grid-row:10}
+ #home #createBtn{grid-column:2;grid-row:11}
+ #home #deleteSaveBtn{grid-column:2;grid-row:12}
+ #home .warnLine,#home .install{grid-column:1/-1}
+ .storyCard{flex-basis:190px}
+ /* Criador: prévia grande à esquerda, opções respirando à direita */
+ #create .editor{grid-template-columns:230px minmax(0,1fr);gap:24px}
+ #create .preview{max-height:78dvh}
+ /* Jogo: cena cinematográfica à esquerda, diálogo em painel à direita */
+ #game.active{flex-direction:row;height:100dvh;padding:12px;gap:12px;background:radial-gradient(90% 90% at 30% 0%,#26365f66,transparent 65%),#070b16}
+ #game .stage{flex:1.55 1 0;min-width:0;min-height:0;border-radius:26px;border:1px solid #ffffff26;box-shadow:0 24px 55px #000b,inset 0 0 0 1px #000}
+ #game .dialogue{flex:0 0 min(40%,460px);margin:0;max-height:none;overflow-y:auto;align-self:stretch;border-radius:26px;padding:22px;background:linear-gradient(180deg,#18223df5,#0b1122f8)}
+ #game .actors{height:calc(100% - 78px);max-height:none}
+ #game .topbar{left:14px;right:14px}
+ .choices{gap:12px}.hotspots{grid-template-columns:1fr 1fr}
+ /* Caderno vira gaveta lateral */
+ .sheet{inset:0 0 0 auto;width:min(520px,58vw);max-height:none;margin:0;border-radius:28px 0 0 28px;transform:translateX(105%);box-shadow:-24px 0 55px #000c}
+ .sheet.open{transform:none}
+ /* Final largo e centrado */
+ #ending .arrestScene{width:min(100%,860px);height:min(56dvh,380px)}
+ #ending .stats{width:min(100%,860px);grid-template-columns:repeat(4,1fr)}
+ #ending .primary,#ending .secondary,#ending .whatsappBtn{width:min(100%,560px)}
+}
+@media (orientation:landscape) and (max-height:500px){
+ .screen{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+ #home h1{font-size:40px}.gameLogo{width:80px;height:80px;border-radius:22px}
+ #home .heroArt{height:min(52dvh,250px)}
+ #home .features{display:none}
+ #dialogText{font-size:16px;min-height:42px}.dialogue{padding:14px}
+ .arrestScene{min-height:230px}
+}
 </style>
 </head>
 <body>
@@ -613,7 +675,7 @@ select option{color:#111}
     <button class="primary" id="createBtn" onclick="show('create')">🕵 Novo jogo</button>
     <button class="secondary" id="deleteSaveBtn" onclick="deleteSave()" style="display:none;margin-top:10px">Apagar progresso salvo</button>
     <p class="warnLine">Todo suspeito mente. Nem toda pista diz a verdade.</p>
-    <p class="install">Versão 29 · JWJ Produções · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
+    <p class="install">Versão 31 · JWJ Produções · ↔ Botão Horizontal · 🎮 Controle Bluetooth: direcional navega, A confirma, B volta, Y abre o caderno · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
   </section>
 
   <section id="create" class="screen">
@@ -686,6 +748,7 @@ select option{color:#111}
   </section>
 </main>
 
+<button id="landscapeBtn" type="button" onclick="toggleLandscape()" aria-label="Deixar o jogo na horizontal">↔ Horizontal</button>
 <div class="scrim" id="scrim" onclick="closeNotebook()"></div>
 <aside class="sheet" id="notebook">
   <span class="badge">Caderno do investigador</span>
@@ -5131,6 +5194,113 @@ if('serviceWorker' in navigator){
   }).catch(()=>{});
  });
 }
+
+
+/* ===== Botão Horizontal (Versão 31) ===== */
+let landscapeWanted=false;
+function showLandscapeToast(msg){let t=document.getElementById('padToast');if(!t){t=document.createElement('div');t.id='padToast';document.body.appendChild(t)}t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),4200)}
+function isLandscape(){return window.innerWidth>window.innerHeight}
+function updateLandscapeBtn(){const b=$('landscapeBtn');if(!b)return;const on=landscapeWanted||isLandscape();b.classList.toggle('on',on);b.textContent=on?'↕ Vertical':'↔ Horizontal';b.setAttribute('aria-label',on?'Voltar o jogo para vertical':'Deixar o jogo na horizontal')}
+async function toggleLandscape(){
+ try{
+  if(landscapeWanted||isLandscape()){
+   landscapeWanted=false;
+   try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}
+   if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen();
+  }else{
+   landscapeWanted=true;
+   const el=document.documentElement;
+   if(el.requestFullscreen&&!document.fullscreenElement){try{await el.requestFullscreen({navigationUI:'hide'})}catch(e){try{await el.requestFullscreen()}catch(e2){}}}
+   let locked=false;
+   try{if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock('landscape');locked=true}}catch(e){}
+   if(!locked&&!isLandscape())showLandscapeToast('↔ Gire o celular deitado para jogar na horizontal');
+  }
+ }catch(e){}
+ updateLandscapeBtn();setTimeout(updateLandscapeBtn,350);
+}
+window.addEventListener('resize',updateLandscapeBtn);
+window.addEventListener('orientationchange',()=>setTimeout(updateLandscapeBtn,250));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&landscapeWanted&&!isLandscape())landscapeWanted=false;updateLandscapeBtn()});
+updateLandscapeBtn();
+
+/* ===== Controle Bluetooth/USB (Gamepad API) — Versão 30 =====
+   Direcional ou analógico esquerdo: navega entre os botões da tela.
+   A (0): confirma/clica. B (1): volta/fecha o caderno. X (2): Continuar.
+   Y (3): caderno de pistas. Start (9): botão principal da tela. */
+(function(){
+ let padIndex=null,prev=[],lastMove=0,lastDir='';
+ const toast=document.createElement('div');toast.id='padToast';document.body.appendChild(toast);
+ let toastTimer=null;
+ function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),4200)}
+ function visible(el){if(!el||el.disabled)return false;const r=el.getBoundingClientRect();if(r.width<4||r.height<4)return false;const st=getComputedStyle(el);return st.display!=='none'&&st.visibility!=='hidden'&&+st.opacity>0.05}
+ function focusables(){
+   const sheet=document.querySelector('.sheet.open');
+   const scope=sheet||document.querySelector('.screen.active')||document;
+   return [...scope.querySelectorAll('button,select')].filter(visible);
+ }
+ function setFocus(el){document.querySelectorAll('.padFocus').forEach(e=>e.classList.remove('padFocus'));if(el){el.classList.add('padFocus');el.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+ function current(){const el=document.querySelector('.padFocus');return el&&visible(el)?el:null}
+ function ensureFocus(){let el=current();if(!el){const list=focusables();el=list.find(e=>e.classList.contains('primary')||e.classList.contains('nextBtn'))||list[0];setFocus(el)}return el}
+ function move(dir){
+   const list=focusables();if(!list.length)return;
+   let cur=current();if(!cur||!list.includes(cur)){ensureFocus();return}
+   const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+   let best=null,bestScore=1e18;
+   for(const el of list){if(el===cur)continue;const q=el.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,dx=x-cx,dy=y-cy;
+     let primary,secondary;
+     if(dir==='right'){if(dx<8)continue;primary=dx;secondary=Math.abs(dy)}
+     else if(dir==='left'){if(dx>-8)continue;primary=-dx;secondary=Math.abs(dy)}
+     else if(dir==='down'){if(dy<8)continue;primary=dy;secondary=Math.abs(dx)}
+     else{if(dy>-8)continue;primary=-dy;secondary=Math.abs(dx)}
+     const score=primary+secondary*2.2;
+     if(score<bestScore){bestScore=score;best=el}
+   }
+   if(best)setFocus(best);
+ }
+ function clickEl(el){if(!el)return;try{unlockAudio()}catch(e){}
+   if(el.tagName==='SELECT'){el.selectedIndex=(el.selectedIndex+1)%el.options.length;el.dispatchEvent(new Event('change',{bubbles:true}));return}
+   el.click();setTimeout(()=>{if(!current())ensureFocus()},60);
+ }
+ function back(){
+   if(document.querySelector('.sheet.open')){closeNotebook();setTimeout(ensureFocus,80);return}
+   const list=focusables();
+   const voltar=list.find(e=>/voltar|escolher outra/i.test(e.textContent||''));
+   if(voltar)clickEl(voltar);
+ }
+ function press(i){
+   try{unlockAudio()}catch(e){}
+   const ov=$('chapterOverlay');
+   if((i===0||i===2||i===9)&&ov&&ov.classList.contains('show')){ov.click();setTimeout(ensureFocus,80);return}
+   if(i===0)clickEl(ensureFocus());
+   else if(i===1)back();
+   else if(i===2){const n=$('nextBtn');if(n&&visible(n))clickEl(n);else clickEl(ensureFocus())}
+   else if(i===3){if(document.querySelector('.sheet.open')){closeNotebook();setTimeout(ensureFocus,80)}else if($('game').classList.contains('active')){openNotebook();setTimeout(ensureFocus,80)}}
+   else if(i===9){const list=focusables();clickEl(list.find(e=>e.classList.contains('primary')||e.classList.contains('nextBtn'))||ensureFocus())}
+   else if(i===12)move('up');else if(i===13)move('down');else if(i===14)move('left');else if(i===15)move('right');
+ }
+ function poll(){
+   if(padIndex===null)return;
+   const gp=navigator.getGamepads&&navigator.getGamepads()[padIndex];
+   if(gp){
+     gp.buttons.forEach((b,i)=>{const down=b.pressed||b.value>0.5;if(down&&!prev[i])press(i);prev[i]=down});
+     const ax=gp.axes[0]||0,ay=gp.axes[1]||0;let dir='';
+     if(Math.abs(ax)>Math.abs(ay)){if(ax>0.55)dir='right';else if(ax<-0.55)dir='left'}
+     else{if(ay>0.55)dir='down';else if(ay<-0.55)dir='up'}
+     const now=performance.now();
+     if(dir&&(dir!==lastDir||now-lastMove>240)){move(dir);lastMove=now}
+     lastDir=dir;
+   }
+   requestAnimationFrame(poll);
+ }
+ window.addEventListener('gamepadconnected',e=>{
+   padIndex=e.gamepad.index;prev=[];
+   showToast('🎮 Controle conectado! Direcional navega · A confirma · B volta · Y caderno de pistas');
+   ensureFocus();requestAnimationFrame(poll);
+ });
+ window.addEventListener('gamepaddisconnected',e=>{
+   if(e.gamepad.index===padIndex){padIndex=null;document.querySelectorAll('.padFocus').forEach(el=>el.classList.remove('padFocus'));showToast('🎮 Controle desconectado')}
+ });
+})();
 refreshContinue();
 </script>
 </body>
