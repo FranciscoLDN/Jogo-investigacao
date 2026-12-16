@@ -556,13 +556,13 @@ select option{color:#111}
     <button class="primary" id="createBtn" onclick="show('create')">🕵 Criar seu investigador</button>
     <button class="secondary" id="deleteSaveBtn" onclick="deleteSave()" style="display:none;margin-top:10px">Apagar progresso salvo</button>
     <p class="warnLine">Todo suspeito mente. Nem toda pista diz a verdade.</p>
-    <p class="install">Versão 23 · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
+    <p class="install">Versão 24 · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
   </section>
 
   <section id="create" class="screen">
     <span class="badge">Seu personagem</span>
     <h2>Criar seu investigador</h2>
-    <p>Poucas opções, direto ao ponto: personagem masculino ou feminino, rosto, cabelo, uniforme e um acessório. O personagem fica sempre visível ao lado das opções e muda na hora.</p>
+    <p>Poucas opções, direto ao ponto: personagem masculino ou feminino, rosto, cabelo, uniforme e acessórios combináveis — pode usar vários ao mesmo tempo. O personagem fica sempre visível ao lado das opções e muda na hora.</p>
     <div class="editor">
       <div class="previewWrap">
         <div class="preview" id="preview" aria-label="Prévia do seu investigador"></div>
@@ -574,9 +574,9 @@ select option{color:#111}
         <input id="playerName" type="text" maxlength="24" value="Alex Ribeiro" autocomplete="off">
         <label>Tom de pele · <span id="skinName" style="color:var(--gold)"></span></label><div class="swatches" id="skinOpts"></div>
         <label>Cabelo</label><div class="pills" id="hairOpts"></div>
-        <label>Cor do cabelo</label><div class="swatches" id="hairColorOpts"></div>
+        <label>Cor do cabelo · <span id="hairColorName" style="color:var(--gold)"></span></label><div class="swatches" id="hairColorOpts"></div>
         <label>Uniforme · <span id="uniformName" style="color:var(--gold)"></span></label><div class="swatches" id="uniformOpts"></div>
-        <label>Acessório</label><div class="pills" id="accessoryOpts"></div>
+        <label>Acessórios · <span id="accessoryCount" style="color:var(--gold)">combine vários</span></label><div class="pills" id="accessoryOpts"></div>
       </div>
     </div>
     <div style="height:18px"></div>
@@ -640,12 +640,26 @@ select option{color:#111}
 const $=id=>document.getElementById(id);
 const SKIN_TONES=[{label:'Clara',value:'#ffe3c4'},{label:'Média clara',value:'#f0b183'},{label:'Média',value:'#c47e4e'},{label:'Morena',value:'#8a532f'},{label:'Escura',value:'#4e2c1a'}];
 const SKIN_OLD={'#f0c49c':'#f0b183','#c98d64':'#c47e4e','#8d5a3b':'#8a532f','#5d3825':'#4e2c1a'};
-const UNIFORMS=[{label:'Azul policial',value:'#2563eb'},{label:'Preto',value:'#111827'},{label:'Verde',value:'#16a34a'},{label:'Vinho',value:'#be123c'},{label:'Cinza',value:'#94a3b8'}];
+const HAIR_COLORS=[{label:'Preto',value:'#171717'},{label:'Castanho escuro',value:'#3b2416'},{label:'Castanho',value:'#5b3520'},{label:'Castanho claro',value:'#8a5a33'},{label:'Loiro',value:'#c99a4a'},{label:'Loiro claro',value:'#e8c877'},{label:'Ruivo',value:'#b44a1f'},{label:'Grisalho',value:'#9ca3af'},{label:'Branco',value:'#f3f4f6'},{label:'Azul',value:'#2563eb'},{label:'Roxo',value:'#7c3aed'},{label:'Rosa',value:'#ec4899'},{label:'Verde',value:'#16a34a'}];
+const UNIFORMS=[{label:'Azul policial',value:'#2563eb'},{label:'Azul-marinho',value:'#1e3a8a'},{label:'Preto',value:'#111827'},{label:'Verde',value:'#16a34a'},{label:'Verde-musgo',value:'#4d6219'},{label:'Vinho',value:'#be123c'},{label:'Vermelho',value:'#dc2626'},{label:'Roxo',value:'#7c3aed'},{label:'Rosa',value:'#db2777'},{label:'Laranja',value:'#ea580c'},{label:'Marrom',value:'#92400e'},{label:'Cinza',value:'#94a3b8'},{label:'Branco',value:'#e5e7eb'}];
 const UNIFORM_OLD={'#1d3557':'#2563eb','#20242c':'#111827','#24423a':'#16a34a','#5b2333':'#be123c'};
-const player={name:'Alex Ribeiro',gender:'masculino',skin:'#c47e4e',hair:'curto',hairColor:'#2b211c',uniform:'#2563eb',accessory:'nenhum'};
+const player={name:'Alex Ribeiro',gender:'masculino',skin:'#c47e4e',hair:'curto',hairColor:'#5b3520',uniform:'#2563eb',accessory:'nenhum',accessories:[]};
+/* Acessórios combináveis: vários ao mesmo tempo. Só trocam entre si os que
+   ocupam o mesmo lugar (óculos x óculos de sol; boné/chapéu/gorro/bandana/
+   tiara na cabeça; barba já inclui o bigode). Laço, fone, brincos, cachecol
+   e colar combinam com todo o resto. */
+const ACCESSORY_CONFLICTS=[['oculos','oculos-sol'],['bone','chapeu','gorro','bandana','tiara'],['barba','bigode']];
+function normalizePlayerAccessories(){
+ let list=Array.isArray(player.accessories)?player.accessories:(player.accessory&&player.accessory!=='nenhum'?[player.accessory]:[]);
+ list=[...new Set(list)].filter(a=>a&&a!=='nenhum');
+ const exclusive=player.gender==='feminino'?['barba','bigode','bandana']:['brinco','tiara','laco'];
+ list=list.filter(a=>!exclusive.includes(a));
+ for(const group of ACCESSORY_CONFLICTS){const present=list.filter(a=>group.includes(a));if(present.length>1)list=list.filter(a=>!group.includes(a)||a===present[present.length-1])}
+ player.accessories=list;player.accessory=list[0]||'nenhum';return list;
+}
 let currentStory=null,selectedStoryId='relogio-meia-noite',inEditor=false;
 let chars={
- jogador:{gender:()=>player.gender,name:()=>player.name,skin:()=>player.skin,hair:()=>player.hair,hairColor:()=>player.hairColor,clothes:()=>(!inEditor&&currentStory&&currentStory.roleClothes)||player.uniform,accessory:()=>player.accessory,badge:()=>!inEditor&&!!(currentStory&&currentStory.roleBadge),look:{iris:'#3b2f2f',get accent(){return inEditor?'#f4c95d':(currentStory&&currentStory.accent)||'#f4c95d'},get detail(){return inEditor?'uniforme':(currentStory&&currentStory.roleDetail)||'uniforme'}}},
+ jogador:{gender:()=>player.gender,name:()=>player.name,skin:()=>player.skin,hair:()=>player.hair,hairColor:()=>player.hairColor,clothes:()=>(!inEditor&&currentStory&&currentStory.roleClothes)||player.uniform,accessory:()=>player.accessories,badge:()=>!inEditor&&!!(currentStory&&currentStory.roleBadge),look:{iris:'#3b2f2f',get accent(){return inEditor?'#f4c95d':(currentStory&&currentStory.accent)||'#f4c95d'},get detail(){return inEditor?'uniforme':(currentStory&&currentStory.roleDetail)||'uniforme'}}},
  delegada:{gender:'feminino',name:'Delegada Marta',skin:'#8d5a3b',hair:'coque',hairColor:'#171717',clothes:'#6d28d9',accessory:'brinco',look:{iris:'#2f1d12',accent:'#c084fc',detail:'blazer'}}
 };
 let clueDefs={};
@@ -1053,7 +1067,8 @@ function shadeColor(hex,amt){
  return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
 }
 function portrait(id,expr='neutro'){
- const c=chars[id],skin=val(c.skin),hair=val(c.hair),hc=val(c.hairColor),clothes=val(c.clothes),acc=val(c.accessory);
+ const c=chars[id],skin=val(c.skin),hair=val(c.hair),hc=val(c.hairColor),clothes=val(c.clothes),accRaw=val(c.accessory);
+ const accs=(Array.isArray(accRaw)?accRaw:[accRaw]).filter(a=>a&&a!=='nenhum');const hasAcc=a=>accs.includes(a);
  const fem=val(c.gender)==='feminino';
  const look=c.look||{iris:'#17203a',accent:'#e8b64c',detail:'blazer'};
  const uid='p'+(++portraitSeq);
@@ -1148,11 +1163,11 @@ function portrait(id,expr='neutro'){
   careca:`<path d="M${fx+2} 150 C${fx} 108 ${fx+14} 76 96 58 C82 88 80 120 84 152Z M${fxr-2} 150 C${fxr} 108 ${fxr-14} 76 204 58 C218 88 220 120 216 152Z" fill="url(#${uid}hair)"/>
    <ellipse cx="118" cy="74" rx="44" ry="24" fill="#ffffff" opacity=".24" transform="rotate(-14 118 74)"/>`
  }[hair]||'';
- const beard=acc==='barba'
+ const beard=hasAcc('barba')
   ?`<path d="M${fx+8} 158 C${fx+10} 238 ${fx+44} 282 150 284 C${fxr-44} 282 ${fxr-10} 238 ${fxr-8} 158 C${fxr-16} 214 ${fxr-44} 244 150 246 C${fx+44} 244 ${fx+16} 214 ${fx+8} 158Z" fill="url(#${uid}hair)"/>
     <path d="M104 238 Q118 264 146 270 M196 238 Q182 264 154 270 M92 196 Q98 238 122 258 M208 196 Q202 238 178 258" stroke="${hairL}" stroke-width="4" fill="none" opacity=".4" stroke-linecap="round"/>
     <path d="M116 216 Q134 204 150 212 Q166 204 184 216 Q168 228 150 224 Q132 228 116 216Z" fill="${hairD}"/>`:'';
- const accessory=
+ const accessoryFor=acc=>
   acc==='oculos'?`<g><path d="M${150-eyeDX-34} 150 L${fx-2} 142 M${150+eyeDX+34} 150 L${fxr+2} 142" stroke="#20242c" stroke-width="6" stroke-linecap="round"/>
    <circle cx="${150-eyeDX}" cy="158" r="35" fill="#dbeafe" opacity=".14"/><circle cx="${150+eyeDX}" cy="158" r="35" fill="#dbeafe" opacity=".14"/>
    <path d="M${150-eyeDX-20} 182 L${150-eyeDX+14} 138 M${150+eyeDX-20} 182 L${150+eyeDX+14} 138" stroke="#ffffff" stroke-width="7" opacity=".3" stroke-linecap="round"/>
@@ -1212,6 +1227,10 @@ function portrait(id,expr='neutro'){
    <circle cx="104" cy="62" r="6" fill="#fde68a"/><circle cx="150" cy="48" r="6" fill="#fde68a"/><circle cx="196" cy="62" r="6" fill="#fde68a"/>
    <circle cx="126" cy="86" r="5" fill="#fde68a" opacity=".85"/><circle cx="176" cy="86" r="5" fill="#fde68a" opacity=".85"/>
    <path d="M${fxr+2} 112 q26 6 22 34 q-16-4-24-18Z" fill="#14532d"/><circle cx="${fxr+4}" cy="114" r="9" fill="#166534"/>`:'';
+ /* Camadas na ordem certa para nenhum acessório esconder o outro:
+    cachecol embaixo do colar, fone por cima do chapéu/óculos e
+    brincos aparecendo abaixo das conchas do fone. */
+ const accessory=['cachecol','colar','bigode','oculos','oculos-sol','bone','chapeu','gorro','bandana','tiara','laco','fone','brinco'].filter(hasAcc).map(accessoryFor).join('');
  const wrinkles=
   expr==='surpreso'?`<path d="M104 100 Q150 92 196 100 M114 88 Q150 81 186 88" stroke="${skinDD}" stroke-width="2.6" fill="none" opacity=".26" stroke-linecap="round"/>`:
   expr==='raiva'||expr==='preocupado'?`<path d="M141 118 L143 140 M159 118 L157 140" stroke="${skinDD}" stroke-width="3" fill="none" opacity=".4" stroke-linecap="round"/>`:
@@ -1558,25 +1577,41 @@ function renderHero(){const hero=$('heroChars');if(hero)hero.innerHTML=`<div cla
  if(bg&&currentStory){bg.innerHTML=storyBgArt('story-primary',currentStory,'hero');if(art){art.dataset.themed='1';art.dataset.story=currentStory.id;art.setAttribute('aria-label','Cenário de '+currentStory.title)}}
 }
 function refreshEditor(){
- player.name=$('playerName').value.trim()||'Alex Ribeiro';
+ player.name=$('playerName').value.trim()||'Alex Ribeiro';normalizePlayerAccessories();
  inEditor=true;$('preview').innerHTML=portrait('jogador','serio');inEditor=false;
  renderHero();
  optionGroup($('genderOpts'),[{label:'♂ Masculino',value:'masculino'},{label:'♀ Feminino',value:'feminino'}],'gender',{className:'pill',label:true,onPick:g=>{
-   if(g==='feminino'){if(player.hair==='careca')player.hair='longo';if(['barba','bigode','bandana'].includes(player.accessory))player.accessory='brinco'}
-   else{if(player.hair==='coque')player.hair='curto';if(['brinco','tiara','laco'].includes(player.accessory))player.accessory='nenhum'}
+   if(g==='feminino'&&player.hair==='careca')player.hair='longo';
+   if(g!=='feminino'&&player.hair==='coque')player.hair='curto';
  }});
  if(SKIN_OLD[player.skin])player.skin=SKIN_OLD[player.skin];
  const skinSel=SKIN_TONES.find(t=>t.value===player.skin)||SKIN_TONES[2];player.skin=skinSel.value;$('skinName').textContent=skinSel.label;
  optionGroup($('skinOpts'),SKIN_TONES.map(t=>({label:'Pele '+t.label.toLowerCase(),value:t.value})),'skin',{className:'swatch'});
  optionGroup($('hairOpts'),[{label:'Curto',value:'curto'},{label:'Longo',value:'longo'},{label:'Coque',value:'coque'},{label:'Careca',value:'careca'}],'hair',{className:'pill',label:true});
- optionGroup($('hairColorOpts'),[{label:'Preto',value:'#171717'},{label:'Castanho',value:'#5b3520'},{label:'Loiro',value:'#c99a4a'},{label:'Grisalho',value:'#9ca3af'}],'hairColor',{className:'swatch'});
+ const hairColorSel=HAIR_COLORS.find(t=>t.value===player.hairColor)||HAIR_COLORS[2];player.hairColor=hairColorSel.value;$('hairColorName').textContent=hairColorSel.label;
+ optionGroup($('hairColorOpts'),HAIR_COLORS.map(t=>({label:'Cabelo '+t.label.toLowerCase(),value:t.value})),'hairColor',{className:'swatch'});
  if(UNIFORM_OLD[player.uniform])player.uniform=UNIFORM_OLD[player.uniform];
  const uniformSel=UNIFORMS.find(u=>u.value===player.uniform)||UNIFORMS[0];player.uniform=uniformSel.value;$('uniformName').textContent=uniformSel.label;
  optionGroup($('uniformOpts'),UNIFORMS,'uniform',{className:'swatch'});
  const ACC_COMUNS=[{label:'Nenhum',value:'nenhum'},{label:'Óculos',value:'oculos'},{label:'Óculos de sol',value:'oculos-sol'},{label:'Boné',value:'bone'},{label:'Chapéu',value:'chapeu'},{label:'Gorro',value:'gorro'},{label:'Fone',value:'fone'},{label:'Cachecol',value:'cachecol'},{label:'Colar',value:'colar'}];
- optionGroup($('accessoryOpts'),player.gender==='feminino'
+ const accItems=player.gender==='feminino'
   ?[...ACC_COMUNS,{label:'Brincos',value:'brinco'},{label:'Tiara',value:'tiara'},{label:'Laço',value:'laco'}]
-  :[...ACC_COMUNS,{label:'Barba',value:'barba'},{label:'Bigode',value:'bigode'},{label:'Bandana',value:'bandana'}],'accessory',{className:'pill',label:true});
+  :[...ACC_COMUNS,{label:'Barba',value:'barba'},{label:'Bigode',value:'bigode'},{label:'Bandana',value:'bandana'}];
+ const chosen=accItems.filter(i=>player.accessories.includes(i.value)).map(i=>i.label);
+ $('accessoryCount').textContent=chosen.length?chosen.join(' + '):'combine vários';
+ const accEl=$('accessoryOpts');accEl.innerHTML='';
+ accItems.forEach(item=>{
+  const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=item.label;
+  const on=item.value==='nenhum'?!player.accessories.length:player.accessories.includes(item.value);
+  if(on)b.classList.add('sel');b.setAttribute('aria-pressed',on?'true':'false');
+  b.onclick=()=>{
+   if(item.value==='nenhum')player.accessories=[];
+   else if(player.accessories.includes(item.value))player.accessories=player.accessories.filter(a=>a!==item.value);
+   else{const group=ACCESSORY_CONFLICTS.find(g=>g.includes(item.value))||[];player.accessories=[...player.accessories.filter(a=>!group.includes(a)),item.value]}
+   refreshEditor();
+  };
+  accEl.appendChild(b);
+ });
 }
 $('playerName').addEventListener('input',e=>{player.name=e.target.value.trim()||'Alex Ribeiro'});refreshEditor();
 
@@ -4343,7 +4378,7 @@ function setupStory(id){
  currentStory=st;selectedStoryId=st.id;
  try{localStorage.setItem('casos-meia-noite-historia',st.id)}catch(e){}
  chars={
-  jogador:{gender:()=>player.gender,name:()=>player.name,skin:()=>player.skin,hair:()=>player.hair,hairColor:()=>player.hairColor,clothes:()=>(!inEditor&&currentStory&&currentStory.roleClothes)||player.uniform,accessory:()=>player.accessory,badge:()=>!inEditor&&!!(currentStory&&currentStory.roleBadge),look:{iris:'#3b2f2f',get accent(){return inEditor?'#f4c95d':(currentStory&&currentStory.accent)||'#f4c95d'},get detail(){return inEditor?'uniforme':(currentStory&&currentStory.roleDetail)||'uniforme'}}},
+  jogador:{gender:()=>player.gender,name:()=>player.name,skin:()=>player.skin,hair:()=>player.hair,hairColor:()=>player.hairColor,clothes:()=>(!inEditor&&currentStory&&currentStory.roleClothes)||player.uniform,accessory:()=>player.accessories,badge:()=>!inEditor&&!!(currentStory&&currentStory.roleBadge),look:{iris:'#3b2f2f',get accent(){return inEditor?'#f4c95d':(currentStory&&currentStory.accent)||'#f4c95d'},get detail(){return inEditor?'uniforme':(currentStory&&currentStory.roleDetail)||'uniforme'}}},
   delegada:{gender:'feminino',name:'Delegada Marta',skin:'#8d5a3b',hair:'coque',hairColor:'#171717',clothes:'#6d28d9',accessory:'brinco',look:{iris:'#2f1d12',accent:'#c084fc',detail:'blazer'}}
  };
  st.cast.forEach((c,i)=>{
@@ -4580,11 +4615,10 @@ function finishChapterAnimation(){
 function showChapterAnimation(s){
  const ov=$('chapterOverlay');if(!ov)return;
  finishChapterAnimation();
- const act=TENSION_LABEL[tensionFor(s.n)]||'Investigação';
  const creature=(currentStory&&currentStory.creatureIcon)||'👻';
- const action=CHAPTER_ACTIONS[s.n]||'🔎 Investigando';
- ov.innerHTML=`<div class="chapterThemeBg" aria-hidden="true">${currentStory?storyBgArt(s.bg,currentStory,'chapter'):''}</div><div class="chapterCreature" aria-hidden="true">${creature}</div><div class="chapterScan" aria-hidden="true"></div><div class="chapterMarker m1" aria-hidden="true"></div><div class="chapterMarker m2" aria-hidden="true"></div><div class="chapterMarker m3" aria-hidden="true"></div><div class="chapterMagnifier" aria-hidden="true">🔎</div>`;
- ov.setAttribute('aria-label','Animação do capítulo');
+ const chapterName=String(s.title||'').replace(/^Capítulo \d+ · /,'')||('Capítulo '+s.n);
+ ov.innerHTML=`<div class="chapterThemeBg" aria-hidden="true">${currentStory?storyBgArt(s.bg,currentStory,'chapter'):''}</div><div class="chapterCreature" aria-hidden="true">${creature}</div><div class="chapterScan" aria-hidden="true"></div><div class="chapterMarker m1" aria-hidden="true"></div><div class="chapterMarker m2" aria-hidden="true"></div><div class="chapterMarker m3" aria-hidden="true"></div><div class="chapterMagnifier" aria-hidden="true">🔎</div><div class="chapterCard"><small>Capítulo ${s.n} de 15</small><b>${escHtml(chapterName)}</b><div class="chapterProgress"><u></u></div><i></i></div>`;
+ ov.setAttribute('aria-label','Capítulo '+s.n+' de 15: '+chapterName);
  chapterAnimationActive=true;
  const btn=$('nextBtn');if(btn){btn.disabled=false;btn.textContent='Pular animação ›'}
  ov.onclick=finishChapterAnimation;
