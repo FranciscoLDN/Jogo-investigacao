@@ -1,4 +1,4 @@
-const CACHE='casos-meia-noite-v24-acessorios-cores-nome-capitulo';
+const CACHE='casos-meia-noite-v25-textos-som-limpos';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{
  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));

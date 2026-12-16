@@ -539,7 +539,7 @@ select option{color:#111}
       <div class="heroTape"><span>CENA DO CRIME · NÃO ULTRAPASSE · CENA DO CRIME</span></div>
     </div>
     <div class="features">
-      <div class="feature"><b>🎙 Interrogatórios vivos</b>Expressões e sons de reação; música só na tela inicial.</div>
+      <div class="feature"><b>🎙 Interrogatórios vivos</b>Expressões e sons de reação.</div>
       <div class="feature"><b>🌕 Um terror em cada caso</b>20 histórias totalmente diferentes que vão te surpreender.</div>
       <div class="feature"><b>⏱ Tensão crescente</b>Começo, meio e fim — o cerco aperta até a acusação.</div>
       <div class="feature"><b>⚖ Acusação final</b>Culpado, prova e motivo: o final é seu.</div>
@@ -551,12 +551,12 @@ select option{color:#111}
       <button class="pill" data-diff="dificil" onclick="setDifficulty('dificil')">Difícil</button>
     </div>
     <p id="diffText" style="margin:2px 0 14px;font-size:14px"><b style="color:var(--gold)">Médio:</b> 2 perguntas por suspeito, pistas falsas para confirmar e credibilidade que pode cair. A história continua clara — você nunca fica travado.</p>
-    <button class="secondary soundToggle" onclick="toggleSound()" aria-label="Ligar ou desligar o som" style="margin-bottom:10px">🔊 Som ligado — música na tela inicial, sons de reação e vitória ao resolver</button>
+    <button class="secondary soundToggle" onclick="toggleSound()" aria-label="Ligar ou desligar o som" style="margin-bottom:10px">🔊 Som ligado</button>
     <button class="primary" id="continueBtn" onclick="continueGame()" style="display:none;margin-bottom:10px">▶ Continuar de onde parei</button>
     <button class="primary" id="createBtn" onclick="show('create')">🕵 Criar seu investigador</button>
     <button class="secondary" id="deleteSaveBtn" onclick="deleteSave()" style="display:none;margin-top:10px">Apagar progresso salvo</button>
     <p class="warnLine">Todo suspeito mente. Nem toda pista diz a verdade.</p>
-    <p class="install">Versão 24 · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
+    <p class="install">Versão 25 · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
   </section>
 
   <section id="create" class="screen">
@@ -1024,7 +1024,7 @@ function endingSound(kind){
 }
 function updateSoundButtons(){
  document.querySelectorAll('.soundBtn').forEach(b=>b.textContent=soundOn?'🔊':'🔇');
- document.querySelectorAll('.soundToggle').forEach(b=>b.textContent=soundOn?'🔊 Som ligado — música na tela inicial, sons de reação e vitória ao resolver':'🔇 Som desligado — toque para ligar');
+ document.querySelectorAll('.soundToggle').forEach(b=>b.textContent=soundOn?'🔊 Som ligado':'🔇 Som desligado');
  const hint=$('musicHint'),txt=$('musicHintText');
  if(hint&&txt){
   const playing=soundOn&&!!musicTimer;
