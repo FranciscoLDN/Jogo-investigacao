@@ -1,4 +1,4 @@
-const CACHE='casos-meia-noite-v26-criatura-reviravoltas-whatsapp';
+const CACHE='casos-meia-noite-v27-criaturas-assustadoras';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{
  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));

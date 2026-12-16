@@ -264,10 +264,7 @@ select option{color:#111}
 .storyCard .done{position:absolute;top:10px;right:10px;background:#22c55e;color:#052e22;border-radius:999px;font-size:11px;font-weight:900;padding:4px 8px}
 .storyCard .selTag{display:none;margin-top:9px;color:#201503;background:var(--gold);border-radius:999px;padding:4px 8px;font-size:11px;font-weight:900}.storyCard.sel .selTag{display:inline-block}
 
-/* ===== Criar seu investigador: personagem sempre visível =====
-   A tela de criação rola por dentro e a prévia fica fixa (sticky) ao
-   lado das opções: ao descer para uniforme e acessório, o personagem
-   continua na tela e a troca aparece na hora. */
+/* ===== Personagem sempre visível ===== */
 #create.active{height:100dvh;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #create .editor{grid-template-columns:148px minmax(0,1fr);gap:14px;align-items:start}
 #create .previewWrap{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:5;align-self:start}
@@ -491,6 +488,17 @@ select option{color:#111}
 @keyframes clueFloat{0%,100%{margin-top:0}50%{margin-top:-5px}}
 @media(max-width:390px){.spot{width:82px;height:92px}.spot .clue3d{width:78px;height:73px}.spot small{top:72px;max-width:98px}}
 @media(prefers-reduced-motion:reduce){.spot{animation:none}.chapterThemeBg{display:block}}
+
+/* Criaturas assustadoras (v27): silhuetas sombrias, sem emoji fofo */
+.scaryCreature{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 18px 20px rgba(0,0,0,.85)) drop-shadow(0 0 22px rgba(220,38,38,.35))}
+.scaryEyes{animation:scaryEyeFlicker 2.7s steps(1) infinite}
+@keyframes scaryEyeFlicker{0%,86%,100%{opacity:1}88%,92%{opacity:.15}90%,94%{opacity:1}}
+#home .heroCreature{width:196px;top:-26px;right:-18px}
+.chapterCreature{width:clamp(185px,50vw,275px)}
+.chapterCreatureShadow{width:clamp(250px,68vw,380px)}
+.storyCard .sIcon{width:58px;height:58px}
+.storyCard:after{content:"☠";color:#7f1d1d;opacity:.22}
+@media (prefers-reduced-motion:reduce){.scaryEyes{animation:none}}
 </style>
 </head>
 <body>
@@ -572,15 +580,14 @@ select option{color:#111}
     <p id="diffText" style="margin:2px 0 14px;font-size:14px"><b style="color:var(--gold)">Médio:</b> 2 perguntas por suspeito, pistas falsas para confirmar e credibilidade que pode cair. A história continua clara — você nunca fica travado.</p>
     <button class="secondary soundToggle" onclick="toggleSound()" aria-label="Ligar ou desligar o som" style="margin-bottom:10px">🔊 Som ligado</button>
     <button class="primary" id="continueBtn" onclick="continueGame()" style="display:none;margin-bottom:10px">▶ Continuar de onde parei</button>
-    <button class="primary" id="createBtn" onclick="show('create')">🕵 Criar seu investigador</button>
+    <button class="primary" id="createBtn" onclick="show('create')">🕵 Novo jogo</button>
     <button class="secondary" id="deleteSaveBtn" onclick="deleteSave()" style="display:none;margin-top:10px">Apagar progresso salvo</button>
     <p class="warnLine">Todo suspeito mente. Nem toda pista diz a verdade.</p>
-    <p class="install">Versão 26 · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
+    <p class="install">Versão 27 · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
   </section>
 
   <section id="create" class="screen">
     <span class="badge">Seu personagem</span>
-    <h2>Criar seu investigador</h2>
     <p>Poucas opções, direto ao ponto: personagem masculino ou feminino, rosto, cabelo, uniforme e acessórios combináveis — pode usar vários ao mesmo tempo. O personagem fica sempre visível ao lado das opções e muda na hora.</p>
     <div class="editor">
       <div class="previewWrap">
@@ -1414,6 +1421,41 @@ const STORY_BG={
  'dragao-mina':['#211103','#78350f','#100701','#f59e0b','#fdba74','interior'],
  'abducao-observatorio':['#0a1f0a','#365314','#050d05','#a3e635','#fef9c3','interior']
 };
+
+/* ===== Criaturas assustadoras: silhueta sombria própria de cada caso (sem emoji) ===== */
+function scaryCreatureArt(st,cls,transform){
+ const no=(st&&st.no)||1;
+ const D='#04060b',S='#0d1420',M='#1c2738',P='#aebac6',W='#e5e7eb',B='#7f1d1d',R='#ff2015',Y='#f59e0b',G='#365314';
+ const eyes=(x1,x2,y,r,c)=>`<g class="scaryEyes"><ellipse cx="${x1}" cy="${y}" rx="${(r||6)*1.45}" ry="${(r||6)*2.15}" fill="#000"/><ellipse cx="${x2}" cy="${y+3}" rx="${(r||6)*1.45}" ry="${(r||6)*2.15}" fill="#000"/><circle cx="${x1}" cy="${y+4}" r="${(r||6)*.42}" fill="${c||R}"/><circle cx="${x2}" cy="${y+7}" r="${(r||6)*.42}" fill="${c||R}"/></g>`;
+ const grin=(x,y,w,h)=>`<path d="M${x-w/2} ${y} Q${x} ${y+h} ${x+w/2} ${y-5} L${x+w/3} ${y+h*.72} L${x+w/6} ${y+h*.3} L${x} ${y+h*.8} L${x-w/6} ${y+h*.32} L${x-w/3} ${y+h*.72}Z" fill="#000"/><path d="M${x-w/3} ${y+2} l7 17 7-14Z M${x+w/3-14} ${y+1} l7 16 7-13Z M${x-6} ${y+h*.68} l6-14 6 14Z" fill="${W}"/>`;
+ const claws=(x,y,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-1:1} 1)" stroke="${P}" stroke-width="5" stroke-linecap="round" fill="none"><path d="M0 0 L-24 22 M4 4 L-8 34 M9 3 L8 36"/></g>`;
+ const arms=(y,c)=>`<path d="M78 ${y} C40 ${y+8} 24 ${y+44} 18 ${y+82} L34 ${y+86} C42 ${y+54} 58 ${y+34} 84 ${y+24}Z M162 ${y} C200 ${y+8} 216 ${y+44} 222 ${y+82} L206 ${y+86} C198 ${y+54} 182 ${y+34} 156 ${y+24}Z" fill="${c||D}"/>${claws(24,y+84)}${claws(216,y+84,1)}`;
+ const bodies={
+ 1:`<path d="M120 14 C166 14 188 58 184 126 L196 224 L162 196 L140 228 L118 198 L94 230 L76 196 L44 224 L56 126 C52 58 74 14 120 14Z" fill="#8fa3b8"/><path d="M120 14 C166 14 188 58 184 126 L196 224 L162 196 L150 214 C164 130 154 54 120 14Z" fill="#5b6b7d"/>${arms(104,'#6d7f93')}${eyes(94,146,82,8)}<ellipse cx="120" cy="140" rx="17" ry="34" fill="#000"/><path d="M66 44 l18 26 M174 40 l-16 30 M84 176 l14 18" stroke="#334155" stroke-width="4"/>`,
+ 2:`<path d="M120 18 C74 18 52 70 58 132 L44 104 L66 176 C88 150 104 160 112 196 L96 232 L138 204 L178 234 L152 188 C176 158 190 128 182 96 L174 140 C188 72 166 18 120 18Z" fill="#062a2e"/><ellipse cx="120" cy="82" rx="43" ry="54" fill="#9db4a8"/>${arms(118,'#7d968a')}${eyes(102,138,76,6,Y)}${grin(120,112,58,34)}<path d="M58 60 C44 112 50 158 38 198 M182 60 C196 112 190 158 202 198" stroke="#0f766e" stroke-width="9" fill="none"/>`,
+ 3:`<path d="M64 58 L46 8 L92 38 C108 26 132 26 148 38 L194 8 L176 58 C198 92 190 142 158 166 L146 224 L122 178 L98 224 L84 166 C50 140 42 92 64 58Z" fill="${D}"/><path d="M84 150 L120 196 L156 150 L146 112 H94Z" fill="#273244"/>${arms(132)}${eyes(94,146,92,6,Y)}<path d="M104 158 h32 l-16 18Z" fill="#000"/>${grin(120,176,64,36)}<path d="M58 70 l-22 10 24 8 M182 70 l22 10-24 8" stroke="${D}" stroke-width="12"/>`,
+ 4:`<path d="M104 96 C58 58 22 62 6 28 C22 92 34 150 20 214 L76 176 L92 224 L120 184 L148 224 L164 176 L220 214 C206 150 218 92 234 28 C218 62 182 58 136 96Z" fill="#160812"/><path d="M120 22 C150 22 164 52 158 96 L146 150 L120 132 L94 150 L82 96 C76 52 90 22 120 22Z" fill="#c7b8b4"/>${eyes(102,138,78,6)}${grin(120,116,54,38)}<path d="M84 34 L58 8 L92 22 M156 34 L182 8 L148 22" fill="${D}"/>${claws(52,196)}${claws(188,196,1)}`,
+ 5:`<path d="M120 6 L166 92 L214 104 L154 122 L176 226 L144 198 L120 230 L96 198 L64 226 L86 122 L26 104 L74 92Z" fill="#120a1e"/><ellipse cx="120" cy="128" rx="42" ry="50" fill="#9aa88f"/><path d="M120 126 L142 158 L116 160Z" fill="#7d8a72"/>${arms(154,'#241332')}${eyes(102,138,122,5,Y)}${grin(120,166,58,30)}<path d="M82 104 C66 150 70 190 56 224 M158 104 C174 150 170 190 184 224" stroke="#3f3f46" stroke-width="8" fill="none"/>`,
+ 6:`<path d="M82 62 C48 20 20 26 6 8 C16 66 34 112 18 168 L70 138 L82 224 L112 178 L128 224 L158 178 L170 224 L182 138 L222 168 C206 112 224 66 234 8 C220 26 192 20 158 62Z" fill="#1a0505"/><path d="M120 34 C154 34 170 66 164 112 L150 176 L120 158 L90 176 L76 112 C70 66 86 34 120 34Z" fill="#4a0d0d"/><path d="M88 48 C62 22 54 4 62 0 C76 18 92 28 102 40Z M152 48 C178 22 186 4 178 0 C164 18 148 28 138 40Z" fill="#d6c7a8"/>${eyes(100,140,92,7)}${grin(120,132,70,42)}${claws(44,202)}${claws(196,202,1)}<path d="M164 196 C202 210 216 228 230 224 L214 206 L232 202 C210 188 188 184 164 182Z" fill="#1a0505"/>`,
+ 7:`<path d="M120 66 V226 M34 112 H206" stroke="#2b1608" stroke-width="13" stroke-linecap="round"/><path d="M62 92 L178 92 L150 34 H90Z" fill="#3f2a10"/><rect x="48" y="86" width="144" height="16" rx="6" fill="#241806"/><circle cx="120" cy="126" r="46" fill="#b49b62"/><path d="M78 150 L58 226 H182 L162 150 L120 168Z" fill="#26330f"/>${eyes(102,138,118,6)}<path d="M88 150 Q120 168 152 148" stroke="#000" stroke-width="6" fill="none"/><path d="M98 154 v14 M114 160 v14 M130 159 v14 M144 152 v13" stroke="#000" stroke-width="4"/>${claws(34,112)}${claws(206,112,1)}<path d="M70 190 l-18 28 M170 190 l18 28" stroke="#c2a15a" stroke-width="7"/>`,
+ 8:`<g transform="rotate(-7 120 110)"><ellipse cx="120" cy="76" rx="46" ry="56" fill="#8fa38b"/><path d="M74 62 C84 22 156 20 168 64 L150 44 L132 66 L112 40 L94 66Z" fill="#1f2937"/></g><path d="M66 226 L78 142 L112 164 L128 140 L164 226Z" fill="#263238"/>${arms(138,'#71806d')}${eyes(100,142,76,6,Y)}<path d="M88 116 Q122 136 154 112 L146 140 L128 122 L112 142 L98 122Z" fill="#000"/><path d="M76 44 l34 22 M92 34 l28 30" stroke="#111827" stroke-width="4"/><circle cx="158" cy="104" r="9" fill="#000"/><path d="M158 112 v22" stroke="${B}" stroke-width="5"/>`,
+ 9:`<path d="M120 18 C176 18 202 70 192 132 L214 226 L178 190 L164 232 L138 188 L116 232 L94 188 L70 230 L58 188 L26 224 L48 132 C38 70 64 18 120 18Z" fill="#132c33"/><ellipse cx="120" cy="92" rx="42" ry="52" fill="#7d2d3a"/><circle cx="120" cy="88" r="24" fill="#000"/><circle cx="120" cy="88" r="8" fill="${R}" class="scaryEyes"/>${grin(120,140,76,42)}<path d="M44 150 C10 176 18 214 48 224 M196 150 C230 176 222 214 192 224" stroke="#132c33" stroke-width="20" fill="none" stroke-linecap="round"/><g fill="#cbd5e1"><circle cx="34" cy="196" r="6"/><circle cx="52" cy="214" r="6"/><circle cx="206" cy="196" r="6"/><circle cx="188" cy="214" r="6"/></g>`,
+ 10:`<path d="M52 128 C52 92 92 74 136 82 L188 96 L214 128 L196 164 L142 158 L132 214 L106 214 L98 162 L66 214 L42 208 L56 158Z" fill="#17100d"/><path d="M176 92 C164 58 190 44 182 12 C206 38 198 58 218 76 C196 78 202 102 184 112Z" fill="#f97316"/><path d="M188 88 C182 66 198 56 194 38 C208 58 202 76 212 88Z" fill="#facc15"/><circle cx="196" cy="66" r="5" fill="${R}" class="scaryEyes"/><path d="M52 118 C24 104 16 76 28 48 C38 82 52 94 68 100Z" fill="#17100d"/><path d="M42 208 l-8 24 M66 214 l2 20 M106 214 l-4 20 M132 214 l8 18" stroke="#17100d" stroke-width="11" stroke-linecap="round"/>`,
+ 11:`<path d="M34 214 C70 178 170 226 196 184 C218 148 150 132 112 150 C76 167 54 140 82 112 C104 90 146 96 162 72" fill="none" stroke="#7c2d12" stroke-width="34" stroke-linecap="round"/><path d="M162 72 C150 38 178 16 208 28 L226 58 L198 76 L214 96 L176 102 C158 96 154 86 162 72Z" fill="#431407"/><path d="M164 44 C150 22 166 8 160 0 C182 16 178 34 192 44Z" fill="#f97316"/>${eyes(188,208,58,5,Y)}${grin(198,82,52,30)}<path d="M226 58 l18-8 M224 66 l18 4" stroke="${R}" stroke-width="4"/>`,
+ 12:`<path d="M120 8 L138 44 L168 18 L164 56 L198 44 L176 76 C196 112 184 160 158 188 L168 228 L132 202 L118 232 L102 202 L70 228 L82 188 C56 158 46 110 64 76 L42 44 L76 56 L72 18 L102 44Z" fill="#14532d"/><ellipse cx="120" cy="104" rx="42" ry="50" fill="#7c5a3a"/>${arms(140,'#3f2a16')}${eyes(102,138,98,6,Y)}${grin(120,136,62,36)}<path d="M84 222 l-26 10 M92 210 l-28-2 M156 222 l26 10 M148 210 l28-2" stroke="#7c5a3a" stroke-width="9" stroke-linecap="round"/>`,
+ 13:`<path d="M70 226 C96 196 70 176 104 150 C136 126 104 104 138 78" fill="none" stroke="#475569" stroke-width="20" stroke-linecap="round" opacity=".75"/><ellipse cx="126" cy="82" rx="44" ry="52" fill="#6b4423"/><path d="M82 58 C96 18 158 16 172 58 L150 42 L126 62 L100 40Z" fill="#991b1b"/><path d="M158 34 C178 10 204 18 214 2 C216 34 192 52 166 54Z" fill="#dc2626"/>${arms(124,'#4a2c14')}${eyes(108,144,80,6,Y)}${grin(126,116,66,38)}<path d="M118 188 L104 232 M104 232 l-24 4 M104 232 l16 8" stroke="#4a2c14" stroke-width="13" stroke-linecap="round"/>`,
+ 14:`<circle cx="62" cy="62" r="30" fill="#7f1d1d"/><circle cx="178" cy="62" r="30" fill="#7f1d1d"/><circle cx="120" cy="34" r="28" fill="#991b1b"/><ellipse cx="120" cy="104" rx="52" ry="64" fill="#d8d3c8"/><path d="M70 76 l28 34 M170 76 l-28 34" stroke="#000" stroke-width="9"/>${eyes(98,142,96,6)}<circle cx="120" cy="122" r="13" fill="#991b1b"/>${grin(120,146,92,48)}<path d="M64 190 L92 168 L120 196 L148 168 L176 190 L164 228 H76Z" fill="#3b0764"/><path d="M92 52 l14 24 M148 50 l-12 26" stroke="#57534e" stroke-width="4"/>`,
+ 15:`<ellipse cx="120" cy="84" rx="48" ry="58" fill="#cfc4bd"/><path d="M72 70 C76 24 164 22 170 72 L148 44 L126 68 L102 42Z" fill="#2b1608"/><path d="M78 226 L94 150 L120 168 L146 150 L164 226Z" fill="#4a1025"/>${arms(146,'#8d7d76')}<ellipse cx="100" cy="82" rx="11" ry="17" fill="#000"/><ellipse cx="141" cy="84" rx="11" ry="17" fill="#000"/><circle cx="141" cy="88" r="4" fill="${R}" class="scaryEyes"/>${grin(120,124,66,36)}<path d="M84 38 l18 28 l-12 18 M156 42 l-14 30 l16 16 M104 150 l10 22" stroke="#44403c" stroke-width="4" fill="none"/>`,
+ 16:`<path d="M72 226 L84 104 C84 52 102 24 120 24 C140 24 156 54 156 104 L168 226Z" fill="#8a7a5c"/><path d="M82 70 H158 M80 104 H162 M78 140 H166 M76 178 H168 M92 34 L150 96 M148 34 L90 98 M88 132 L154 190" stroke="#5c4f38" stroke-width="9"/>${arms(132,'#77694e')}<ellipse cx="102" cy="82" rx="12" ry="18" fill="#000"/><ellipse cx="140" cy="84" rx="12" ry="18" fill="#000"/><circle cx="140" cy="88" r="4" fill="${Y}" class="scaryEyes"/><path d="M96 122 Q120 136 146 120 L138 142 L124 128 L110 144 L100 128Z" fill="#000"/><path d="M64 190 l-20 34 M176 190 l20 34" stroke="#a08c66" stroke-width="10"/>`,
+ 17:`<path d="M58 226 L70 142 L170 142 L184 226Z" fill="#1c2738"/><path d="M76 138 V62 C76 34 94 20 120 20 C146 20 164 34 164 62 V138Z" fill="#7d8b74"/><rect x="52" y="92" width="24" height="14" fill="#64748b"/><rect x="164" y="92" width="24" height="14" fill="#64748b"/><circle cx="52" cy="99" r="10" fill="#94a3b8"/><circle cx="188" cy="99" r="10" fill="#94a3b8"/>${arms(150,'#5d6b58')}${eyes(100,142,78,6,Y)}<path d="M88 122 H154" stroke="#000" stroke-width="7"/><path d="M98 112 v20 M116 112 v20 M134 112 v20 M148 112 v18" stroke="#111827" stroke-width="4"/><path d="M82 42 H158" stroke="#111827" stroke-width="5"/><path d="M96 34 v16 M120 34 v16 M144 34 v16" stroke="#111827" stroke-width="4"/>`,
+ 18:`<path d="M120 16 C160 16 182 54 176 112 L164 188 L120 164 L76 188 L64 112 C58 54 80 16 120 16Z" fill="#b6bcc4"/><path d="M120 16 C160 16 182 54 176 112 L164 188 L120 164Z" fill="#05070d"/><path d="M120 16 L108 62 L132 96 L112 132 L124 164" stroke="#e5e7eb" stroke-width="4" fill="none"/><ellipse cx="98" cy="84" rx="10" ry="16" fill="#000"/><ellipse cx="143" cy="86" rx="10" ry="16" fill="#000"/><circle cx="143" cy="90" r="4" fill="${R}" class="scaryEyes"/><path d="M82 128 Q104 142 120 130 L120 156 L104 140 L90 152Z" fill="#000"/>${grin(146,130,52,36)}${claws(58,204)}${claws(182,204,1)}`,
+ 19:`<path d="M92 104 C52 62 20 58 4 24 C18 92 30 142 16 198 L70 160 L88 224 L116 178 L132 224 L156 160 L224 198 C210 142 222 92 236 24 C220 58 188 62 148 104Z" fill="#2a0d05"/><path d="M120 34 C152 34 168 64 160 104 L188 132 L150 146 L158 184 L120 160 L82 184 L90 146 L52 132 L80 104 C72 64 88 34 120 34Z" fill="#431407"/><path d="M92 46 L66 8 L104 32 M148 46 L174 8 L136 32" fill="#d6c7a8"/>${eyes(100,140,88,6,Y)}${grin(120,132,84,42)}<path d="M120 176 C104 198 124 210 114 232 C140 218 148 196 132 176Z" fill="#f97316"/>${claws(48,202)}${claws(192,202,1)}`,
+ 20:`<path d="M120 8 C168 8 192 48 178 104 C166 150 142 178 120 178 C98 178 74 150 62 104 C48 48 72 8 120 8Z" fill="#5f7263"/><ellipse cx="92" cy="92" rx="24" ry="15" fill="#000" transform="rotate(24 92 92)"/><ellipse cx="148" cy="92" rx="24" ry="15" fill="#000" transform="rotate(-24 148 92)"/><circle cx="96" cy="96" r="4" fill="${R}" class="scaryEyes"/><circle cx="144" cy="96" r="4" fill="${R}" class="scaryEyes"/>${grin(120,146,46,28)}<path d="M92 178 C70 196 52 196 34 214 M148 178 C170 196 188 196 206 214" stroke="#5f7263" stroke-width="13" fill="none" stroke-linecap="round"/>${claws(34,214)}${claws(206,214,1)}`
+ };
+ const body=bodies[no]||bodies[1];
+ if(transform)return `<g class="scaryCreature ${cls||''}" transform="${transform}">${body}</g>`;
+ return `<svg class="scaryCreature ${cls||''}" viewBox="0 0 240 240" aria-hidden="true" focusable="false">${body}</svg>`;
+}
 function storyPalette(st){
  const c=(st&&STORY_BG[st.id])||['#1e2a4d','#33466f','#0a0f24',(st&&st.accent)||'#e8b64c','#fef3c7','interior'];
  return {sky:c[0],mid:c[1],ground:c[2],accent:(st&&st.accent)||c[3],glow:c[4],secondKind:c[5]};
@@ -1429,7 +1471,7 @@ function storyMotif(id,v,p){
  const barrel=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-58" rx="42" ry="13" fill="#a16207"/><path d="M-42 -58 C-50 -18 -50 24 -38 58 L38 58 C50 24 50 -18 42 -58Z" fill="#713f12"/><path d="M-46 -28 H46 M-48 8 H48 M-42 42 H42" stroke="#2b1608" stroke-width="7"/><path d="M-18 -58 V58 M18 -58 V58" stroke="#000" stroke-width="4" opacity=".25"/></g>`;
  const crate=(x,y,s=1,c='#92400e')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-52 -34 L0 -58 L52 -34 V42 L0 66 L-52 42Z" fill="${c}"/><path d="M-52 -34 L0 -10 L52 -34 L0 -58Z" fill="#b45309"/><path d="M0 -10 V66 M-52 -34 L0 -10 L52 -34" stroke="#451a03" stroke-width="6" fill="none"/><path d="M-52 42 L52 -34 M52 42 L-52 -34" stroke="#451a03" stroke-width="4" opacity=".55"/></g>`;
  const building=(x,y,w,h,c,roof)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/><path d="M${x-18} ${y} L${x+w/2} ${y-58} L${x+w+18} ${y}Z" fill="${roof}"/>${[0,1,2].map(r=>[0,1,2].map(i=>`<rect x="${x+24+i*(w-58)/2}" y="${y+34+r*(h-70)/2}" width="30" height="42" rx="14" fill="${(r+i)%3?'#fde68a':'#0f172a'}" opacity=".92"/>`).join('')).join('')}<rect x="${x+w/2-24}" y="${y+h-78}" width="48" height="78" rx="22" fill="#170b03"/></g>`;
- const ghost=(x,y,s=1,o=.82)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><path d="M0 -92 C44 -92 62 -52 58 18 L48 74 L28 48 L8 78 L-12 50 L-32 76 L-48 44 C-62 -30 -42 -92 0 -92Z" fill="#e0f2fe"/><circle cx="-18" cy="-34" r="8" fill="#0f172a"/><circle cx="20" cy="-34" r="8" fill="#0f172a"/><ellipse cx="1" cy="-4" rx="10" ry="16" fill="#0f172a" opacity=".8"/></g>`;
+ const ghost=(x,y,s=1,o=.82)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><path d="M0 -92 C44 -92 62 -52 58 18 L48 74 L28 48 L8 78 L-12 50 L-32 76 L-48 44 C-62 -30 -42 -92 0 -92Z" fill="#7d8fa3"/><ellipse cx="-18" cy="-34" rx="9" ry="15" fill="#000"/><ellipse cx="20" cy="-31" rx="9" ry="15" fill="#000"/><circle cx="-18" cy="-29" r="3" fill="#ff2015"/><circle cx="20" cy="-26" r="3" fill="#ff2015"/><ellipse cx="1" cy="2" rx="11" ry="24" fill="#000"/></g>`;
  switch(id){
  case 'relogio-meia-noite':return `${stars}<rect x="34" y="74" width="492" height="396" fill="#2e1065" opacity=".72"/>${frame(48,132,104,150,'#0ea5e9')}${frame(408,132,104,150,'#7c2d43')}<g><rect x="196" y="92" width="168" height="248" rx="10" fill="#b98a3e"/><rect x="212" y="108" width="136" height="216" fill="#1e1b4b"/><circle cx="280" cy="176" r="42" fill="#f5d0fe" opacity=".9"/><path d="M232 324 C240 252 258 224 280 218 C304 224 322 254 330 324Z" fill="#312e81"/><path d="M238 146 Q280 104 324 148 L314 226 Q280 198 248 226Z" fill="#0f172a" opacity=".82"/></g>${ghost(v?402:158,330,.72,.62)}<g><circle cx="280" cy="62" r="38" fill="#fef3c7" stroke="#b98a3e" stroke-width="9"/><path d="M280 62 V34 M280 62 L280 86" stroke="#17203a" stroke-width="7" stroke-linecap="round"/><circle cx="280" cy="62" r="6" fill="#b91c1c"/></g><g fill="#fde68a"><rect x="82" y="386" width="12" height="58" fill="#fef3c7"/><rect x="466" y="386" width="12" height="58" fill="#fef3c7"/><ellipse cx="88" cy="376" rx="10" ry="18"/><ellipse cx="472" cy="376" rx="10" ry="18"/></g>`;
  case 'farol-dos-afogados':return `${stars}${moon(92,92,36)}<path d="M196 150 L548 58 L548 196Z" fill="${G}" opacity=".28"/>${wave(452,'#0369a1',.72)}${wave(510,'#075985',.78)}${wave(578,'#082f49',.9)}<g><path d="M226 470 L252 170 H318 L344 470Z" fill="#e2e8f0"/><path d="M240 342 L330 342 L338 410 L232 410Z M248 238 L322 238 L328 292 L242 292Z" fill="#dc2626"/><rect x="244" y="126" width="82" height="52" rx="8" fill="#111827"/><circle cx="285" cy="152" r="24" fill="${G}"/><path d="M236 126 L285 82 L334 126Z" fill="#7f1d1d"/><rect x="268" y="392" width="34" height="78" rx="16" fill="#451a03"/></g><path d="M112 486 L190 430 L252 486 L330 438 L430 500 L560 462 V700 H0 V520Z" fill="#111827" opacity=".88"/><g transform="translate(452 430)"><path d="M0 -88 C28 -54 24 -12 -8 28 C28 18 48 38 58 76 C22 70 -18 48 -34 8 C-48 -34 -34 -72 0 -88Z" fill="#0f766e"/><circle cx="2" cy="-104" r="24" fill="#f2c9a0"/><path d="M-24 -104 Q2 -142 30 -104 L38 -52 Q8 -78 -28 -50Z" fill="#134e4a"/></g><g transform="translate(112 548)"><path d="M-72 0 H72 L44 34 H-42Z" fill="#713f12"/><path d="M0 0 V-82 L48 0Z" fill="#e2e8f0" opacity=".9"/></g>`;
@@ -1451,7 +1493,7 @@ function storyMotif(id,v,p){
  case 'sosia-espelho':return `${stars}<g transform="translate(452 190)" fill="none" stroke="#38bdf8" stroke-width="8"><circle cx="0" cy="0" r="104"/><path d="M0 -104 V104 M-104 0 H104 M-74 -74 L74 74 M74 -74 L-74 74"/></g><g fill="#fde68a">${[0,45,90,135,180,225,270,315].map(a=>`<circle cx="${452+104*Math.cos(a*Math.PI/180)}" cy="${190+104*Math.sin(a*Math.PI/180)}" r="12"/>`).join('')}</g>${[62,176,290].map((x,i)=>`<g><rect x="${x}" y="150" width="92" height="320" rx="42" fill="#0c4a6e" stroke="#bae6fd" stroke-width="8"/><path d="M${x+16} 430 L${x+62} 190 L${x+78} 190 L${x+34} 430Z" fill="#e0f2fe" opacity=".28"/><circle cx="${x+46}" cy="258" r="28" fill="${i===1?'#f2c9a0':'#164e63'}"/><path d="M${x+18} 430 C${x+24} 340 ${x+34} 306 ${x+46} 300 C${x+60} 306 ${x+70} 344 ${x+76} 430Z" fill="${i===1?'#0369a1':'#082f49'}"/></g>`).join('')}<path d="M92 210 L150 300 L116 306 L176 402 M330 196 L286 292 L322 300 L268 398" stroke="#e0f2fe" stroke-width="5" fill="none" opacity=".85"/>`;
  case 'dragao-mina':return `<path d="M42 700 V300 Q280 58 518 300 V700Z" fill="#170b03"/><path d="M104 700 V330 Q280 142 456 330 V700Z" fill="#2b1608"/><path d="M164 700 V372 Q280 238 396 372 V700Z" fill="#0d0502"/>${[92,150,410,468].map(x=>`<path d="M${x} 700 L${x+(x<280?54:-54)} 430" stroke="#713f12" stroke-width="22"/>`).join('')}<path d="M196 700 L258 470 M364 700 L302 470" stroke="#94a3b8" stroke-width="9"/>${[520,574,628].map(y=>`<path d="M${238-(y-520)*.28} ${y} H${322+(y-520)*.28}" stroke="#451a03" stroke-width="13"/>`).join('')}<g transform="translate(280 548)"><path d="M-72 -44 H72 L52 42 H-52Z" fill="#475569"/><path d="M-72 -44 H72 L58 -12 H-58Z" fill="#f59e0b"/><circle cx="-42" cy="62" r="20" fill="#111827"/><circle cx="42" cy="62" r="20" fill="#111827"/></g><g transform="translate(392 292)"><path d="M0 0 Q92 -112 154 -72 Q104 -28 118 42 Q62 8 0 34Z" fill="#7c2d12"/><ellipse cx="-8" cy="28" rx="54" ry="38" fill="#991b1b"/><circle cx="-42" cy="8" r="28" fill="#b91c1c"/><circle cx="-50" cy="2" r="6" fill="#fde047"/><path d="M-68 18 L-112 34 L-66 44Z" fill="#7f1d1d"/><path d="M-104 34 C-150 18 -168 52 -204 34 C-176 76 -128 66 -104 48Z" fill="#f97316"/></g>${[[112,520],[452,540],[150,430],[424,424]].map(s=>`<path d="M${s[0]} ${s[1]} L${s[0]+22} ${s[1]-58} L${s[0]+44} ${s[1]} L${s[0]+22} ${s[1]+24}Z" fill="#fbbf24" opacity=".9"/>`).join('')}`;
  case 'abducao-observatorio':return `${stars}<circle cx="92" cy="104" r="42" fill="#365314"/><path d="M52 104 Q92 72 132 104 Q92 126 52 104Z" fill="none" stroke="#a3e635" stroke-width="7"/><g><path d="M92 470 V330 Q92 238 196 238 Q300 238 300 330 V470Z" fill="#334155"/><path d="M92 330 Q196 238 300 330" fill="none" stroke="#94a3b8" stroke-width="10"/><rect x="176" y="238" width="42" height="92" fill="#0f172a" transform="rotate(28 197 284)"/><path d="M206 252 L338 146 L366 178 L238 292Z" fill="#64748b"/><circle cx="352" cy="162" r="24" fill="#bae6fd"/></g><g transform="translate(414 150)"><ellipse cx="0" cy="0" rx="104" ry="34" fill="#94a3b8"/><ellipse cx="0" cy="-24" rx="52" ry="30" fill="#bae6fd" opacity=".9"/><g fill="#a3e635">${[-64,-32,0,32,64].map(x=>`<circle cx="${x}" cy="12" r="9"/>`).join('')}</g><path d="M-58 28 L-96 300 H96 L58 28Z" fill="#a3e635" opacity=".22"/></g><path d="M0 470 H560 V700 H0Z" fill="#142b0d"/><ellipse cx="414" cy="548" rx="128" ry="42" fill="none" stroke="#d9f99d" stroke-width="12"/><ellipse cx="414" cy="548" rx="82" ry="26" fill="none" stroke="#a3e635" stroke-width="8"/><g transform="translate(414 430)" fill="#365314"><ellipse cx="0" cy="0" rx="28" ry="42"/><circle cx="0" cy="-58" r="30"/><ellipse cx="-12" cy="-62" rx="9" ry="14" fill="#020617" transform="rotate(-24 -12 -62)"/><ellipse cx="13" cy="-62" rx="9" ry="14" fill="#020617" transform="rotate(24 13 -62)"/></g>`;
- default:return `${stars}${moon()}${tree(70,480,1.2)}${tree(490,484,1.1)}<circle cx="280" cy="300" r="110" fill="${A}" opacity=".28"/><text x="280" y="350" text-anchor="middle" font-size="130">${(currentStory&&currentStory.creatureIcon)||'👻'}</text>`;
+ default:return `${stars}${moon()}${tree(70,480,1.2)}${tree(490,484,1.1)}<circle cx="280" cy="300" r="110" fill="${A}" opacity=".28"/>${scaryCreatureArt(currentStory,'bgScary','translate(176 168) scale(.87)')}`;
  }
 }
 function storySecondProps(kind,p){
@@ -1595,7 +1637,7 @@ function clueObjectArt(sp,index,done){
 
 function renderHero(){const hero=$('heroChars');if(hero)hero.innerHTML=`<div class="hc side">${portrait(chars.s1?'s1':'delegada','preocupado')}</div><div class="hc">${portrait('jogador','serio')}</div><div class="hc side">${portrait('delegada','neutro')}</div>`;
  const bg=$('heroThemeBg'),art=$('heroArt');
- const hc=$('heroCreature');if(hc&&currentStory)hc.textContent=currentStory.creatureIcon||'👻';
+ const hc=$('heroCreature');if(hc&&currentStory)hc.innerHTML=scaryCreatureArt(currentStory,'heroScary');
  if(bg&&currentStory){bg.innerHTML=storyBgArt('story-primary',currentStory,'hero');if(art){art.dataset.themed='1';art.dataset.story=currentStory.id;art.setAttribute('aria-label','Cenário de '+currentStory.title)}}
 }
 function refreshEditor(){
@@ -4415,9 +4457,9 @@ function renderStoryGrid(){
  const grid=$('storyGrid');if(!grid)return;
  const done=STORIES.filter(st=>completedStories[st.id]).length;
  const prog=$('storyProgress');if(prog)prog.textContent=done+'/20 resolvidas';
- grid.innerHTML=STORIES.map(st=>`<button type="button" class="storyCard ${currentStory&&st.id===currentStory.id?'sel':''}" data-story="${st.id}" data-icon="${escHtml(st.creatureIcon||st.icon||'👻')}" style="--story-accent:${escHtml(st.accent||'#e8b64c')}" onclick="selectStory('${st.id}')" aria-label="História ${st.no}: ${escHtml(st.title)}. Terror: ${escHtml(st.theme||'Terror')}">
+ grid.innerHTML=STORIES.map(st=>`<button type="button" class="storyCard ${currentStory&&st.id===currentStory.id?'sel':''}" data-story="${st.id}" data-icon="☠" style="--story-accent:${escHtml(st.accent||'#e8b64c')}" onclick="selectStory('${st.id}')" aria-label="História ${st.no}: ${escHtml(st.title)}. Terror: ${escHtml(st.theme||'Terror')}">
   ${completedStories[st.id]?'<span class="done">✓ resolvida</span>':''}
-  <span class="sIcon">${st.icon||'👻'}</span><span class="sNo">Caso ${st.no} · ${escHtml(st.theme||'Terror')} · Você: ${escHtml(st.heroRole||'Investigador')}</span>
+  <span class="sIcon">${scaryCreatureArt(st,'cardScary')}</span><span class="sNo">Caso ${st.no} · ${escHtml(st.theme||'Terror')} · Você: ${escHtml(st.heroRole||'Investigador')}</span>
   <b>${escHtml(st.title)}</b><span class="selTag">Selecionada</span></button>`).join('');
 }
 function updateHomeStory(){
@@ -4586,10 +4628,10 @@ function refreshContinue(){
   btn.style.display='block';if(del)del.style.display='block';
   const when=sv.savedAt?new Date(sv.savedAt).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
   const svStory=storyById(sv.storyId);btn.innerHTML='▶ Continuar de onde parei<small style="display:block;font-weight:700;opacity:.75;margin-top:3px">'+(svStory?'Caso '+svStory.no+': '+escHtml(svStory.title)+' · ':'')+saveChapterLabel(sv)+(when?' · salvo em '+when:'')+'</small>';
-  if(create)create.textContent='Novo jogo · criar seu investigador';
+  if(create)create.textContent='🕵 Novo jogo';
  }else{
   btn.style.display='none';if(del)del.style.display='none';
-  if(create)create.textContent='Criar seu investigador';
+  if(create)create.textContent='🕵 Novo jogo';
  }
 }
 function continueGame(){
@@ -4637,7 +4679,7 @@ function finishChapterAnimation(){
 function showChapterAnimation(s){
  const ov=$('chapterOverlay');if(!ov)return;
  finishChapterAnimation();
- const creature=(currentStory&&currentStory.creatureIcon)||'👻';
+ const creature=scaryCreatureArt(currentStory,'chapterScary');
  const chapterName=String(s.title||'').replace(/^Capítulo \d+ · /,'')||('Capítulo '+s.n);
  ov.innerHTML=`<div class="chapterThemeBg" aria-hidden="true">${currentStory?storyBgArt(s.bg,currentStory,'chapter'):''}</div><div class="chapterGlow" aria-hidden="true"></div><div class="chapterCreatureShadow" aria-hidden="true">${creature}</div><div class="chapterCreature" aria-hidden="true">${creature}</div><div class="chapterClaws" aria-hidden="true"><i></i><i></i><i></i></div><div class="chapterScan" aria-hidden="true"></div><div class="chapterMarker m1" aria-hidden="true"></div><div class="chapterMarker m2" aria-hidden="true"></div><div class="chapterMarker m3" aria-hidden="true"></div><div class="chapterMagnifier" aria-hidden="true">🔎</div><div class="chapterCard"><small>Capítulo ${s.n} de 15</small><b>${escHtml(chapterName)}</b><div class="chapterProgress"><u></u></div><i></i></div>`;
  ov.setAttribute('aria-label','Capítulo '+s.n+' de 15: '+chapterName);
@@ -4692,8 +4734,8 @@ function crimeArt(kind){
   <rect width="560" height="700" fill="#05070d" opacity=".18"/>
   <ellipse cx="280" cy="604" rx="224" ry="62" fill="${accent}" opacity=".2"/>
   <ellipse cx="280" cy="604" rx="170" ry="44" fill="#000" opacity=".3"/>
-  <text class="ghostFloat" x="92" y="238" text-anchor="middle" font-size="62" opacity=".78">${st.creatureIcon||'👻'}</text>
-  <text class="wolfProwl" x="474" y="282" text-anchor="middle" font-size="48" opacity=".5">${st.creatureIcon||'👻'}</text>
+  <g transform="translate(18 142) scale(.62)" opacity=".92"><g class="ghostFloat">${scaryCreatureArt(st,'sceneScary','translate(0 0)')}</g></g>
+  <g transform="translate(428 196) scale(.42)" opacity=".55"><g class="wolfProwl">${scaryCreatureArt(st,'sceneScaryFar','translate(0 0)')}</g></g>
   <g fill="#fef3c7" opacity=".82"><ellipse cx="252" cy="620" rx="16" ry="29" transform="rotate(16 252 620)"/><ellipse cx="306" cy="650" rx="16" ry="29" transform="rotate(16 306 650)"/></g>
   <g font-weight="900" font-size="19" fill="#111827"><path d="M132 548 l22 38 h-44Z" fill="#facc15"/><text x="132" y="578" text-anchor="middle">1</text><path d="M428 548 l22 38 h-44Z" fill="#facc15"/><text x="428" y="578" text-anchor="middle">2</text></g>
  </svg>`;
