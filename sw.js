@@ -1,4 +1,4 @@
-const CACHE='casos-meia-noite-v34-foto-cena-lateral-analise';
+const CACHE='casos-meia-noite-v35-cena-estavel-lupa-util';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{
  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));

@@ -864,6 +864,43 @@ body:has(#game.investigating.active) #landscapeBtn{top:auto;bottom:calc(8px + en
  body:has(#game.investigating.active) #landscapeBtn{left:auto;right:8px;bottom:calc(8px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){#game.investigating .spot.hintPulse{animation:none}}
+/* ===== Versão 35: cena estável, sem piscar/travar; lupa com função =====
+   Causa do travamento: a lente carregava uma SEGUNDA cópia inteira da cena
+   em SVG e cada movimento do dedo redimensionava essa cópia, ao mesmo tempo
+   em que variáveis CSS repintavam gradientes de tela cheia com blend, blur
+   de fundo (backdrop-filter) e a foto inteira animando (sceneDrift+filter).
+   No celular isso virava piscar e travar — e a lente só ampliava o fundo,
+   sem os objetos, ou seja, não servia para nada.
+   Agora: foto parada, sem blend/blur/animação na investigação; lanterna é
+   um círculo pequeno movido só por transform (compositor, sem repintar);
+   a lupa mostra o OBJETO ampliado de verdade e coleta o detalhe pequeno
+   (✨) que sem lupa não se coleta. */
+#game.investigating .stageFx{display:none!important}
+#game.investigating .crimeScene .sceneArt{filter:none!important}
+#game.investigating .crimeScene .sceneArt svg{animation:none!important}
+#game.investigating .crimeScene .ghostFloat,#game.investigating .crimeScene .wolfProwl{animation:none!important}
+#game.investigating .crimeScene{touch-action:none}
+#game.investigating .crimeScene .torchFx{inset:auto;left:0;top:0;width:300px;height:300px;mix-blend-mode:normal;opacity:.5;pointer-events:none;
+ background:radial-gradient(circle,rgba(255,232,175,.55),rgba(255,232,175,.16) 46%,transparent 70%);
+ transform:translate3d(-999px,-999px,0);will-change:transform}
+#game.investigating .crimeScene .uvFx{mix-blend-mode:normal;background:radial-gradient(ellipse at 50% 42%,rgba(168,85,247,.34),rgba(88,28,135,.42) 62%,rgba(20,4,40,.62))}
+#game.investigating .spot .clue3d{filter:none}
+#game.investigating .dialogue,#game.investigating .toolRail{backdrop-filter:none;-webkit-backdrop-filter:none}
+#game.investigating .dialogue{background:rgba(11,17,34,.96)}
+#game.investigating .toolRail{background:rgba(5,7,13,.92)}
+#game.investigating .spot .lupaMark{position:absolute;z-index:3;left:50%;top:26%;transform:translate(-50%,-50%);font-size:30px;opacity:0;pointer-events:none;transition:opacity .25s}
+#game.investigating .crimeScene[data-tool="lupa"] .spot.tool-lupa .lupaMark{opacity:1}
+#game.investigating .crimeScene[data-tool="lupa"] .spot.tool-lupa{outline:3px solid #f4c95d;outline-offset:3px;border-radius:24px}
+#game.investigating .magnifier{left:0;top:0;width:178px;height:178px;z-index:16;will-change:transform;background:radial-gradient(circle at 50% 42%,#1b2748,#0b1122 72%)}
+#game.investigating .magnifier .lensInner{position:absolute;inset:0;display:grid;place-items:center;padding:14px 14px 34px}
+#game.investigating .magnifier .lensInner .clue3d{width:132px;height:122px}
+#game.investigating .magnifier .lensHint{font-size:14px;font-weight:800;color:#fde68a;text-align:center;line-height:1.35;padding:0 8px}
+#game.investigating .magnifier .lensLabel{position:absolute;left:20px;right:20px;bottom:12px;text-align:center;font-size:12px;font-weight:900;color:#fff;background:rgba(5,7,13,.82);border:1px solid rgba(232,182,76,.7);border-radius:999px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#game.investigating .magnifier:after{display:none}
+#game.investigating .scaryEyes{animation:none!important}
+#game.investigating .crimeScene{contain:layout paint}
+#game.investigating .crimeScene:after{box-shadow:inset 0 0 0 3px rgba(247,234,208,.35)}
+
 
 </style>
 </head>
@@ -955,7 +992,7 @@ body:has(#game.investigating.active) #landscapeBtn{top:auto;bottom:calc(8px + en
     <button class="primary" id="createBtn" onclick="show('create')">🕵 Novo jogo</button>
     <button class="secondary" id="deleteSaveBtn" onclick="deleteSave()" style="display:none;margin-top:10px">Apagar progresso salvo</button>
     <p class="warnLine">Todo suspeito mente. Nem toda pista diz a verdade.</p>
-    <p class="install">Versão 34 · JWJ Produções · 📷 Foto da cena do crime sem destaques · 🧰 Lateral de análise · 🕸 Quadro de evidências interativo · ↔ Botão Horizontal · 🎮 Controle Bluetooth: direcional navega, A confirma, B volta, Y abre o caderno · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
+    <p class="install">Versão 35 · JWJ Produções · 📷 Foto da cena do crime sem destaques · 🔎 Lupa que amplia e coleta o detalhe pequeno · 🧰 Lateral de análise · 🕸 Quadro de evidências interativo · ↔ Botão Horizontal · 🎮 Controle Bluetooth: direcional navega, A confirma, B volta, Y abre o caderno · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
   </section>
 
   <section id="create" class="screen">
@@ -5368,31 +5405,53 @@ function showInvestigation(kind){
  const cs=$('crimeScene');cs.className='crimeScene open';cs.dataset.tool='examinar';
  cs.innerHTML=`<div class="sceneArt">${crimeArt(kind)}</div>
   <div class="torchFx"></div><div class="uvFx"></div><div class="torchRing"></div>
-  <div class="magnifier" id="magnifier" aria-hidden="true"><div class="lensInner" id="lensInner">${crimeArt(kind)}</div></div>
+  <div class="magnifier" id="magnifier" aria-hidden="true"><div class="lensInner" id="lensInner"></div><div class="lensLabel" id="lensLabel"></div></div>
   <div class="toolRail" id="toolRail" aria-label="Ferramentas de análise"></div>
   <div class="zoomCard" id="zoomCard" hidden></div>`;
  $('game').appendChild($('zoomCard'));
- const moveTorch=e=>{
+ let torchRaf=0,lastPt=null,lensSpotId='__none',downPt=null,dragFar=false,suppressClickUntil=0,spotCenters=null,spotCentersKey='';
+ const paintTorch=()=>{
+  torchRaf=0;if(!lastPt)return;
   const r=cs.getBoundingClientRect();if(!r.width)return;
-  const pt=e.touches&&e.touches[0]?e.touches[0]:e;
-  const px=pt.clientX-r.left,py=pt.clientY-r.top;
-  cs.style.setProperty('--torchX',Math.max(0,Math.min(100,px/r.width*100))+'%');
-  cs.style.setProperty('--torchY',Math.max(0,Math.min(100,py/r.height*100))+'%');
-  /* Lupa arrastável: lente circular amplia a cena onde o dedo/mouse passa */
-  const lens=$('magnifier'),inner=$('lensInner');
-  if(lens&&inner){
-   if(currentTool==='lupa'){
-    const Z=1.9,L=158;
-    lens.classList.add('on');
-    lens.style.left=Math.max(0,Math.min(r.width-L,px-L/2))+'px';
-    lens.style.top=Math.max(0,Math.min(r.height-L,py-L/2))+'px';
-    inner.style.width=(r.width*Z)+'px';inner.style.height=(r.height*Z)+'px';
-    inner.style.transform='translate('+(-(px*Z-L/2))+'px,'+(-(py*Z-L/2))+'px)';
-   }else lens.classList.remove('on');
+  const px=lastPt.x-r.left,py=lastPt.y-r.top;
+  const torch=cs.querySelector('.torchFx');
+  if(torch)torch.style.transform='translate3d('+(px-150)+'px,'+(py-150)+'px,0)';
+  const lens=$('magnifier'),inner=$('lensInner'),lab=$('lensLabel');
+  if(!lens||!inner)return;
+  if(currentTool!=='lupa'){lens.classList.remove('on');return}
+  const L=178;
+  lens.classList.add('on');
+  const lift=lastPt.touch?118:0; /* no toque a lente sobe: o dedo nao tampa */
+  lens.style.transform='translate3d('+Math.max(0,Math.min(r.width-L,px-L/2))+'px,'+Math.max(0,Math.min(r.height-L,py-L/2-lift))+'px,0)';
+  /* objeto mais perto do dedo entra ampliado na lente; conteudo so troca
+     quando muda o objeto, nunca a cada movimento; centros em cache */
+  const key=r.width+'x'+r.height+'@'+r.left+','+r.top;
+  if(key!==spotCentersKey){spotCentersKey=key;
+   spotCenters=[...cs.querySelectorAll('.spot')].map(b=>{const br=b.getBoundingClientRect();
+    return {b,x:br.left+br.width/2,y:br.top+br.height/2}});}
+  let best=null,bestD=1e9;
+  spotCenters.forEach(c=>{const dx=c.x-lastPt.x,dy=c.y-lastPt.y;const d=dx*dx+dy*dy;
+   if(d<bestD){bestD=d;best=c.b}});
+  const near=best&&bestD<130*130?best:null;
+  const nearId=near?near.getAttribute('aria-label'):'';
+  if(nearId!==lensSpotId){
+   lensSpotId=nearId;
+   if(near){inner.innerHTML=near.querySelector('.clue3d')?near.querySelector('.clue3d').outerHTML:'';
+    if(lab)lab.textContent='🔎 '+nearId;}
+   else{inner.innerHTML='<div class="lensHint">Arraste até um objeto<br>para ampliar 🔎</div>';
+    if(lab)lab.textContent='🔎 Lupa';}
   }
  };
- cs.onpointermove=moveTorch;cs.ontouchmove=moveTorch;
- cs.onpointerleave=()=>{const lens=$('magnifier');if(lens)lens.classList.remove('on')};
+ const moveTorch=e=>{
+  const pt=e.touches&&e.touches[0]?e.touches[0]:e;
+  lastPt={x:pt.clientX,y:pt.clientY,touch:e.pointerType==='touch'};
+  if(downPt&&Math.hypot(pt.clientX-downPt.x,pt.clientY-downPt.y)>26)dragFar=true;
+  if(!torchRaf)torchRaf=requestAnimationFrame(paintTorch);
+ };
+ cs.onpointerdown=e=>{downPt={x:e.clientX,y:e.clientY};dragFar=false;moveTorch(e)};
+ cs.onpointermove=moveTorch;
+ cs.onpointerup=()=>{if(dragFar)suppressClickUntil=Date.now()+350;downPt=null;dragFar=false};
+ cs.onpointerleave=()=>{const lens=$('magnifier');if(lens)lens.classList.remove('on');lensSpotId='__none'};
  const cont=document.createElement('button');cont.className='primary';cont.style.marginTop='12px';
  const refresh=()=>{
   $('speaker').textContent=scene.title+' · Examinados '+doneCount()+'/'+spots.length;
@@ -5407,15 +5466,17 @@ function showInvestigation(kind){
   b.setAttribute('aria-label',sp.label);
   const uvMark=needTool==='uv'?`<span class="uvMark" aria-hidden="true">${['👣','🩸','✍️'][(st.no+spotIndex)%3]}</span>`:'';
   const openMark=needTool==='abrir'?'<span class="openMark" aria-hidden="true">🔓</span>':'';
-  const paint=()=>{b.innerHTML=clueObjectArt(sp,spotIndex,examined.has(sp.id))+uvMark+openMark+(examined.has(sp.id)?'<span class="doneMark" aria-hidden="true">✓</span>':'')};
+  const lupaMark=needTool==='lupa'?'<span class="lupaMark" aria-hidden="true">✨</span>':'';
+  const paint=()=>{b.innerHTML=clueObjectArt(sp,spotIndex,examined.has(sp.id))+uvMark+openMark+lupaMark+(examined.has(sp.id)?'<span class="doneMark" aria-hidden="true">✓</span>':'')};
   paint();
   b.onclick=()=>{
+   if(Date.now()<suppressClickUntil)return;
    const first=!examined.has(sp.id);examined.add(sp.id);
    const react=expr=>{const db=$('dialogueBox');if(db){db.classList.remove('sceneReact');void db.offsetWidth;db.classList.add('sceneReact')}};
    const hidden=needTool&&!toolFound.has(sp.id);
    if(hidden&&currentTool!==needTool){
      /* Falta a ferramenta certa: close-up explica e o botão já troca para ela */
-     const toolName=needTool==='uv'?'🟣 Luz UV':'🔓 Abrir';
+     const toolName=needTool==='uv'?'🟣 Luz UV':needTool==='lupa'?'🔎 Lupa':'🔓 Abrir';
      $('dialogText').textContent=sp.text+' Algo aqui está escondido: use '+toolName+' neste ponto.';
      openZoom(sp,spotIndex,sp.text+' De perto dá para ver que algo foi escondido aqui. Use '+toolName+' para revelar.',{icon:'🔎',actionTool:needTool,actionLabel:'Usar '+toolName+' aqui'});
      const tb=document.querySelector('.toolBtn[data-tool="'+needTool+'"]');
@@ -5427,14 +5488,14 @@ function showInvestigation(kind){
      const reveal=toolRevealText(needTool,sp,st);
      if(sp.clue)addClue(sp.clue);
      $('dialogText').textContent=reveal+' '+sp.text;
-     openZoom(sp,spotIndex,reveal+' '+sp.text+(sp.clue&&clueDefs[sp.clue]?' '+clueDefs[sp.clue].text:''),{icon:needTool==='uv'?'🟣':'🔓',collected:!!sp.clue});
+     openZoom(sp,spotIndex,reveal+' '+sp.text+(sp.clue&&clueDefs[sp.clue]?' '+clueDefs[sp.clue].text:''),{icon:needTool==='uv'?'🟣':needTool==='lupa'?'🔎':'🔓',collected:!!sp.clue});
      react('surpreso');reactionSound('surpreso');toolSound(needTool);
      if(navigator.vibrate&&!settings.lessScares)navigator.vibrate(30);
    }else{
      /* Examinar e lupa abrem close-up ampliado de qualquer pista */
      if(sp.clue)addClue(sp.clue);
      $('dialogText').textContent=sp.text;
-     openZoom(sp,spotIndex,sp.text+(sp.clue&&clueDefs[sp.clue]?' '+clueDefs[sp.clue].text:''),{icon:currentTool==='lupa'?'🔎':'✋',collected:!!sp.clue});
+     openZoom(sp,spotIndex,sp.text+(currentTool==='lupa'?' '+lupaDetailText(sp):'')+(sp.clue&&clueDefs[sp.clue]?' '+clueDefs[sp.clue].text:''),{icon:currentTool==='lupa'?'🔎':'✋',collected:!!sp.clue});
      react(sp.clue?'surpreso':'pensativo');
      if(first)reactionSound(sp.clue?'surpreso':'pensativo');
    }
@@ -5446,13 +5507,13 @@ function showInvestigation(kind){
  const toolBar=document.createElement('div');toolBar.className='toolBar';
  const tools=[
   ['examinar','✋','Examinar','tocar e ver de perto'],
-  ['lupa','🔎','Lupa','amplia o objeto'],
+  ['lupa','🔎','Lupa','amplia e coleta detalhe'],
   ['uv','🟣','Luz UV','sangue e pegadas'],
   ['abrir','🔓','Abrir','revelar dentro']];
  const hint=document.createElement('div');hint.className='hint';
  const toolHints={
   examinar:'✋ Examinar: toque num objeto da foto para ver de perto.',
-  lupa:'🔎 Lupa: arraste sobre a foto para ampliar; toque no objeto para o detalhe.',
+  lupa:'🔎 Lupa: arraste sobre a foto — a lente amplia o objeto. O ✨ marca o detalhe pequeno que só a lupa coleta; toque nele.',
   uv:'🟣 Luz UV: o ponto escondido brilha na foto roxa. Toque nele.',
   abrir:'🔓 Abrir: toque no objeto marcado com 🔓 para ver dentro.'};
  tools.forEach(([tool,icon,label,sub])=>{
@@ -5465,7 +5526,7 @@ function showInvestigation(kind){
    toolBar.querySelectorAll('.toolBtn').forEach(x=>{x.classList.remove('sel','flash');x.setAttribute('aria-pressed','false')});
    tb.classList.add('sel');tb.setAttribute('aria-pressed','true');
    hint.textContent=toolHints[tool];
-   const lens=$('magnifier');if(lens&&tool!=='lupa')lens.classList.remove('on');
+   const lens=$('magnifier');if(lens&&tool!=='lupa')lens.classList.remove('on');lensSpotId='__none';
    toolSound(tool);
   };
   toolBar.appendChild(tb);
@@ -5729,8 +5790,8 @@ function terrorBeat(step){
   clockTick(0,false,sfxGain);
  }
 }
-/* Ferramentas da cena: cada cena ganha 1 ponto de luz UV e 1 ponto de
-   abrir, escolhidos pelo conteúdo do objeto e variando por história —
+/* Ferramentas da cena: cada cena ganha 1 ponto de luz UV, 1 ponto de
+   abrir e 1 detalhe pequeno da lupa, escolhidos pelo conteúdo do objeto e variando por história —
    o truque não se repete igual em todas. */
 function assignSceneTools(spots,st,kind){
  const pool=spots.filter(sp=>sp.clue).length>=2?spots.filter(sp=>sp.clue):spots.slice();
@@ -5743,9 +5804,15 @@ function assignSceneTools(spots,st,kind){
   .sort((a,b)=>b.v-a.v);
  const uv=ranked(uvWords,null)[0];
  const open=ranked(openWords,uv&&uv.sp)[0];
+ const lupaWords=/arranh|risco|fibra|impress|digital|poeira|cinza|pelo|cabelo|bot[aã]o|anel|brinco|agulha|linha|tecido|vidro|unha|dente|moeda|tampa|fecho|dobradi|parafuso|prego/i;
+ const lupaPool=pool.filter(sp=>(!uv||sp!==uv.sp)&&(!open||sp!==open.sp))
+  .map((sp,i)=>({sp,v:score(sp,lupaWords)+(((seed+5+i*3)%5)/10)}))
+  .sort((a,b)=>b.v-a.v);
+ const lupa=lupaPool[0];
  const map=new Map();
  if(uv)map.set(uv.sp.id,'uv');
  if(open)map.set(open.sp.id,'abrir');
+ if(lupa)map.set(lupa.sp.id,'lupa');
  return map;
 }
 function toolRevealText(tool,sp,st){
@@ -5758,8 +5825,21 @@ function toolRevealText(tool,sp,st){
   'Ao abrir, o interior entrega o que estava escondido: guardado às pressas, longe dos olhos de quem só olha a cena.',
   'A tampa cede e o fundo aparece: quem escondeu isto contava que ninguém abriria durante a investigação.',
   'Dentro, protegido da poeira e da pressa, está o detalhe que a cena tentava calar.'];
- const list=tool==='uv'?uvTexts:openTexts;
+ const lupaTexts=[
+  'Ampliado na lupa, o detalhe pequeno aparece: grande demais para ser acaso, pequeno demais para quem só olha a cena.',
+  'A lente entrega o que o olho nu perdia — marca fina, fibra ou arranhão deixado na pressa de sair.',
+  'De perto, a superfície conta a verdade: alguém mexeu aqui depois do crime e tentou deixar tudo igual.'];
+ const list=tool==='uv'?uvTexts:tool==='lupa'?lupaTexts:openTexts;
  return list[(n+sp.label.length)%list.length];
+}
+function lupaDetailText(sp){
+ const t=((sp.label||'')+' '+(sp.text||'')).toLowerCase();
+ if(/vidro|janela|espelho/.test(t))return '🔎 Detalhe ampliado: na borda há um arranhão fino e poeira removida em arco — foi limpo às pressas.';
+ if(/papel|bilhete|carta|documento|livro|foto/.test(t))return '🔎 Detalhe ampliado: dá para ver a fibra do papel levantada e uma impressão digital parcial na margem.';
+ if(/tecido|roupa|luva|lenço|lenco|boneca/.test(t))return '🔎 Detalhe ampliado: uma fibra de cor diferente ficou presa nas tramas — não pertence a esta peça.';
+ if(/chave|fechadura|porta|cofre|caixa|gaveta/.test(t))return '🔎 Detalhe ampliado: riscos novos ao redor do fecho, brilhando mais que o resto — foi forçado ou aberto com outra chave.';
+ if(/sangue|mancha|pegada|ch[aã]o/.test(t))return '🔎 Detalhe ampliado: a borda da marca é irregular, como se algo tivesse sido arrastado por cima depois.';
+ return '🔎 Detalhe ampliado: de perto aparecem poeira removida e uma marca fina que o olho nu não pegava.';
 }
 let zoomActionTool=null;
 function openZoom(sp,spotIndex,detail,opts){
