@@ -1,4 +1,4 @@
-const CACHE='casos-meia-noite-v32-luz-quadro-prova-ferramentas';
+const CACHE='casos-meia-noite-v33-ferramentas-quadro-interativo';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{
  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));
