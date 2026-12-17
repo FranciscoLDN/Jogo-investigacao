@@ -774,6 +774,97 @@ body.lessScares .stageFx .fog{animation:none;opacity:.18}
 }
 @media (prefers-reduced-motion:reduce){.toolBtn.flash{animation:none}}
 
+/* ===== Versão 34: foto da cena em tela cheia + lateral de análise =====
+   A cena vira uma foto do crime ocupando a tela inteira, com os objetos
+   integrados ao cenário, sem marcador, sem número, sem nome e sem brilho.
+   O jogador olha com calma e toca objeto a objeto. Ferramentas ficam numa
+   faixa lateral estreita semitransparente; diálogo é uma faixa curta embaixo.
+   Nenhum texto sobre a foto; pistas vivem só na área livre (fora da lateral,
+   do topo e da faixa de diálogo). */
+#game.investigating{position:relative;--freeTop:84px;--freeBottom:214px;--railW:92px}
+#game.investigating .stage{flex:1 1 auto;min-height:0}
+#game.investigating .crimeScene{inset:0;z-index:8}
+#game.investigating .crimeScene:after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+ box-shadow:inset 0 0 0 3px rgba(247,234,208,.35),inset 0 0 90px rgba(0,0,0,.55);
+ background:radial-gradient(ellipse at 50% 42%,transparent 58%,rgba(2,4,10,.42) 100%)}
+#game.investigating .topbar{top:calc(8px + env(safe-area-inset-top));left:8px;right:92px}
+#game.investigating .chapter{padding:6px 10px;font-size:12px;background:#05070d99}
+#game.investigating .iconBtn{width:44px;height:44px;background:#05070d99}
+/* Lateral de análise */
+.toolRail{position:absolute;z-index:15;right:8px;top:calc(8px + env(safe-area-inset-top));width:76px;
+ display:flex;flex-direction:column;gap:8px;padding:8px 6px;border-radius:20px;
+ background:rgba(5,7,13,.74);border:1px solid rgba(232,182,76,.55);backdrop-filter:blur(8px);box-shadow:0 14px 34px #0009}
+.toolRail .toolBar{display:flex;flex-direction:column;gap:8px;position:static;background:none;padding:0;margin:0}
+.toolRail .toolBtn{min-height:66px;width:100%;font-size:12.5px;padding:6px 2px;border-radius:14px;background:rgba(23,33,58,.78)}
+.toolRail .toolBtn .tIcon{font-size:24px}
+.toolRail .toolBtn small{display:none}
+.toolRail .railBtn{min-height:58px;width:100%;border-radius:14px;border:1.5px solid rgba(232,182,76,.7);
+ background:rgba(42,33,24,.72);color:#fde68a;font-weight:900;font-size:12px;line-height:1.2;padding:6px 2px}
+.toolRail .railBtn .tIcon{display:block;font-size:22px;line-height:1.15}
+.toolRail .railBtn:active{transform:scale(.96)}
+/* Objetos integrados: sem glow, sem pulso, sem nome, sem número */
+#game.investigating .spot{width:88px;height:88px;animation:none;background:transparent;border:0;box-shadow:none;overflow:visible}
+#game.investigating .spot:before{display:none}
+#game.investigating .spot .clue3d{width:84px;height:78px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.55)) saturate(.96) contrast(1.02)}
+#game.investigating .spot small{display:none}
+#game.investigating .spot.done{background:transparent;box-shadow:none}
+#game.investigating .spot.done .clue3d{filter:drop-shadow(0 10px 10px rgba(0,0,0,.55)) saturate(.82) brightness(.94)}
+#game.investigating .spot .doneMark{position:absolute;z-index:3;right:2px;bottom:4px;width:24px;height:24px;border-radius:50%;
+ background:rgba(22,101,52,.92);border:2px solid #bbf7d0;color:#dcfce7;font-size:14px;font-weight:900;display:grid;place-items:center;pointer-events:none}
+#game.investigating .spot.hintPulse{outline:3px solid rgba(253,230,138,.95);outline-offset:4px;border-radius:24px;animation:hintPulse 1.1s ease-in-out 2}
+@keyframes hintPulse{0%,100%{box-shadow:0 0 0 0 rgba(253,230,138,.0)}50%{box-shadow:0 0 0 14px rgba(253,230,138,.28)}}
+#game.investigating .crimeScene[data-tool="uv"] .spot.tool-uv,
+#game.investigating .crimeScene[data-tool="abrir"] .spot.tool-abrir{outline-width:3px}
+/* Diálogo: faixa curta embaixo, fora da área das pistas */
+#game.investigating .dialogue{position:absolute;z-index:14;left:8px;right:92px;bottom:calc(8px + env(safe-area-inset-bottom));
+ margin:0;padding:10px 12px;min-height:0;max-height:196px;overflow-y:auto;border-radius:18px;background:rgba(11,17,34,.88);backdrop-filter:blur(8px)}
+#game.investigating .speaker{font-size:12.5px;padding:4px 10px;margin-bottom:5px}
+#game.investigating #dialogText{font-size:15px;line-height:1.4}
+#game.investigating .hint{font-size:13px;padding:7px 10px;margin-top:7px}
+#game.investigating #actionArea .primary{min-height:50px;padding:11px 14px;margin-top:8px!important;font-size:15.5px;position:sticky;bottom:0;z-index:2;box-shadow:0 -8px 18px rgba(5,7,13,.55)}
+body.bigText #game.investigating #dialogText{font-size:17px}
+#game.investigating .torchRing{display:none}
+.toolRail .toolBtn{font-size:11.5px;padding-top:8px}
+.toolRail .toolBtn .tIcon{line-height:1.25;margin-bottom:2px}
+.toolRail .toolBtn.sel{transform:none}
+/* Detalhe da pista: folha embaixo, fecha fácil, foto continua visível */
+#game.investigating .zoomCard{left:8px;right:92px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));transform:none;
+ width:auto;max-height:52dvh;overflow-y:auto;text-align:left;padding:12px 14px;border-radius:20px;z-index:18}
+#game.investigating .zoomCard .zoomArt{height:104px;float:left;width:118px;margin:0 12px 6px 0;display:grid;place-items:center}
+#game.investigating .zoomCard .zoomArt .clue3d{width:112px;height:104px}
+#game.investigating .zoomCard h3{font-size:19px;margin:2px 0 4px}
+#game.investigating .zoomCard p{font-size:15px;line-height:1.45}
+#game.investigating .zoomCard .zoomBtns{clear:both}
+#game.investigating .zoomCard .zoomBtns button{min-height:56px;font-size:16px}
+/* Botão Horizontal fora da foto útil: canto inferior da lateral */
+body:has(#game.investigating.active) #landscapeBtn{top:auto;bottom:calc(8px + env(safe-area-inset-bottom));right:8px;
+ width:76px;padding:10px 4px;font-size:12px;text-align:center}
+@media (max-width:390px){
+ #game.investigating .spot{width:80px;height:80px}
+ #game.investigating .spot .clue3d{width:76px;height:71px}
+ .toolRail{width:70px}
+ #game.investigating .dialogue,#game.investigating .zoomCard{right:86px}
+ #game.investigating .topbar{right:86px}
+ body:has(#game.investigating.active) #landscapeBtn{width:70px}
+}
+@media (orientation:landscape) and (min-width:600px){
+ #game.investigating{flex-direction:column;--freeTop:78px;--freeBottom:140px}
+ #game.investigating .stage{flex:1 1 auto;border:0;border-radius:0;box-shadow:none}
+ #game.investigating .dialogue{flex:none;right:92px;max-height:132px}
+ #game.investigating #dialogText{font-size:14.5px}
+ .toolRail{top:calc(8px + env(safe-area-inset-top));gap:6px;padding:6px}
+ .toolRail .toolBar{gap:6px}
+ .toolRail .toolBtn{min-height:52px;font-size:11.5px}
+ .toolRail .toolBtn .tIcon{font-size:19px}
+ .toolRail .railBtn{min-height:46px;font-size:11px}
+ .toolRail .railBtn .tIcon{font-size:17px}
+ #game.investigating .spot{width:56px;height:56px}
+ #game.investigating .spot .clue3d{width:52px;height:49px}
+ #game.investigating .zoomCard{max-height:64dvh}
+ body:has(#game.investigating.active) #landscapeBtn{left:auto;right:8px;bottom:calc(8px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){#game.investigating .spot.hintPulse{animation:none}}
+
 </style>
 </head>
 <body>
@@ -864,7 +955,7 @@ body.lessScares .stageFx .fog{animation:none;opacity:.18}
     <button class="primary" id="createBtn" onclick="show('create')">🕵 Novo jogo</button>
     <button class="secondary" id="deleteSaveBtn" onclick="deleteSave()" style="display:none;margin-top:10px">Apagar progresso salvo</button>
     <p class="warnLine">Todo suspeito mente. Nem toda pista diz a verdade.</p>
-    <p class="install">Versão 33 · JWJ Produções · 🔎 Lupa que amplia · 🕸 Quadro de evidências interativo · ↔ Botão Horizontal · 🎮 Controle Bluetooth: direcional navega, A confirma, B volta, Y abre o caderno · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
+    <p class="install">Versão 34 · JWJ Produções · 📷 Foto da cena do crime sem destaques · 🧰 Lateral de análise · 🕸 Quadro de evidências interativo · ↔ Botão Horizontal · 🎮 Controle Bluetooth: direcional navega, A confirma, B volta, Y abre o caderno · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
   </section>
 
   <section id="create" class="screen">
@@ -1925,10 +2016,8 @@ function clueObjectArt(sp,index,done){
  return `<svg class="clue3d" viewBox="0 0 120 112" aria-hidden="true">
   <defs>${grad('dark','#64748b','#1f2937','#020617')}${grad('gold','#fef08a','#f59e0b','#92400e')}${grad('glass','#e0f2fe','#38bdf8','#075985')}${grad('paper','#fff7ed','#fde68a','#d6b25e')}${grad('wood','#d97706','#92400e','#451a03')}${grad('metal','#e2e8f0','#94a3b8','#334155')}${grad('red','#fda4af','#dc2626','#7f1d1d')}${grad('green','#bbf7d0','#22c55e','#14532d')}${grad('cloth','#f8fafc',accent,'#334155')}${grad('earth','#d6b25e','#92400e','#451a03')}</defs>
   <ellipse cx="60" cy="102" rx="44" ry="9" fill="#000" opacity=".42"/>
-  <ellipse cx="60" cy="98" rx="38" ry="7" fill="${accent}" opacity=".24"/>
+  <ellipse cx="60" cy="98" rx="38" ry="7" fill="${accent}" opacity=".10"/>
   <g class="clueObject">${o}${hi}</g>
-  <g transform="translate(94 78)"><path d="M0 -18 L17 16 H-17Z" fill="#facc15" stroke="#111827" stroke-width="3" stroke-linejoin="round"/><text x="0" y="11" text-anchor="middle" font-size="15" font-weight="900" fill="#111827">${index+1}</text></g>
-  ${done?'<g transform="translate(22 18)"><circle r="16" fill="#22c55e" stroke="#dcfce7" stroke-width="4"/><path d="M-8 0 L-2 7 L10 -8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>':''}
  </svg>`;
 }
 
@@ -5034,7 +5123,6 @@ function crimeArt(kind){
   <g transform="translate(18 142) scale(.62)" opacity=".92"><g class="ghostFloat">${scaryCreatureArt(st,'sceneScary','translate(0 0)')}</g></g>
   <g transform="translate(428 196) scale(.42)" opacity=".55"><g class="wolfProwl">${scaryCreatureArt(st,'sceneScaryFar','translate(0 0)')}</g></g>
   <g fill="#fef3c7" opacity=".82"><ellipse cx="252" cy="620" rx="16" ry="29" transform="rotate(16 252 620)"/><ellipse cx="306" cy="650" rx="16" ry="29" transform="rotate(16 306 650)"/></g>
-  <g font-weight="900" font-size="19" fill="#111827"><path d="M132 548 l22 38 h-44Z" fill="#facc15"/><text x="132" y="578" text-anchor="middle">1</text><path d="M428 548 l22 38 h-44Z" fill="#facc15"/><text x="428" y="578" text-anchor="middle">2</text></g>
  </svg>`;
 }
 function setDecor(bg){
@@ -5045,7 +5133,7 @@ function setDecor(bg){
 function runStep(){
  const s=queue[stepIndex];saveGame();$('actionArea').innerHTML='';$('nextRow').style.display='flex';
  if(s&&s.t!=='clue')pulseDialogue();
- if(!s||s.t!=='investigate'){$('game').classList.remove('investigating');$('crimeScene').className='crimeScene';$('crimeScene').innerHTML='';$('actors').style.visibility='visible'}
+ if(!s||s.t!=='investigate'){clearTimeout(sceneHintTimer);$('game').classList.remove('investigating');$('crimeScene').className='crimeScene';$('crimeScene').innerHTML='';$('actors').style.visibility='visible'}
  if(!s)return;
  if(s.t==='chapter'){
   $('chapterLabel').textContent=s.title;$('progressBar').style.width=Math.round(s.n/15*100)+'%';setDecor(s.bg);
@@ -5215,6 +5303,7 @@ function showDeduce(s){
 function nextStep(){if(chapterAnimationActive){finishChapterAnimation();return}stepIndex++;runStep()}
 function addClue(id){
  if(!clueDefs[id]||clues.has(id))return;clues.add(id);clueSound(!!clueDefs[id].suspeita);updateClues();
+ if($('game').classList.contains('investigating')){const nb2=$('notebookBtn');if(nb2){nb2.classList.remove('pop');void nb2.offsetWidth;nb2.classList.add('pop')}if(typeof saveGame==='function')saveGame();return}
  const t=$('clueToast');t.innerHTML=clueDefs[id].suspeita?`<b style="color:var(--red)">Pista suspeita — confirme antes de acusar</b><br>${clueDefs[id].title}`:`<b>Nova pista</b><br>${clueDefs[id].title}`;t.classList.add('show');
  setTimeout(()=>t.classList.remove('show'),2600);if(navigator.vibrate)navigator.vibrate(35);
  const nb=$('notebookBtn');if(nb){nb.classList.remove('pop');void nb.offsetWidth;nb.classList.add('pop')}
@@ -5235,9 +5324,11 @@ function updateClues(){
 function openNotebook(){updateClues();$('notebook').classList.add('open');$('scrim').classList.add('open');if(notebookTab==='board')setTimeout(drawBoardLines,90)}
 function closeNotebook(){$('notebook').classList.remove('open');$('scrim').classList.remove('open')}
 function layoutSpots(spots){
+ /* Objetos espalhados pela foto, sem grade alinhada nem destaque:
+    posições irregulares dentro da área livre (fora da lateral/diálogo) */
  const slots=spots.length>7
-  ?[{x:17,y:27},{x:50,y:27},{x:83,y:27},{x:17,y:52},{x:50,y:52},{x:83,y:52},{x:17,y:77},{x:50,y:77},{x:83,y:77}]
-  :[{x:17,y:27},{x:50,y:27},{x:83,y:27},{x:17,y:52},{x:50,y:52},{x:83,y:52},{x:33,y:77},{x:67,y:77}];
+  ?[{x:14,y:12},{x:51,y:8},{x:86,y:14},{x:20,y:47},{x:55,y:43},{x:87,y:49},{x:15,y:82},{x:50,y:87},{x:78,y:79}]
+  :[{x:14,y:12},{x:51,y:8},{x:86,y:14},{x:20,y:47},{x:55,y:43},{x:87,y:49},{x:26,y:83},{x:68,y:80}];
  const camera=spots.find(sp=>/c[aâ]mera|camera|vigil/i.test(sp.label+' '+sp.id));
  const rest=spots.filter(sp=>sp!==camera).slice().sort((a,b)=>(a.y-b.y)||(a.x-b.x));
  const ordered=camera?[camera,...rest]:rest;
@@ -5246,6 +5337,20 @@ function layoutSpots(spots){
  ordered.forEach((sp,i)=>pos.set(sp,slots[slotOrder[i]]));
  return spots.map(sp=>({...sp,...pos.get(sp)}));
 }
+let sceneHintTimer=null;
+function sceneHint(spots){
+ const rest=(spots||[]).filter(sp=>!examined.has(sp.id));
+ if(!rest.length)return;
+ const pick=rest[Math.floor(Math.random()*rest.length)];
+ document.querySelectorAll('.spot').forEach(b=>{
+  if(b.getAttribute('aria-label')===pick.label){b.classList.remove('hintPulse');void b.offsetWidth;b.classList.add('hintPulse');
+   setTimeout(()=>b.classList.remove('hintPulse'),2400)}
+ });
+}
+function armSceneHint(spots){
+ clearTimeout(sceneHintTimer);
+ sceneHintTimer=setTimeout(()=>sceneHint(spots),35000);
+}
 function showInvestigation(kind){
  kind=kind==='scene2'?'scene2':'scene1';
  $('game').classList.add('investigating');
@@ -5253,7 +5358,7 @@ function showInvestigation(kind){
  setDecor(second?'story-secondary':'story-primary');
  $('actionArea').innerHTML='';
  $('speaker').textContent=scene.title;
- $('dialogText').textContent=(second?scene.intro:'A cena está na tela. Examine pelo menos '+scene.need+' pontos. Nem tudo que chama atenção é pista verdadeira.')+' 👆 Toque numa pista. Use a lupa para ampliar.';
+ $('dialogText').textContent=(second?scene.intro:'📷 Foto da cena do crime. Olhe com calma e toque nos objetos, um a um. Examine pelo menos '+scene.need+' pontos.');
  $('nextRow').style.display='none';
  $('actors').style.visibility='hidden';
  const spots=layoutSpots(scene.spots),need=scene.need;
@@ -5263,13 +5368,10 @@ function showInvestigation(kind){
  const cs=$('crimeScene');cs.className='crimeScene open';cs.dataset.tool='examinar';
  cs.innerHTML=`<div class="sceneArt">${crimeArt(kind)}</div>
   <div class="torchFx"></div><div class="uvFx"></div><div class="torchRing"></div>
-  <div class="sceneGuide" id="sceneGuide">👆 Toque numa pista · 🔎 Lupa amplia</div>
   <div class="magnifier" id="magnifier" aria-hidden="true"><div class="lensInner" id="lensInner">${crimeArt(kind)}</div></div>
-  <div class="tape" style="top:auto;bottom:10px">${second?'ÁREA ISOLADA · NÃO ULTRAPASSE':'CENA DO CRIME · NÃO ULTRAPASSE'}</div>
-  <div class="sceneTag">${second?'🔎 '+escHtml(st.place.toUpperCase()):'🔎 CENA DO CRIME'}</div>
-  <div class="sceneCount" id="sceneCount"></div>
-  <div id="sceneActor" style="position:absolute;left:2px;bottom:0;height:29%;opacity:.88;z-index:7;pointer-events:none;filter:drop-shadow(0 12px 12px #000a)">${portrait('jogador','pensativo')}</div>
+  <div class="toolRail" id="toolRail" aria-label="Ferramentas de análise"></div>
   <div class="zoomCard" id="zoomCard" hidden></div>`;
+ $('game').appendChild($('zoomCard'));
  const moveTorch=e=>{
   const r=cs.getBoundingClientRect();if(!r.width)return;
   const pt=e.touches&&e.touches[0]?e.touches[0]:e;
@@ -5293,7 +5395,7 @@ function showInvestigation(kind){
  cs.onpointerleave=()=>{const lens=$('magnifier');if(lens)lens.classList.remove('on')};
  const cont=document.createElement('button');cont.className='primary';cont.style.marginTop='12px';
  const refresh=()=>{
-  $('sceneCount').textContent='Examinados '+doneCount()+'/'+spots.length;
+  $('speaker').textContent=scene.title+' · Examinados '+doneCount()+'/'+spots.length;
   cont.textContent=doneCount()>=need?'Continuar a investigação':'Examine '+(need-doneCount())+' ponto(s) a mais na cena';
   cont.disabled=doneCount()<need;cont.style.opacity=cont.disabled?.45:1;
  };
@@ -5301,16 +5403,15 @@ function showInvestigation(kind){
   const b=document.createElement('button');b.type='button';b.style.animationDelay=(spotIndex*.07)+'s, '+(spotIndex*.11)+'s';
   const needTool=toolMap.get(sp.id)||null;
   b.className='spot'+(examined.has(sp.id)?' done':'')+(toolFound.has(sp.id)?' toolFound':'')+(needTool?' tool-'+needTool:'')+(sp.x>80?' edgeR':sp.x<20?' edgeL':'')+(sp.y>=85?' edgeB':'');
-  b.style.left=sp.x+'%';const spotRow=sp.y<=27?0:sp.y<=52?1:2;b.style.top='calc(var(--spotTop) + (100% - var(--spotSpan)) * '+(spotRow/2)+')';
+  b.style.left='calc((100% - var(--railW)) * '+(sp.x/100)+')';b.style.top='calc(var(--freeTop) + (100% - var(--freeTop) - var(--freeBottom)) * '+(sp.y/100)+')';
   b.setAttribute('aria-label',sp.label);
   const uvMark=needTool==='uv'?`<span class="uvMark" aria-hidden="true">${['👣','🩸','✍️'][(st.no+spotIndex)%3]}</span>`:'';
   const openMark=needTool==='abrir'?'<span class="openMark" aria-hidden="true">🔓</span>':'';
-  const paint=()=>{b.innerHTML=clueObjectArt(sp,spotIndex,examined.has(sp.id))+uvMark+openMark+`<small>${escHtml(sp.label)}</small>`};
+  const paint=()=>{b.innerHTML=clueObjectArt(sp,spotIndex,examined.has(sp.id))+uvMark+openMark+(examined.has(sp.id)?'<span class="doneMark" aria-hidden="true">✓</span>':'')};
   paint();
   b.onclick=()=>{
    const first=!examined.has(sp.id);examined.add(sp.id);
-   const sa=$('sceneActor');
-   const react=expr=>{if(sa){sa.innerHTML=portrait('jogador',expr);sa.classList.remove('sceneReact');void sa.offsetWidth;sa.classList.add('sceneReact')}};
+   const react=expr=>{const db=$('dialogueBox');if(db){db.classList.remove('sceneReact');void db.offsetWidth;db.classList.add('sceneReact')}};
    const hidden=needTool&&!toolFound.has(sp.id);
    if(hidden&&currentTool!==needTool){
      /* Falta a ferramenta certa: close-up explica e o botão já troca para ela */
@@ -5350,15 +5451,10 @@ function showInvestigation(kind){
   ['abrir','🔓','Abrir','revelar dentro']];
  const hint=document.createElement('div');hint.className='hint';
  const toolHints={
-  examinar:'👆 Toque numa pista para ver de perto. Use a lupa para ampliar. A lanterna 🔦 segue seu dedo.',
-  lupa:'🔎 Lupa ativa: arraste sobre a cena para ampliar e toque num objeto para abrir o close-up.',
-  uv:'🟣 Luz UV ativa: a cena ficou roxa e o ponto escondido brilha. Toque nele para coletar.',
-  abrir:'🔓 Abrir ativo: o objeto que guarda algo ganhou 🔓. Toque nele para abrir e ver dentro.'};
- const toolGuides={
-  examinar:'👆 Toque numa pista · 🔎 Lupa amplia',
-  lupa:'🔎 Arraste a lupa · toque no objeto',
-  uv:'🟣 Toque no ponto que brilha',
-  abrir:'🔓 Toque no objeto com 🔓'};
+  examinar:'✋ Examinar: toque num objeto da foto para ver de perto.',
+  lupa:'🔎 Lupa: arraste sobre a foto para ampliar; toque no objeto para o detalhe.',
+  uv:'🟣 Luz UV: o ponto escondido brilha na foto roxa. Toque nele.',
+  abrir:'🔓 Abrir: toque no objeto marcado com 🔓 para ver dentro.'};
  tools.forEach(([tool,icon,label,sub])=>{
   const tb=document.createElement('button');tb.type='button';tb.dataset.tool=tool;
   tb.className='toolBtn'+(tool===currentTool?' sel':'');
@@ -5369,19 +5465,25 @@ function showInvestigation(kind){
    toolBar.querySelectorAll('.toolBtn').forEach(x=>{x.classList.remove('sel','flash');x.setAttribute('aria-pressed','false')});
    tb.classList.add('sel');tb.setAttribute('aria-pressed','true');
    hint.textContent=toolHints[tool];
-   const guide=$('sceneGuide');if(guide)guide.textContent=toolGuides[tool];
    const lens=$('magnifier');if(lens&&tool!=='lupa')lens.classList.remove('on');
    toolSound(tool);
   };
   toolBar.appendChild(tb);
  });
- $('actionArea').appendChild(toolBar);
+ $('toolRail').appendChild(toolBar);
  hint.textContent=toolHints.examinar;
  $('actionArea').appendChild(hint);
- const boardBtn=document.createElement('button');boardBtn.type='button';boardBtn.className='boardOpenBtn';
- boardBtn.textContent='🕸 Quadro de evidências — ligar pista, suspeito e motivo';
+ const boardBtn=document.createElement('button');boardBtn.type='button';boardBtn.className='railBtn';
+ boardBtn.innerHTML='<span class="tIcon">🕸</span>Quadro';
+ boardBtn.setAttribute('aria-label','Quadro de evidências: ligar pista, suspeito e motivo');
  boardBtn.onclick=openBoard;
- $('actionArea').appendChild(boardBtn);
+ $('toolRail').appendChild(boardBtn);
+ const hintBtn=document.createElement('button');hintBtn.type='button';hintBtn.className='railBtn';
+ hintBtn.innerHTML='<span class="tIcon">💡</span>Dica';
+ hintBtn.setAttribute('aria-label','Dica: mostrar onde olhar');
+ hintBtn.onclick=()=>sceneHint(spots);
+ $('toolRail').appendChild(hintBtn);
+ armSceneHint(spots);
  cont.onclick=()=>{stepIndex++;runStep()};
  $('actionArea').appendChild(cont);
  refresh();
@@ -5669,7 +5771,7 @@ function openZoom(sp,spotIndex,detail,opts){
   ${opts.collected?'<span class="zoomCollected">✓ Pista coletada — foi para o caderno e para o quadro de evidências</span>':''}
   <div class="zoomBtns">
   ${opts.actionTool?`<button type="button" class="primary" onclick="activateToolFromZoom()">${escHtml(opts.actionLabel||'Usar a ferramenta certa')}</button>`:''}
-  <button type="button" class="${opts.actionTool?'secondary':'primary'}" onclick="closeZoom()">Voltar à cena</button>
+  <button type="button" class="${opts.actionTool?'secondary':'primary'}" onclick="closeZoom()">✕ Fechar e voltar à foto</button>
   </div>`;
  toolSound('lupa');
 }
