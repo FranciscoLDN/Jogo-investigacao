@@ -285,7 +285,7 @@ select option{color:#111}
 @keyframes sceneDrift{from{transform:scale(1.015) translateX(-.6%)}to{transform:scale(1.055) translateX(.8%) translateY(-.7%)}}
 .stageFx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .stageFx .fog{position:absolute;left:-35%;width:170%;height:34%;border-radius:50%;
- background:radial-gradient(ellipse at center,rgba(219,234,254,.20),rgba(219,234,254,0) 68%);opacity:.55}
+ background:radial-gradient(ellipse at center,rgba(219,234,254,.20),rgba(219,234,254,0) 68%);opacity:.34}
 .stageFx .fog.f1{bottom:4%;animation:fogDrift 13s ease-in-out infinite alternate}
 .stageFx .fog.f2{bottom:22%;opacity:.32;animation:fogDrift 19s ease-in-out infinite alternate-reverse}
 @keyframes fogDrift{from{transform:translateX(-7%)}to{transform:translateX(7%)}}
@@ -333,7 +333,7 @@ select option{color:#111}
 .chapterClaws i{display:block;width:7px;height:104px;border-radius:99px;background:linear-gradient(180deg,#fecaca,#dc2626 55%,transparent);transform:rotate(17deg);box-shadow:0 0 16px rgba(220,38,38,.75)}
 .chapterClaws i:nth-child(2){height:128px;margin-top:-8px}.chapterClaws i:nth-child(3){height:92px;margin-top:8px}
 .chapterOverlay.show .chapterClaws{animation:chapterClaws 3s ease-in-out both}
-@keyframes chapterCreatureShadow{0%{transform:translate(-70%,26px) scale(.9);opacity:0}26%{opacity:.5}58%{transform:translate(34vw,6px) scale(1.08);opacity:.55}100%{transform:translate(96vw,22px) scale(.96);opacity:0}}
+@keyframes chapterCreatureShadow{0%{transform:translate(-70%,26px) scale(.9);opacity:0}26%{opacity:.5}58%{transform:translate(34vw,6px) scale(1.08);opacity:.34}100%{transform:translate(96vw,22px) scale(.96);opacity:0}}
 @keyframes chapterGlow{0%,100%{opacity:0}24%,76%{opacity:1}52%{opacity:.72}}
 @keyframes chapterClaws{0%,46%{opacity:0;transform:translateY(-26px)}60%{opacity:1;transform:none}84%,100%{opacity:0;transform:translateY(18px)}}
 #home .heroCreature{position:absolute;z-index:2;top:-16px;right:-8px;font-size:168px;line-height:1;opacity:.94;pointer-events:none;filter:drop-shadow(0 20px 22px #000c) drop-shadow(0 0 30px rgba(220,38,38,.5));animation:heroCreatureFloat 3.6s ease-in-out infinite}
@@ -903,27 +903,49 @@ body:has(#game.investigating.active) #landscapeBtn{top:auto;bottom:calc(8px + en
 
 
 
-/* ===== Versão 36: final ilustrado em 5 slides por caso ===== */
+/* ===== Versão 37: final 3D/renderizado em 5 slides por caso =====
+   Fundos 3D próprios por história (assets/final3d/fundo-NN.webp) +
+   personagens 3D recortados (investigador M/F, delegada, culpado M/F
+   em poses sério/surpreso/raiva/preso/sorriso) + criatura do caso com
+   halo, sombra projetada e luz. Textos no mesmo tamanho da v36. */
 #endingSlides{align-items:center;text-align:center;padding-bottom:96px}
 body:has(#endingSlides.active) #landscapeBtn{bottom:auto;top:calc(10px + env(safe-area-inset-top))}
-#endingSlides .slideArt{position:relative;width:min(100%,860px);height:min(58dvh,560px);min-height:320px;border-radius:28px;overflow:hidden;border:1px solid #ffffff2b;box-shadow:0 24px 55px #000b;isolation:isolate;background:#0b1122}
-#endingSlides .slideBg{position:absolute;inset:0}
-#endingSlides .slideBg svg{width:100%;height:100%;display:block}
-#endingSlides .slideShade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(2,6,23,.72));z-index:2}
-#endingSlides .slideActor{position:absolute;bottom:-14px;z-index:4;height:92%;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 18px 16px #000b);pointer-events:none}
-#endingSlides .slideActor svg{height:100%;width:auto;max-width:100%}
-#endingSlides .slideActor.left{left:-2%;width:42%}
-#endingSlides .slideActor.center{left:29%;width:44%;z-index:5}
-#endingSlides .slideActor.right{right:-2%;width:42%}
-#endingSlides .slideActor.solo{left:24%;width:54%}
-#endingSlides .slideCreature{position:absolute;z-index:3;top:1%;right:1%;width:clamp(150px,38vw,260px);opacity:.95;filter:drop-shadow(0 20px 22px #000c) drop-shadow(0 0 30px rgba(220,38,38,.5));pointer-events:none}
-#endingSlides .slideCreature svg{width:100%;height:auto;display:block}
-#endingSlides .slideCreature.big{top:2%;right:4%;width:clamp(220px,58vw,380px)}
-#endingSlides .slideProp{position:absolute;z-index:6;left:50%;bottom:5%;transform:translateX(-50%);width:clamp(120px,30vw,190px);aspect-ratio:1.2;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(232,182,76,.34),rgba(5,7,13,.88) 68%);border:2px solid #e8b64c88;box-shadow:0 18px 40px #000c;padding:12px}
-#endingSlides .slideProp svg{width:100%;height:100%}
-#endingSlides .slideBars{position:absolute;top:0;bottom:0;left:27%;width:46%;z-index:7;border-left:7px solid #111827;border-right:7px solid #111827;background:repeating-linear-gradient(90deg,transparent 0 25px,#111827 25px 34px,#64748b 34px 37px,transparent 37px 58px);box-shadow:inset 0 0 34px #0009;pointer-events:none}
-#endingSlides .slideStamp{position:absolute;right:14px;top:16px;z-index:8;padding:7px 13px;border:4px solid #ef4444;border-radius:10px;color:#fecaca;background:rgba(69,10,10,.72);font-weight:1000;letter-spacing:.16em;font-size:clamp(20px,6vw,30px);transform:rotate(-8deg);box-shadow:0 14px 30px #0009}
-#endingSlides .slideKicker{position:absolute;left:14px;top:14px;z-index:8;padding:8px 13px;border-radius:999px;background:rgba(5,7,13,.88);border:1px solid #e8b64c88;color:#fff;font-weight:900;letter-spacing:.12em;font-size:13px;text-transform:uppercase}
+#endingSlides .slideArt{position:relative;width:min(100%,860px);height:min(60dvh,580px);min-height:340px;border-radius:28px;overflow:hidden;border:1px solid #e8b64c66;box-shadow:0 24px 55px #000b,inset 0 0 0 1px #ffffff22,inset 0 -70px 90px #0009;isolation:isolate;background:#0b1122}
+#endingSlides .slideBg{position:absolute;inset:0;z-index:0}
+#endingSlides .slideBg img{width:100%;height:100%;object-fit:cover;display:block;animation:slideKen 10s ease-in-out infinite alternate}
+#endingSlides .slideBg.v1 img{transform-origin:50% 38%}
+#endingSlides .slideBg.v2 img{transform-origin:68% 30%;filter:brightness(.82) saturate(1.18) contrast(1.08)}
+#endingSlides .slideBg.v3 img{transform-origin:32% 42%;filter:brightness(.94) saturate(1.1)}
+#endingSlides .slideBg.v4 img{transform-origin:50% 55%;filter:brightness(1.02) saturate(1.14) contrast(1.05)}
+#endingSlides .slideBg.v5 img{transform-origin:72% 26%;filter:brightness(.88) saturate(1.22) contrast(1.1)}
+@keyframes slideKen{from{transform:scale(1.03)}to{transform:scale(1.14) translateY(-1.5%)}}
+#endingSlides .slideGlow{position:absolute;inset:0;z-index:1;background:radial-gradient(58% 42% at 50% 16%,rgba(255,214,120,.34),transparent 68%),radial-gradient(90% 60% at 50% 108%,rgba(0,0,0,.62),transparent 62%);mix-blend-mode:screen;pointer-events:none}
+#endingSlides .slideRays{position:absolute;inset:-22% -30%;z-index:1;background:repeating-linear-gradient(104deg,transparent 0 74px,rgba(255,232,170,.075) 74px 96px,transparent 96px 168px);mix-blend-mode:screen;pointer-events:none}
+#endingSlides .slideShade{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(2,6,23,.34),transparent 26%,transparent 58%,rgba(2,6,23,.66));pointer-events:none}
+#endingSlides .slideActor{position:absolute;bottom:-10px;z-index:4;height:86%;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;animation:slideRise .75s cubic-bezier(.2,.9,.25,1) both}
+#endingSlides .slideActor.d2{animation-delay:.14s}
+#endingSlides .slideActor.d3{animation-delay:.28s}
+@keyframes slideRise{from{transform:translateY(40px) scale(.98)}to{transform:none}}
+#endingSlides .slideActor:before{content:"";position:absolute;left:8%;right:8%;bottom:2px;height:34px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.78),transparent 70%);filter:blur(3px)}
+#endingSlides .slideActor img{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 20px 17px rgba(0,0,0,.72)) drop-shadow(0 0 22px rgba(255,205,105,.18))}
+#endingSlides .slideActor.left{left:-3%;width:50%;z-index:7}
+#endingSlides .slideActor.right{right:-3%;width:50%;z-index:7}
+#endingSlides .slideActor.center{left:21%;width:58%;z-index:5;height:92%}
+#endingSlides .slideActor.solo{left:13%;width:74%;z-index:5;height:96%}
+#endingSlides .slideActor.small{height:72%;width:46%}
+#endingSlides .slideCreature{position:absolute;z-index:3;top:8%;right:1%;width:clamp(168px,42vw,292px);opacity:.97;pointer-events:none;animation:slideFloat 4.6s ease-in-out infinite alternate}
+#endingSlides .slideCreature:before{content:"";position:absolute;inset:-16% -12%;background:radial-gradient(50% 46% at 50% 44%,rgba(239,68,68,.4),rgba(124,58,237,.16) 52%,transparent 72%);filter:blur(12px)}
+#endingSlides .slideCreature svg{position:relative;width:100%;height:auto;display:block;filter:brightness(.7) contrast(1.24) saturate(1.24) drop-shadow(0 22px 20px rgba(0,0,0,.82)) drop-shadow(0 0 26px rgba(220,38,38,.55))}
+#endingSlides .slideCreature .creatureShadow{position:absolute;inset:0;transform:translate(12px,14px) scale(1.05);filter:blur(8px) brightness(0);opacity:.34}
+#endingSlides .slideCreature.big{top:7%;right:5%;width:clamp(248px,64vw,430px)}
+#endingSlides .slideCreature.leftSide{right:auto;left:0}
+@keyframes slideFloat{from{transform:translateY(0)}to{transform:translateY(-13px)}}
+#endingSlides .slideProp{position:absolute;z-index:6;left:50%;bottom:4.5%;transform:translateX(-50%);width:clamp(112px,28vw,176px);aspect-ratio:1.2;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,rgba(255,224,150,.5),rgba(5,7,13,.9) 70%);border:2px solid #e8b64caa;box-shadow:0 18px 40px #000c,0 0 34px rgba(232,182,76,.34),inset 0 2px 10px #ffffff55;padding:12px}
+#endingSlides .slideProp svg{width:100%;height:100%;filter:drop-shadow(0 10px 10px rgba(0,0,0,.65))}
+#endingSlides .slideBars{position:absolute;top:0;bottom:0;left:29%;width:42%;z-index:6;border-left:8px solid #0b1220;border-right:8px solid #0b1220;background:repeating-linear-gradient(90deg,transparent 0 24px,#0b1220 24px 33px,#8b9bb4 33px 36px,transparent 36px 57px);box-shadow:inset 0 0 40px #000a;pointer-events:none}
+#endingSlides .slideStamp{position:absolute;right:14px;top:52px;z-index:8;padding:7px 13px;border:4px solid #ef4444;border-radius:10px;color:#fecaca;background:rgba(69,10,10,.74);font-weight:1000;letter-spacing:.16em;font-size:clamp(20px,6vw,30px);transform:rotate(-8deg);box-shadow:0 14px 30px #0009;animation:slideStampIn .5s .35s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes slideStampIn{from{transform:rotate(-8deg) scale(1.45)}to{transform:rotate(-8deg) scale(1)}}
+#endingSlides .slideKicker{position:absolute;left:14px;top:14px;z-index:8;max-width:calc(100% - 28px);padding:8px 13px;border-radius:999px;background:rgba(5,7,13,.86);border:1px solid #e8b64c99;color:#fff;font-weight:900;letter-spacing:.1em;font-size:13px;text-transform:uppercase;box-shadow:0 10px 24px #0009}
 #endingSlides h2{margin:16px 0 6px;font-size:clamp(26px,6vw,40px)}
 #endingSlides .slideText{max-width:760px;font-size:clamp(17px,4.4vw,21px);line-height:1.5;color:#e2e8f0;margin:0 auto}
 #endingSlides .slideDots{display:flex;gap:8px;justify-content:center;margin:16px 0 4px}
@@ -933,10 +955,37 @@ body:has(#endingSlides.active) #landscapeBtn{bottom:auto;top:calc(10px + env(saf
 #endingSlides .slideNav button{flex:1}
 #endingSlides .slideNav .primary{flex:1.6}
 @media (orientation:landscape) and (max-height:560px){
- #endingSlides .slideArt{height:min(60dvh,430px);min-height:240px}
+ #endingSlides .slideArt{height:min(62dvh,430px);min-height:240px;width:min(100%,980px)}
+ #endingSlides .slideActor{height:90%;width:30%}
+ #endingSlides .slideActor.center{height:96%;left:35%;width:30%}
+ #endingSlides .slideActor.solo{height:100%;left:31%;width:38%}
+ #endingSlides .slideActor.small{height:80%;width:25%}
+ #endingSlides .slideActor.left{left:2%}
+ #endingSlides .slideActor.right{right:2%}
+ #endingSlides .slideCreature{width:clamp(130px,20vw,210px);top:4%}
+ #endingSlides .slideCreature.big{width:clamp(190px,30vw,300px);top:3%}
+ #endingSlides .slideBars{left:39%;width:22%}
+ #endingSlides .slideProp{width:150px}
+ #endingSlides .slideStamp{top:14px}
  #endingSlides h2{margin:10px 0 4px}
  #endingSlides .slideText{font-size:16px}
 }
+@media (prefers-reduced-motion:reduce){
+ #endingSlides .slideBg img,#endingSlides .slideActor,#endingSlides .slideCreature,#endingSlides .slideStamp{animation:none}
+}
+
+.char3dWrap{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.char3dWrap img.char3d{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom}
+.exprBadge{position:absolute;top:4%;right:0;font-size:clamp(20px,5.5vw,36px);line-height:1;filter:drop-shadow(0 3px 5px #000c);pointer-events:none;animation:exprPop .45s ease}
+@keyframes exprPop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+.char3dWrap.expr-medo img,.char3dWrap.expr-nervoso img{animation:tremor .16s ease-in-out 6 alternate}
+@keyframes tremor{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+.char3dWrap.expr-raiva img{filter:saturate(1.25) contrast(1.06)}
+.char3dWrap.expr-triste img,.char3dWrap.expr-preocupado img{filter:brightness(.9) saturate(.85)}
+.char3dWrap.expr-alivio img,.char3dWrap.expr-sorriso img{filter:brightness(1.07) saturate(1.08)}
+.boardFace img.char3d{height:100%;width:100%;object-fit:cover;object-position:top}
+.heroChars .hc img.char3d,.arrestActor img.char3d{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom}
+@media (prefers-reduced-motion:reduce){.exprBadge,.char3dWrap img{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1027,7 +1076,7 @@ body:has(#endingSlides.active) #landscapeBtn{bottom:auto;top:calc(10px + env(saf
     <button class="primary" id="createBtn" onclick="show('create')">🕵 Novo jogo</button>
     <button class="secondary" id="deleteSaveBtn" onclick="deleteSave()" style="display:none;margin-top:10px">Apagar progresso salvo</button>
     <p class="warnLine">Todo suspeito mente. Nem toda pista diz a verdade.</p>
-    <p class="install">Versão 35 · JWJ Produções · 📷 Foto da cena do crime sem destaques · 🔎 Lupa que amplia e coleta o detalhe pequeno · 🧰 Lateral de análise · 🕸 Quadro de evidências interativo · ↔ Botão Horizontal · 🎮 Controle Bluetooth: direcional navega, A confirma, B volta, Y abre o caderno · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
+    <p class="install">Versão 37 · JWJ Produções · 🎬 Final 3D renderizado em 5 slides por caso · 📷 Foto da cena do crime sem destaques · 🔎 Lupa que amplia e coleta o detalhe pequeno · 🧰 Lateral de análise · 🕸 Quadro de evidências interativo · ↔ Botão Horizontal · 🎮 Controle Bluetooth: direcional navega, A confirma, B volta, Y abre o caderno · Feito para celular: funciona no iPhone e no Android. Depois de publicar, abra o link e adicione à tela inicial para jogar como aplicativo.</p>
   </section>
 
   <section id="create" class="screen">
@@ -1862,6 +1911,35 @@ function portrait(id,expr='neutro'){
    ${beard}${hairTop}${accessory}${mouth}${dimple}${sweat}
   </g></svg>`;
 }
+
+/* Personagens 3D renderizados durante a história inteira (v38):
+   investigador/investigadora e delegada usam as artes 3D do final com
+   expressões reais; cada suspeito ganha um dos 16 retratos 3D gerados
+   (8 masculinos, 8 femininos), estável por história e distinto entre os
+   4 suspeitos do caso. Expressões sem arte própria (medo, mentira,
+   nervoso, alívio...) aparecem com selo, filtro e tremor sobre o 3D. */
+function char3dSrc(id,expr){
+ const c=chars[id];if(!c)return null;
+ const fem=val(c.gender)==='feminino';
+ if(id==='jogador'){
+  const e=(expr==='sorriso'||expr==='alivio')?'sorriso':(expr==='surpreso'||expr==='medo')?'surpreso':'serio';
+  return `assets/final3d/inv-${fem?'f':'m'}-${e}.webp`;
+ }
+ if(id==='delegada')return `assets/final3d/delegada-${(expr==='sorriso'||expr==='alivio')?'sorriso':'serio'}.webp`;
+ const i=parseInt(String(id).slice(1),10)-1;
+ if(!(i>=0))return null;
+ const base=currentStory?currentStory.no-1:0;
+ const idx=((base+i*2)%8)+1;
+ return `assets/personagens3d/suspeito-${fem?'f':'m'}${idx}.webp`;
+}
+const EXPR_BADGE={medo:'😨',nervoso:'💧',preocupado:'💧',mentira:'👀',raiva:'💢',triste:'😢',surpreso:'❗',alivio:'😌',pensativo:'🤔'};
+function portrait3D(id,expr='neutro'){
+ const src=char3dSrc(id,expr);
+ if(!src)return portrait(id,expr);
+ const badge=EXPR_BADGE[expr]||'';
+ const nome=chars[id]?val(chars[id].name):'';
+ return `<span class="char3dWrap expr-${expr}"><img class="char3d" src="${src}" alt="${nome}" loading="eager" decoding="async">${badge?`<span class="exprBadge" aria-hidden="true">${badge}</span>`:''}</span>`;
+}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='create')$('create').scrollTop=0;
  if(id==='home'){stopVictoryMusic();finishChapterAnimation();currentChapter=0;applyTension(0);if(soundOn&&AC&&AC.state==='running')startMusic(0);updateSoundButtons();if(typeof refreshContinue==='function')refreshContinue()}}
 function optionGroup(el,items,key,render){
@@ -2108,7 +2186,7 @@ function clueObjectArt(sp,index,done){
  </svg>`;
 }
 
-function renderHero(){const hero=$('heroChars');if(hero)hero.innerHTML=`<div class="hc side">${portrait(chars.s1?'s1':'delegada','preocupado')}</div><div class="hc">${portrait('jogador','serio')}</div><div class="hc side">${portrait('delegada','neutro')}</div>`;
+function renderHero(){const hero=$('heroChars');if(hero)hero.innerHTML=`<div class="hc side">${portrait3D(chars.s1?'s1':'delegada','preocupado')}</div><div class="hc">${portrait3D('jogador','serio')}</div><div class="hc side">${portrait3D('delegada','neutro')}</div>`;
  const bg=$('heroThemeBg'),art=$('heroArt');
  const hc=$('heroCreature');if(hc&&currentStory)hc.innerHTML=scaryCreatureArt(currentStory,'heroScary');
  if(bg&&currentStory){bg.innerHTML=storyBgArt('story-primary',currentStory,'hero');if(art){art.dataset.themed='1';art.dataset.story=currentStory.id;art.setAttribute('aria-label','Cenário de '+currentStory.title)}}
@@ -5135,7 +5213,7 @@ function setActors(ids,active,expr){
  const rk=active+':'+expr;if(rk!==lastReaction){lastReaction=rk;reactionSound(expr)}
  currentActors=ids||[active];
  const idsKey=currentActors.join('|'),castChanged=idsKey!==lastActorIds;lastActorIds=idsKey;
- $('actors').innerHTML=currentActors.map((id,i)=>`<div class="actor ${id===active?'speaking react':'dim'}${castChanged?(i===0?' enterL':' enterR'):''}" id="actor-${id}">${portrait(id,id===active?expr:'neutro')}</div>`).join('');
+ $('actors').innerHTML=currentActors.map((id,i)=>`<div class="actor ${id===active?'speaking react':'dim'}${castChanged?(i===0?' enterL':' enterR'):''}" id="actor-${id}">${portrait3D(id,id===active?expr:'neutro')}</div>`).join('');
 }
 function pulseDialogue(kind='pulse'){
  const box=$('dialogueBox');if(!box)return;
@@ -5640,9 +5718,9 @@ function renderArrestScene(kind){
   'Animação final: '+player.name+' e a delegada prendem '+(culprit.name||'o vilão')+', algemam e as grades da cela descem.':
   'Animação final: '+(culprit.name||'o culpado')+' escapa antes da prisão.');
  scene.innerHTML=`<div class="arrestThemeBg" aria-hidden="true">${storyBgArt('story-primary',st,'ending')}</div><div class="arrestLights"></div>
-  <div class="arrestActor player">${portrait('jogador',arrested?'sorriso':'preocupado')}</div>
-  <div class="arrestActor villain">${portrait(culpritId,arrested?'raiva':'surpreso')}</div>
-  <div class="arrestActor delegate">${portrait('delegada',arrested?'sorriso':'serio')}</div>
+  <div class="arrestActor player">${portrait3D('jogador',arrested?'sorriso':'preocupado')}</div>
+  <div class="arrestActor villain">${portrait3D(culpritId,arrested?'raiva':'surpreso')}</div>
+  <div class="arrestActor delegate">${portrait3D('delegada',arrested?'sorriso':'serio')}</div>
   <svg class="arrestCuffs" viewBox="0 0 160 92" aria-hidden="true">
    <path d="M58 34 Q80 8 102 34" fill="none" stroke="#cbd5e1" stroke-width="7" stroke-dasharray="8 6" stroke-linecap="round"/>
    <circle cx="48" cy="56" r="27" fill="none" stroke="#e2e8f0" stroke-width="11"/>
@@ -5673,54 +5751,63 @@ const REAL_SUPERNATURAL={
 };
 
 
-/* ===== Versão 36: final ilustrado — 5 desenhos gerados dos dados do caso =====
-   Cada slide nasce da história jogada: cenário (storyBgArt), investigador
-   escolhido, culpado real, prova/motivo/entrada corretos, confissão,
-   texto do desfecho conforme o final obtido e epílogo sobrenatural
-   quando a história tem um. Nada de desfecho inventado. */
+/* ===== Versão 37: final 3D/renderizado — 5 slides gerados dos dados do caso =====
+   Fundo 3D próprio da história (assets/final3d/fundo-NN.webp, um por
+   caso), personagens 3D recortados conforme gênero do investigador e
+   do culpado, criatura do caso com halo/sombra/luz, prova real e
+   textos dos dados reais (acusação, confissão, motivo/entrada/prova,
+   desfecho do final obtido e epílogo). Sem música nos slides: a
+   música de vitória só entra depois, na tela de resultado. */
 let endingSlides=[],endingSlideIndex=0,pendingEndingKind='';
 function fillNome(t){return String(t||'').replaceAll('{nome}',player.name.split(' ')[0])}
 function optionLabel(options,id){const o=(options||[]).find(o=>o.id===id);return o?o.label:''}
 function buildEndingSlides(kind){
  const st=currentStory;if(!st)return[];
- const culpritId='s'+(st.culprit+1),culprit=st.cast[st.culprit]||{};
+ const culprit=st.cast[st.culprit]||{};
  const arrested=kind==='perfect'||kind==='cost';
  const fem=culprit.gender==='feminino';
+ const invFem=player.gender==='feminino';
  const evidence=optionLabel(st.final.evidenceOptions,st.evidenceId);
  const motive=optionLabel(st.final.motiveOptions,st.motiveId);
  const entry=optionLabel(st.final.entryOptions,st.entryId);
- const bg=i=>`<div class="slideBg">${storyBgArt('story-primary',st,'final'+i)}</div><div class="slideShade"></div>`;
- const actor=(id,expr,pos)=>`<div class="slideActor ${pos}">${portrait(id,expr)}</div>`;
- const creature=big=>`<div class="slideCreature${big?' big':''}" aria-hidden="true">${scaryCreatureArt(st,'slideScary')}</div>`;
+ const nn=String(st.no).padStart(2,'0');
+ const bg=i=>`<div class="slideBg v${i}"><img src="assets/final3d/fundo-${nn}.webp" alt="" loading="${i===1?'eager':'lazy'}" decoding="async"></div><div class="slideGlow"></div><div class="slideRays"></div><div class="slideShade"></div>`;
+ const actor=(file,pos,delay)=>`<div class="slideActor ${pos}${delay?' d'+delay:''}"><img src="assets/final3d/${file}.webp" alt="" decoding="async"></div>`;
+ const inv=pose=>actor('inv-'+(invFem?'f':'m')+'-'+pose,'left');
+ const invAt=(pose,pos,delay)=>actor('inv-'+(invFem?'f':'m')+'-'+pose,pos,delay);
+ const cul=(pose,pos,delay)=>actor('culpad'+(fem?'a-f':'o-m')+'-'+pose,pos,delay);
+ const creature=(big,left)=>`<div class="slideCreature${big?' big':''}${left?' leftSide':''}" aria-hidden="true"><span class="creatureShadow">${scaryCreatureArt(st,'slideScary')}</span>${scaryCreatureArt(st,'slideScary')}</div>`;
  const prop=i=>`<div class="slideProp">${clueObjectArt({label:evidence,icon:st.icon},90+i,false)}</div>`;
  const kicker=t=>`<div class="slideKicker">${escHtml(t)}</div>`;
  const slides=[
   {title:'A acusação',
    text:fillNome((st.proof&&st.proof.player)||('Em '+st.place+', '+player.name+' juntou as peças do caso.')),
-   art:bg(1)+creature(false)+actor('jogador','serio','left')+actor('delegada','serio','right')+prop(1)+kicker(st.place)},
+   art:bg(1)+creature(false)+inv('serio')+actor('delegada-serio','right',2)+prop(1)+kicker(st.place)},
   {title:'A verdade por trás da lenda',
    text:fillNome((st.confrontation&&st.confrontation.culprit)||''),
-   art:bg(2)+creature(false)+actor(culpritId,arrested?'raiva':'mentira','solo')+kicker((culprit.name||'')+' · '+(culprit.role||''))},
+   art:bg(2)+creature(true,true)+cul('raiva','solo',2)+kicker((culprit.name||'')+' · '+(culprit.role||''))},
   {title:'O motivo e a entrada',
    text:(culprit.name||'O culpado')+(fem?', ':' , ').replace(' , ',', ')+(culprit.role||'')+'. Motivo: '+motive+'. Como entrou: '+entry+'. A prova que fechou o cerco: '+evidence+'.',
-   art:bg(3)+actor('jogador','pensativo','left')+actor(culpritId,'nervoso','right')+prop(3)+kicker(st.object||st.title)},
+   art:bg(3)+creature(false)+invAt('serio','left')+cul('raiva','right',2)+prop(3)+kicker(st.object||st.title)},
   {title:arrested?(fem?'Presa':'Preso'):kind==='almost'?'Quase lá...':'O culpado escapou',
    text:fillNome(st.final.endings[kind]||''),
-   art:bg(4)+actor('jogador',arrested?'sorriso':'preocupado','left')+actor(culpritId,arrested?'raiva':'surpreso','center')+actor('delegada',arrested?'sorriso':'serio','right')
+   art:bg(4)+invAt(arrested?'sorriso':'surpreso','left')
+     +cul(arrested?'preso':'raiva','center',2)
+     +actor(arrested?'delegada-sorriso':'delegada-serio','right',3)
      +(arrested?'<div class="slideBars"></div>':'')
      +`<div class="slideStamp">${arrested?'PRESO':kind==='almost'?'QUASE LÁ':'ESCAPOU'}</div>`+kicker(st.title)},
  ];
  const superText=arrested?REAL_SUPERNATURAL[st.id]:'';
  if(superText){
   slides.push({title:'Mas nem tudo era truque',text:superText,
-   art:bg(5)+creature(true)+actor('jogador','surpreso','left')+kicker(st.theme||'O sobrenatural')});
+   art:bg(5)+creature(true)+invAt('surpreso','left small')+kicker(st.theme||'O sobrenatural')});
  }else if(arrested&&st.review){
   slides.push({title:'O que ficou',text:fillNome(st.review.delegada)+' '+fillNome(st.review.player),
-   art:bg(5)+creature(false)+actor('jogador','alivio','left')+actor('delegada','sorriso','right')+kicker(st.place)});
+   art:bg(5)+creature(false)+invAt('sorriso','left')+actor('delegada-sorriso','right',2)+kicker(st.place)});
  }else{
   slides.push({title:'Caso em aberto',
    text:(culprit.name||'O culpado')+' não foi '+(fem?'presa':'preso')+' desta vez. Em '+st.place+', a lenda de “'+st.title+'” continua assombrando — e o caso espera uma nova investigação.',
-   art:bg(5)+creature(true)+actor('jogador','preocupado','left')+kicker(st.place)});
+   art:bg(5)+creature(true)+invAt('surpreso','left small')+kicker(st.place)});
  }
  return slides;
 }
@@ -6073,7 +6160,7 @@ function renderBoard(){
   return `<button type="button" class="boardCard" data-node="clue:${id}" onclick="boardTapNode('clue:${id}')">📌 ${escHtml(d.title)}<small>${tag}</small></button>`;
  }).join('');
  const suspectCards=st.cast.map((c,i)=>
-  `<button type="button" class="boardCard suspect" data-node="s${i}" onclick="boardTapNode('s${i}')"><span class="boardFace">${portrait('s'+(i+1),'neutro')}</span><span>${escHtml(c.name)}<small>${escHtml(c.role)}</small></span></button>`).join('');
+  `<button type="button" class="boardCard suspect" data-node="s${i}" onclick="boardTapNode('s${i}')"><span class="boardFace">${portrait3D('s'+(i+1),'neutro')}</span><span>${escHtml(c.name)}<small>${escHtml(c.role)}</small></span></button>`).join('');
  box.innerHTML=`<div class="boardWrap" id="boardWrap">
   <div class="boardTools">
    <button type="button" id="boardUndo" onclick="boardUndo()" ${boardLinks.length?'':'disabled'}>↩ Desfazer fio (${boardLinks.length})</button>
