@@ -1,1 +1,38 @@
-{"background_color": "#0b1020", "description": "JWJ Produções apresenta: 20 histórias de investigação de terror variado, um tema e um personagem diferente em cada caso: policial, detetive, pessoa comum e outras profissões, com escolhas, pistas e acusação final.", "display": "standalone", "icons": [{"purpose": "any maskable", "sizes": "any", "src": "icon.svg", "type": "image/svg+xml"}], "lang": "pt-BR", "name": "Casos da Meia-Noite", "orientation": "any", "scope": "./", "short_name": "Casos", "start_url": "./index.html", "theme_color": "#0b1020"}
+{
+  "background_color": "#0b1020",
+  "description": "JWJ Produções apresenta: 20 histórias de investigação de terror variado, um tema e um personagem diferente em cada caso: policial, detetive, pessoa comum e outras profissões, com escolhas, pistas e acusação final.",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "Casos da Meia-Noite",
+  "orientation": "any",
+  "scope": "./",
+  "short_name": "Casos",
+  "start_url": "./index.html",
+  "theme_color": "#0b1020"
+}
