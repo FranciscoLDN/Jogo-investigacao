@@ -46,6 +46,8 @@ Na tela inicial, o cabeçalho é **Um terror em cada caso** e a descrição é *
 - **Reviravoltas nos interrogatórios (versão 26):** quando uma resposta entrega uma pista ou desmonta uma pista falsa, o suspeito se contradiz na hora e aparece a pergunta **⚡ Apertar na contradição** — gastar uma pergunta nela faz o suspeito confessar o que escondia e rende confiança. A criatura de cada caso também aparece grande na tela inicial, atrás dos personagens.
 - **Compartilhar no WhatsApp (versão 26):** ao terminar o caso, o botão verde **💬 Compartilhar resultado no WhatsApp** abre o WhatsApp com o resultado pronto (caso, acusação, pistas, deduções e reviravoltas) e o link do jogo — **sem revelar quem era o culpado**.
 
+- **Final ilustrado (Versão 36):** ao concluir cada investigação, 5 desenhos grandes em slides no estilo do jogo contam o final daquele caso — acusação, verdade por trás da lenda, motivo/entrada/prova, desfecho conforme o final obtido (perfeito, com custo, quase lá ou escapou) e epílogo, com o sobrenatural real quando a história tem um. Gerado dos dados reais de cada história (cenário, investigador escolhido, culpado, prova, motivo, entrada e confissão), com Anterior/Próximo/Pular e botão para rever na tela de resultado. A música de vitória continua só na tela da prisão.
+
 ## Música e sons
 
 - **Música só na tela inicial:** trilha de suspense policial com piano macio em Ré menor (Dm9 → Bbmaj7 → Gm9 → A7), cordas de fundo, baixo, chuva, tique-taque discreto, sino grave e reverberação, sintetizada no aparelho (WebAudio, sem arquivos, funciona offline).
