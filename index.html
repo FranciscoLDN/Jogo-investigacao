@@ -977,16 +977,49 @@ body:has(#endingSlides.active) #landscapeBtn{bottom:auto;top:calc(10px + env(saf
 
 .char3dWrap{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
 .char3dWrap img.char3d{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom}
+.char3dWrap img.char3d.suspect{border-radius:18px;border:2px solid #e8b64c55;box-shadow:0 18px 34px #000a;object-fit:cover;object-position:top center}
 .exprBadge{position:absolute;top:4%;right:0;font-size:clamp(20px,5.5vw,36px);line-height:1;filter:drop-shadow(0 3px 5px #000c);pointer-events:none;animation:exprPop .45s ease}
 @keyframes exprPop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
-.char3dWrap.expr-medo img,.char3dWrap.expr-nervoso img{animation:tremor .16s ease-in-out 6 alternate}
-@keyframes tremor{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
-.char3dWrap.expr-raiva img{filter:saturate(1.25) contrast(1.06)}
-.char3dWrap.expr-triste img,.char3dWrap.expr-preocupado img{filter:brightness(.9) saturate(.85)}
-.char3dWrap.expr-alivio img,.char3dWrap.expr-sorriso img{filter:brightness(1.07) saturate(1.08)}
+/* Expressões animadas no corpo (v41): cada emoção move o personagem */
+.char3dWrap img{transform-origin:50% 100%}
+.char3dWrap.expr-medo img{animation:exprMedo .14s ease-in-out 14 alternate}
+@keyframes exprMedo{from{transform:translate(-3px,2px) rotate(-1.1deg) scale(.985)}to{transform:translate(3px,0) rotate(1.1deg) scale(.985)}}
+.char3dWrap.expr-nervoso img{animation:exprNervoso .5s ease-in-out infinite alternate}
+@keyframes exprNervoso{from{transform:translateX(-4px) rotate(-.8deg)}to{transform:translateX(4px) rotate(.8deg)}}
+.char3dWrap.expr-preocupado img{animation:exprPreocupado 1.1s ease-in-out infinite alternate;filter:brightness(.93) saturate(.88)}
+@keyframes exprPreocupado{from{transform:translateY(3px) rotate(-.6deg)}to{transform:translateY(0) rotate(.6deg)}}
+.char3dWrap.expr-mentira img{animation:exprMentira 1.6s ease-in-out infinite}
+@keyframes exprMentira{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-7px) rotate(-1.6deg)}55%{transform:translateX(-9px) rotate(-2deg)}80%{transform:translateX(-3px) rotate(-.8deg)}}
+.char3dWrap.expr-raiva img{animation:exprRaiva .32s ease-in-out 8 alternate;filter:saturate(1.3) contrast(1.08)}
+@keyframes exprRaiva{from{transform:translateY(0) scale(1.015)}to{transform:translateY(-5px) scale(1.035) rotate(.7deg)}}
+.char3dWrap.expr-triste img{animation:exprTriste 2.2s ease-in-out infinite alternate;filter:brightness(.88) saturate(.8)}
+@keyframes exprTriste{from{transform:translateY(7px) rotate(-1deg) scale(.99)}to{transform:translateY(10px) rotate(1deg) scale(.99)}}
+.char3dWrap.expr-surpreso img{animation:exprSurpreso .55s cubic-bezier(.2,1.6,.4,1) 2}
+@keyframes exprSurpreso{0%{transform:translateY(0)}35%{transform:translateY(-16px) scale(1.02)}70%{transform:translateY(2px)}100%{transform:translateY(0)}}
+.char3dWrap.expr-alivio img,.char3dWrap.expr-sorriso img{animation:exprAlivio 1.8s ease-in-out infinite alternate;filter:brightness(1.08) saturate(1.1)}
+@keyframes exprAlivio{from{transform:translateY(2px)}to{transform:translateY(-4px) rotate(.5deg)}}
+.char3dWrap.expr-pensativo img{animation:exprPensativo 2s ease-in-out infinite alternate}
+@keyframes exprPensativo{from{transform:rotate(-1.8deg)}to{transform:rotate(1.2deg)}}
+/* Efeitos ao redor do rosto */
+.fxDrop{position:absolute;top:9%;width:11px;height:16px;background:linear-gradient(#bae6fd,#38bdf8);border-radius:50% 50% 60% 60%/40% 40% 70% 70%;opacity:0;pointer-events:none;animation:fxDrop 1s ease-in infinite}
+.fxDrop.d1{left:16%}.fxDrop.d2{right:16%;animation-delay:.35s}.fxDrop.d3{left:26%;animation-delay:.65s}
+@keyframes fxDrop{0%{transform:translateY(-6px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translateY(46px) scale(1);opacity:0}}
+.fxTear{position:absolute;top:24%;left:34%;width:9px;height:14px;background:linear-gradient(#dbeafe,#60a5fa);border-radius:50% 50% 60% 60%;opacity:0;pointer-events:none;animation:fxDrop 1.8s ease-in infinite}
+.fxVein{position:absolute;top:3%;right:6%;width:clamp(30px,7vw,46px);pointer-events:none;filter:drop-shadow(0 2px 4px #000a);animation:fxVein .4s ease-in-out infinite alternate}
+@keyframes fxVein{from{transform:scale(.85) rotate(-6deg)}to{transform:scale(1.12) rotate(6deg)}}
+.fxEyes{position:absolute;top:2%;right:2%;font-size:clamp(22px,6vw,38px);pointer-events:none;animation:fxEyes 1.6s ease-in-out infinite}
+@keyframes fxEyes{0%,100%{transform:translateX(0)}30%{transform:translateX(-9px)}65%{transform:translateX(7px)}}
+.fxBang,.fxQuest{position:absolute;top:0;right:8%;font-size:clamp(34px,9vw,58px);font-weight:900;color:#fde047;text-shadow:0 3px 0 #92400e,0 6px 14px #000c;pointer-events:none;animation:exprPop .5s cubic-bezier(.2,1.6,.4,1) both}
+.fxQuest{color:#bae6fd;text-shadow:0 3px 0 #075985,0 6px 14px #000c;animation:fxQuest 1.8s ease-in-out infinite alternate}
+@keyframes fxQuest{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(-6px)}}
+.fxSigh{position:absolute;top:26%;right:10%;width:34px;height:20px;background:radial-gradient(ellipse,#ffffffcc,transparent 70%);border-radius:50%;opacity:0;pointer-events:none;animation:fxSigh 1.8s ease-out infinite}
+@keyframes fxSigh{0%{transform:translate(0,0) scale(.5);opacity:0}35%{opacity:.95}100%{transform:translate(30px,16px) scale(1.5);opacity:0}}
+.fxSpark{position:absolute;width:12px;height:12px;background:#fde047;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);pointer-events:none;animation:fxSpark 1.2s ease-in-out infinite}
+.fxSpark.s1{top:6%;left:8%}.fxSpark.s2{top:16%;right:6%;animation-delay:.5s}
+@keyframes fxSpark{0%,100%{transform:scale(.4) rotate(0);opacity:.3}50%{transform:scale(1.25) rotate(40deg);opacity:1}}
 .boardFace img.char3d{height:100%;width:100%;object-fit:cover;object-position:top}
 .heroChars .hc img.char3d,.arrestActor img.char3d{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom}
-@media (prefers-reduced-motion:reduce){.exprBadge,.char3dWrap img{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.exprBadge,.char3dWrap img,.fxDrop,.fxTear,.fxVein,.fxEyes,.fxBang,.fxQuest,.fxSigh,.fxSpark{animation:none!important}}
 
 /* ===== Versão 39: tela cheia no PC (botão TELA CHEIA + tecla F) =====
    Botão fixo empilhado com o ↔ Horizontal, sem cobrir a lateral de
@@ -1941,10 +1974,13 @@ function portrait(id,expr='neutro'){
 
 /* Personagens 3D renderizados durante a história inteira (v38):
    investigador/investigadora e delegada usam as artes 3D do final com
-   expressões reais; cada suspeito ganha um dos 16 retratos 3D gerados
-   (8 masculinos, 8 femininos), estável por história e distinto entre os
-   4 suspeitos do caso. Expressões sem arte própria (medo, mentira,
-   nervoso, alívio...) aparecem com selo, filtro e tremor sobre o 3D. */
+   expressões reais; cada um dos 80 suspeitos tem retrato 3D próprio,
+   coerente com profissão/uniforme, sexo, idade, cabelo e pele da
+   história (assets/personagens3d/casoNN-sN.webp, fundo sólido, sem
+   recorte transparente). Expressões no interrogatório são animadas no
+   corpo e ao redor do rosto: tremor e suor no medo/nervoso, recuo e
+   olhar de lado na mentira, avanço e veia na raiva, suspiro no alívio,
+   queda de ombros na tristeza, salto no susto. */
 function char3dSrc(id,expr){
  const c=chars[id];if(!c)return null;
  const fem=val(c.gender)==='feminino';
@@ -1954,18 +1990,29 @@ function char3dSrc(id,expr){
  }
  if(id==='delegada')return `assets/final3d/delegada-${(expr==='sorriso'||expr==='alivio')?'sorriso':'serio'}.webp`;
  const i=parseInt(String(id).slice(1),10)-1;
- if(!(i>=0))return null;
- const base=currentStory?currentStory.no-1:0;
- const idx=((base+i*2)%8)+1;
- return `assets/personagens3d/suspeito-${fem?'f':'m'}${idx}.webp`;
+ if(!(i>=0)||!currentStory)return null;
+ const nn=String(currentStory.no).padStart(2,'0');
+ return `assets/personagens3d/caso${nn}-s${i+1}.webp`;
 }
 const EXPR_BADGE={medo:'😨',nervoso:'💧',preocupado:'💧',mentira:'👀',raiva:'💢',triste:'😢',surpreso:'❗',alivio:'😌',pensativo:'🤔'};
+const EXPR_FX={
+ medo:'<i class="fxDrop d1"></i><i class="fxDrop d2"></i><i class="fxDrop d3"></i>',
+ nervoso:'<i class="fxDrop d1"></i><i class="fxDrop d2"></i>',
+ preocupado:'<i class="fxDrop d2"></i>',
+ mentira:'<i class="fxDrop d1"></i><span class="fxEyes" aria-hidden="true">👀</span>',
+ raiva:'<svg class="fxVein" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v10M20 26v10M4 20h10M26 20h10M9 9l7 7M31 9l-7 7M9 31l7-7M31 31l-7-7" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/></svg>',
+ triste:'<i class="fxTear"></i>',
+ surpreso:'<span class="fxBang" aria-hidden="true">!</span>',
+ alivio:'<i class="fxSigh"></i><i class="fxSpark s1"></i><i class="fxSpark s2"></i>',
+ sorriso:'<i class="fxSpark s1"></i><i class="fxSpark s2"></i>',
+ pensativo:'<span class="fxQuest" aria-hidden="true">?</span>'
+};
 function portrait3D(id,expr='neutro'){
  const src=char3dSrc(id,expr);
  if(!src)return portrait(id,expr);
- const badge=EXPR_BADGE[expr]||'';
  const nome=chars[id]?val(chars[id].name):'';
- return `<span class="char3dWrap expr-${expr}"><img class="char3d" src="${src}" alt="${nome}" loading="eager" decoding="async">${badge?`<span class="exprBadge" aria-hidden="true">${badge}</span>`:''}</span>`;
+ const suspect=/^s[1-4]$/.test(id)?' suspect':'';
+ return `<span class="char3dWrap expr-${expr}"><img class="char3d${suspect}" src="${src}" alt="${nome}" loading="eager" decoding="async">${EXPR_FX[expr]||''}</span>`;
 }
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='create')$('create').scrollTop=0;
  if(id==='home'){stopVictoryMusic();finishChapterAnimation();currentChapter=0;applyTension(0);if(soundOn&&AC&&AC.state==='running')startMusic(0);updateSoundButtons();if(typeof refreshContinue==='function')refreshContinue()}}
