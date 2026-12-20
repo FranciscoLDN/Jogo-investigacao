@@ -2,6 +2,10 @@
 
 **JWJ Produções**
 
+**Versão 49:** acessórios do editor redesenhados para combinar com o personagem 3D — gradiente, brilho e sombra suave, posição medida por personagem/cabelo (brinco na orelha, colar no pescoço, óculos na medida), sem cobrir nem manchar o rosto.
+
+**Versão 47:** editor do investigador em 3D editável de verdade — pele, cor do cabelo e uniforme recoloreados sobre o personagem 3D, variantes 3D de cabelo (longo/coque/careca e curto/coque/careca) e acessórios sobre o rosto 3D, na prévia e no jogo.
+
 **Versão 45:** diálogos dos casos 11–20 reescritos por personagem/tema (álibi, lenda, vítima e negação do culpado únicos), spots genéricos substituídos, ordem das respostas variada por caso e auditoria visual de todos os personagens com correção dos buracos de transparência.
 
 Jogo de investigação de terror para PC e celular (iPhone e Android), em português, com **20 histórias diferentes**, cada uma com um tema próprio — **sem repetir criatura**: se já teve lobisomem, não tem outro; se já teve fantasma, não tem outro. **O personagem muda a cada história** — policial, detetive, pessoa comum e outras profissões — com elenco diferente em cada caso e roupa própria do papel.
