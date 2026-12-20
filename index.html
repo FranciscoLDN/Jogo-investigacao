@@ -1045,6 +1045,77 @@ body:has(#game.investigating.active) #fullscreenBtn{top:auto;left:auto;right:8px
 :fullscreen #app{width:min(100%,1400px)}
 :fullscreen #home:before,:fullscreen #home:after{width:min(100%,1400px)}
 :fullscreen #endingSlides .slideArt,:fullscreen #endingSlides .slideNav{width:min(100%,1100px)}
+
+/* ===== Versão 42: interrogado vivo na cena + editor 3D =====
+   O suspeito não é mais uma foto quadrada com borda: as bordas do
+   retrato dissolvem na cena (máscara elíptica), há halo de holofote,
+   sombra no chão, respiração/fala contínuas em TODA expressão
+   (inclusive sério/neutro, que antes ficavam parados) e um selo com
+   a reação escrita. O editor usa o investigador 3D atual, animado,
+   no lugar do desenho SVG antigo. */
+.actor .char3dWrap{width:100%}
+.char3dWrap.suspectWrap{isolation:isolate}
+.char3dWrap.suspectWrap:before{content:"";position:absolute;inset:2% -6% 4%;z-index:-1;border-radius:50%;background:radial-gradient(ellipse 58% 52% at 50% 42%,rgba(253,230,138,.34),rgba(125,211,252,.16) 48%,transparent 72%);filter:blur(6px);animation:suspectHalo 2.8s ease-in-out infinite alternate}
+.char3dWrap.suspectWrap:after{content:"";position:absolute;left:14%;right:14%;bottom:1.5%;height:34px;z-index:-1;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.78),transparent 70%);filter:blur(4px)}
+@keyframes suspectHalo{from{opacity:.55;transform:scale(.97)}to{opacity:1;transform:scale(1.04)}}
+.actor.speaking .char3dWrap.suspectWrap:before{background:radial-gradient(ellipse 58% 52% at 50% 42%,rgba(253,230,138,.52),rgba(125,211,252,.22) 48%,transparent 72%);animation-duration:1.15s}
+.char3dWrap img.char3d.suspect{width:100%;height:100%;border:0;border-radius:0;box-shadow:none;object-fit:cover;object-position:top center;-webkit-mask-image:radial-gradient(ellipse 76% 66% at 50% 44%,#000 60%,rgba(0,0,0,.72) 74%,transparent 88%);mask-image:radial-gradient(ellipse 76% 66% at 50% 44%,#000 60%,rgba(0,0,0,.72) 74%,transparent 88%);filter:saturate(1.06) contrast(1.05) drop-shadow(0 18px 22px rgba(0,0,0,.55))}
+.exprChip{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);z-index:6;white-space:nowrap;padding:7px 12px;border-radius:999px;border:1px solid rgba(253,230,138,.75);background:rgba(5,10,24,.82);color:#fde68a;font-size:14px;font-weight:900;letter-spacing:.02em;box-shadow:0 10px 24px rgba(0,0,0,.55);backdrop-filter:blur(6px);pointer-events:none;animation:exprChipIn .45s cubic-bezier(.2,1.5,.4,1) both,exprChipBob 1.6s .45s ease-in-out infinite alternate}
+@keyframes exprChipIn{from{opacity:0;transform:translateX(-50%) translateY(12px) scale(.8)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes exprChipBob{from{margin-bottom:0}to{margin-bottom:5px}}
+.heroChars .exprChip,.arrestActor .exprChip,.boardFace .exprChip{display:none}
+/* Ninguém parado: respiração e balanço mesmo sério/neutro; quem fala
+   gesticula mais. Medo/raiva/susto não param depois de poucos ciclos. */
+.char3dWrap.expr-neutro img,.char3dWrap.expr-serio img{animation:idleBreath 2.7s ease-in-out infinite alternate}
+@keyframes idleBreath{from{transform:translateY(3px) rotate(-.7deg) scale(.995)}to{transform:translateY(-5px) rotate(.7deg) scale(1.012)}}
+.char3dWrap.expr-medo img{animation:exprMedo .13s ease-in-out infinite alternate}
+.char3dWrap.expr-raiva img{animation:exprRaiva .3s ease-in-out infinite alternate}
+.char3dWrap.expr-surpreso img{animation:exprSurpreso 1.15s cubic-bezier(.2,1.6,.4,1) infinite}
+.char3dWrap.expr-nervoso img{animation-duration:.42s}
+.char3dWrap.expr-preocupado img{animation-duration:.95s}
+.actor.speaking{animation:talkStrong .62s ease-in-out infinite alternate,react .45s ease}
+@keyframes talkStrong{from{transform:translateY(0) rotate(-.6deg) scale(1)}to{transform:translateY(-9px) rotate(.8deg) scale(1.018)}}
+.actor.dim{animation:idleSway 3.4s ease-in-out infinite alternate}
+.fxDrop{width:14px;height:21px}
+.fxEyes{font-size:clamp(30px,8vw,46px)}
+/* Editor 3D: mesmo investigador da história, respirando na prévia */
+#create .preview{position:relative;padding:0;background:radial-gradient(90% 62% at 50% 18%,rgba(253,230,138,.34),transparent 62%),linear-gradient(180deg,#2b3d68,#0b1226 78%)}
+.editor3d{position:absolute;inset:0;overflow:hidden}
+.editor3d:before{content:"";position:absolute;inset:8% -12% 0;background:radial-gradient(ellipse 58% 50% at 50% 42%,var(--uniformGlow,rgba(37,99,235,.5)),transparent 72%);filter:blur(8px);animation:suspectHalo 3s ease-in-out infinite alternate}
+.editor3d:after{content:"";position:absolute;left:16%;right:16%;bottom:3%;height:28px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.8),transparent 70%);filter:blur(4px)}
+.editor3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom center;transform-origin:50% 100%;animation:editorIdle 3.1s ease-in-out infinite alternate;filter:drop-shadow(0 18px 20px rgba(0,0,0,.6))}
+@keyframes editorIdle{from{transform:translateY(3px) rotate(-.8deg) scale(.995)}to{transform:translateY(-6px) rotate(.8deg) scale(1.015)}}
+.editorTint{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent 42%,var(--uniform,#2563eb) 100%);mix-blend-mode:soft-light;opacity:.85}
+.editorName{position:absolute;z-index:4;top:10px;left:10px;right:10px;text-align:center;padding:6px 8px;border-radius:999px;background:rgba(5,10,24,.72);border:1px solid rgba(253,230,138,.55);color:#fde68a;font-weight:900;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(6px)}
+.editorChips{position:absolute;z-index:4;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:5px;justify-content:center;pointer-events:none}
+.editorChips span{padding:4px 8px;border-radius:999px;background:rgba(5,10,24,.78);border:1px solid rgba(255,255,255,.24);color:#f5f1e8;font-size:11px;font-weight:800;backdrop-filter:blur(6px)}
+@media (prefers-reduced-motion:reduce){.char3dWrap.suspectWrap:before,.exprChip,.editor3d:before,.editor3d img,.actor.speaking,.actor.dim{animation:none!important}}
+
+/* v42 ajuste visual conferido em foto: rosto livre no editor e
+   suspeito menor, com as laterais dissolvendo de verdade na cena */
+#game .actor:has(.suspectWrap){width:min(47vw,255px)}
+.char3dWrap img.char3d.suspect{-webkit-mask-image:radial-gradient(ellipse 66% 60% at 50% 43%,#000 55%,rgba(0,0,0,.66) 70%,transparent 86%);mask-image:radial-gradient(ellipse 66% 60% at 50% 43%,#000 55%,rgba(0,0,0,.66) 70%,transparent 86%)}
+#create .editor{grid-template-columns:minmax(164px,45%) minmax(0,1fr);gap:14px}
+#create .preview{aspect-ratio:3/4.15;border-radius:26px}
+.editor3d img{object-fit:cover;object-position:top center}
+.editorName{top:auto;bottom:44px;font-size:12px;padding:5px 7px}
+.editorChips{bottom:7px;gap:4px}
+.editorChips span{font-size:10px;padding:3px 7px}
+#create .previewCaption{font-size:11px;letter-spacing:.06em}
+@media(max-width:390px){#create .editor{grid-template-columns:minmax(150px,44%) minmax(0,1fr);gap:12px}}
+
+/* v42 foto 2: suspeito inteiro sem cobrir a cena, veia da raiva no
+   tamanho certo (a regra .actor svg esticava o SVG) e nome do editor
+   sem sobrepor os selos */
+#game .actor{width:min(46vw,250px)}
+#game .actor:has(.suspectWrap){width:min(47vw,255px);align-items:flex-end}
+.char3dWrap.suspectWrap{height:88%}
+.char3dWrap img.char3d.suspect{object-fit:contain;object-position:bottom center}
+.char3dWrap svg.fxVein{width:44px;height:44px}
+.editorName{bottom:86px}
+
+.char3dWrap.suspectWrap{height:auto;aspect-ratio:420/500;max-height:92%;width:100%}
+.editorTint{opacity:.5}
 </style>
 </head>
 <body>
@@ -1140,7 +1211,7 @@ body:has(#game.investigating.active) #fullscreenBtn{top:auto;left:auto;right:8px
 
   <section id="create" class="screen">
     <span class="badge">Seu personagem</span>
-    <p>Poucas opções, direto ao ponto: personagem masculino ou feminino, rosto, cabelo, uniforme e acessórios combináveis — pode usar vários ao mesmo tempo. O personagem fica sempre visível ao lado das opções e muda na hora.</p>
+    <p>Seu investigador em visual 3D, o mesmo da história: masculino ou feminino, nome, pele, cabelo, uniforme e acessórios combináveis. Ele fica sempre visível ao lado das opções e muda na hora.</p>
     <div class="editor">
       <div class="previewWrap">
         <div class="preview" id="preview" aria-label="Prévia do seu investigador"></div>
@@ -1992,6 +2063,8 @@ function char3dSrc(id,expr){
  const i=parseInt(String(id).slice(1),10)-1;
  if(!(i>=0)||!currentStory)return null;
  const nn=String(currentStory.no).padStart(2,'0');
+ const exprFile={medo:'medo',raiva:'raiva',nervoso:'nervoso',preocupado:'nervoso',mentira:'nervoso',triste:'triste',surpreso:'surpreso',alivio:'alivio',sorriso:'alivio'}[expr];
+ if(exprFile)return `assets/expressoes/caso${nn}-s${i+1}-${exprFile}.webp`;
  return `assets/personagens3d/caso${nn}-s${i+1}.webp`;
 }
 const EXPR_BADGE={medo:'😨',nervoso:'💧',preocupado:'💧',mentira:'👀',raiva:'💢',triste:'😢',surpreso:'❗',alivio:'😌',pensativo:'🤔'};
@@ -1999,7 +2072,7 @@ const EXPR_FX={
  medo:'<i class="fxDrop d1"></i><i class="fxDrop d2"></i><i class="fxDrop d3"></i>',
  nervoso:'<i class="fxDrop d1"></i><i class="fxDrop d2"></i>',
  preocupado:'<i class="fxDrop d2"></i>',
- mentira:'<i class="fxDrop d1"></i><span class="fxEyes" aria-hidden="true">👀</span>',
+ mentira:'<i class="fxDrop d1"></i>',
  raiva:'<svg class="fxVein" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v10M20 26v10M4 20h10M26 20h10M9 9l7 7M31 9l-7 7M9 31l7-7M31 31l-7-7" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/></svg>',
  triste:'<i class="fxTear"></i>',
  surpreso:'<span class="fxBang" aria-hidden="true">!</span>',
@@ -2007,12 +2080,15 @@ const EXPR_FX={
  sorriso:'<i class="fxSpark s1"></i><i class="fxSpark s2"></i>',
  pensativo:'<span class="fxQuest" aria-hidden="true">?</span>'
 };
+const EXPR_LABEL={medo:'com medo',nervoso:'nervoso',preocupado:'preocupado',mentira:'desviando o olhar',raiva:'com raiva',triste:'triste',surpreso:'surpreso',alivio:'aliviado',sorriso:'sorrindo',pensativo:'pensativo',serio:'sério'};
 function portrait3D(id,expr='neutro'){
  const src=char3dSrc(id,expr);
  if(!src)return portrait(id,expr);
  const nome=chars[id]?val(chars[id].name):'';
- const suspect=/^s[1-4]$/.test(id)?' suspect':'';
- return `<span class="char3dWrap expr-${expr}"><img class="char3d${suspect}" src="${src}" alt="${nome}" loading="eager" decoding="async">${EXPR_FX[expr]||''}</span>`;
+ const isSuspect=/^s[1-4]$/.test(id);
+ const suspect=isSuspect?' suspect':'';
+ const chip=isSuspect&&EXPR_LABEL[expr]?`<span class="exprChip" aria-hidden="true">${EXPR_LABEL[expr]}</span>`:'';
+ return `<span class="char3dWrap${isSuspect?' suspectWrap':''} expr-${expr}"><img class="char3d${suspect}" src="${src}" alt="${nome}" loading="eager" decoding="async">${EXPR_FX[expr]||''}${chip}</span>`;
 }
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='create')$('create').scrollTop=0;
  if(id==='home'){stopVictoryMusic();finishChapterAnimation();currentChapter=0;applyTension(0);if(soundOn&&AC&&AC.state==='running')startMusic(0);updateSoundButtons();if(typeof refreshContinue==='function')refreshContinue()}}
@@ -2265,9 +2341,23 @@ function renderHero(){const hero=$('heroChars');if(hero)hero.innerHTML=`<div cla
  const hc=$('heroCreature');if(hc&&currentStory)hc.innerHTML=scaryCreatureArt(currentStory,'heroScary');
  if(bg&&currentStory){bg.innerHTML=storyBgArt('story-primary',currentStory,'hero');if(art){art.dataset.themed='1';art.dataset.story=currentStory.id;art.setAttribute('aria-label','Cenário de '+currentStory.title)}}
 }
+function renderEditorPreview(chosenLabels){
+ const fem=player.gender==='feminino';
+ const skinIdx=Math.max(0,SKIN_TONES.findIndex(t=>t.value===player.skin));
+ const bright=[1.14,1.06,1,.93,.85][skinIdx]||1;
+ const hairLabel={curto:'cabelo curto',longo:'cabelo longo',coque:'coque',careca:'careca'}[player.hair]||player.hair;
+ const hairColorLabel=(HAIR_COLORS.find(t=>t.value===player.hairColor)||{}).label||'';
+ const uniformLabel=(UNIFORMS.find(u=>u.value===player.uniform)||{}).label||'';
+ const chips=[hairLabel+(hairColorLabel?' '+hairColorLabel.toLowerCase():''),'uniforme '+uniformLabel.toLowerCase(),...(chosenLabels||[])];
+ const pv=$('preview');
+ pv.style.setProperty('--uniform',player.uniform);
+ pv.style.setProperty('--uniformGlow',player.uniform+'88');
+ pv.innerHTML=`<div class="editor3d"><img src="assets/final3d/inv-${fem?'f':'m'}-serio.webp" alt="${escHtml(player.name)}" style="filter:brightness(${bright}) drop-shadow(0 18px 20px rgba(0,0,0,.6))"><i class="editorTint"></i><div class="editorName">${escHtml(player.name)}</div><div class="editorChips">${chips.map(c=>`<span>${escHtml(c)}</span>`).join('')}</div></div>`;
+ const cap=document.querySelector('#create .previewCaption');if(cap)cap.textContent=fem?'Sua investigadora 3D':'Seu investigador 3D';
+}
 function refreshEditor(){
  player.name=$('playerName').value.trim()||'Alex Ribeiro';normalizePlayerAccessories();
- inEditor=true;$('preview').innerHTML=portrait('jogador','serio');inEditor=false;
+ renderEditorPreview([]);
  renderHero();
  optionGroup($('genderOpts'),[{label:'♂ Masculino',value:'masculino'},{label:'♀ Feminino',value:'feminino'}],'gender',{className:'pill',label:true,onPick:g=>{
    if(g==='feminino'&&player.hair==='careca')player.hair='longo';
@@ -2301,6 +2391,7 @@ function refreshEditor(){
   };
   accEl.appendChild(b);
  });
+ renderEditorPreview(chosen);
 }
 $('playerName').addEventListener('input',e=>{player.name=e.target.value.trim()||'Alex Ribeiro'});refreshEditor();
 
