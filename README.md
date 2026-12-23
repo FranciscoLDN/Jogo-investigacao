@@ -2,15 +2,19 @@
 
 **JWJ Produções**
 
+**Versão 54:** caso inédito **O Sino da Igreja Submersa** (Noiva do açude), com cena própria da represa/igreja submersa, quatro suspeitos novos com expressões, escolha inicial que muda a pista obtida primeiro (seguir o sino ou examinar as pegadas), interrogatório em que acolher ou acusar Lívia muda confiança/credibilidade e fecha ou abre caminho, quadro/prova/confronto e final em 5 slides. As 20 histórias anteriores e os 12 investigadores continuam os mesmos; o progresso salvo antigo continua valendo.
+
+**Versão 53:** tela inicial compacta (Continuar/Novo jogo logo abaixo do título, arte e cartões de história menores, sem os cartões de propaganda nem o texto longo do rodapé); Dica agora diz onde olhar e com qual ferramenta; fio certo no Quadro de evidências rende confiança (uma vez por ligação); pergunta, escolha e prova apresentada mostram a consequência na hora (pista nova, confiança, credibilidade, suspeito que se fecha). a tela de escolher investigador agora abre com os 12 investigadores (antes abria vazia no primeiro Novo jogo). As 20 histórias e os 12 investigadores continuam os mesmos, e o progresso salvo da versão 52 continua valendo.
+
 **Versão 49:** acessórios do editor redesenhados para combinar com o personagem 3D — gradiente, brilho e sombra suave, posição medida por personagem/cabelo (brinco na orelha, colar no pescoço, óculos na medida), sem cobrir nem manchar o rosto.
 
 **Versão 47:** editor do investigador em 3D editável de verdade — pele, cor do cabelo e uniforme recoloreados sobre o personagem 3D, variantes 3D de cabelo (longo/coque/careca e curto/coque/careca) e acessórios sobre o rosto 3D, na prévia e no jogo.
 
 **Versão 45:** diálogos dos casos 11–20 reescritos por personagem/tema (álibi, lenda, vítima e negação do culpado únicos), spots genéricos substituídos, ordem das respostas variada por caso e auditoria visual de todos os personagens com correção dos buracos de transparência.
 
-Jogo de investigação de terror para PC e celular (iPhone e Android), em português, com **20 histórias diferentes**, cada uma com um tema próprio — **sem repetir criatura**: se já teve lobisomem, não tem outro; se já teve fantasma, não tem outro. **O personagem muda a cada história** — policial, detetive, pessoa comum e outras profissões — com elenco diferente em cada caso e roupa própria do papel.
+Jogo de investigação de terror para PC e celular (iPhone e Android), em português, com **21 histórias diferentes**, cada uma com um tema próprio — **sem repetir criatura**: se já teve lobisomem, não tem outro; se já teve fantasma, não tem outro. **O personagem muda a cada história** — policial, detetive, pessoa comum e outras profissões — com elenco diferente em cada caso e roupa própria do papel.
 
-## As 20 histórias
+## As 21 histórias
 
 1. **O Relógio da Meia-Noite** 👻 Fantasma — você é o **investigador policial**.
 2. **O Farol dos Afogados** 🧜‍♀️ Sereia — você é o **pescador da vila**.
@@ -32,8 +36,9 @@ Jogo de investigação de terror para PC e celular (iPhone e Android), em portug
 18. **O Sósia do Espelho** 🪞 Sósia maligno — você é o **fotógrafo do parque**.
 19. **O Dragão da Mina Velha** 🐉 Dragão — você é o **engenheiro de minas**.
 20. **Luzes sobre o Observatório** 👽 Abdução alienígena — você é o **astrônomo amador**.
+21. **O Sino da Igreja Submersa** 👰 Noiva do açude — você é o **guarda da represa**.
 
-Na tela inicial, o cabeçalho é **Um terror em cada caso** e a descrição é **20 histórias totalmente diferentes que vão te surpreender** — sem descrever os casos: cada cartão mostra só título, terror/tema e quem você é. Deslize os cartões para escolher a história. O jogo marca **✓ resolvida** nas histórias concluídas e mostra quantas das 20 já foram resolvidas.
+Na tela inicial, o cabeçalho é **Um terror em cada caso** e a descrição é **21 histórias totalmente diferentes que vão te surpreender** — sem descrever os casos: cada cartão mostra só título, terror/tema e quem você é. Deslize os cartões para escolher a história. O jogo marca **✓ resolvida** nas histórias concluídas e mostra quantas das 21 já foram resolvidas.
 
 ## Como cada história funciona
 
@@ -94,6 +99,6 @@ Copiar o **conteúdo** desta pasta sobre a pasta clonada do repositório certo (
 - **Cena estável e lupa útil (versão 35):** corrigido o piscar/travar da tela de pistas — a foto não anima mais durante a investigação, sem efeitos de tela cheia repintando a cada movimento do dedo; a lanterna é um círculo leve movido sem redesenhar a cena. A **🔎 Lupa** ganhou função de verdade: arrastar sobre a foto mostra o **objeto ampliado na lente** com o nome, tocar abre o detalhe com o **detalhe ampliado** (arranhão, fibra, impressão digital parcial) e cada cena tem um **detalhe pequeno marcado com ✨** que só a lupa coleta, igual aos pontos de UV e Abrir.
 - **Foto da cena do crime (versão 34):** a investigação virou uma **foto da cena em tela cheia**, com os objetos integrados ao cenário, **sem marcador, sem número, sem nome e sem brilho** — o jogador olha com calma e toca objeto a objeto, montando o caso; a pista só ganha registro no caderno/quadro depois de encontrada, e o objeto examinado ganha só um ✓ discreto. As ferramentas de análise (**✋ Examinar, 🔎 Lupa, 🟣 Luz UV, 🔓 Abrir, 🕸 Quadro e 💡 Dica**) ficam numa **faixa lateral estreita semitransparente** com botões grandes, sem cobrir as pistas nem o centro; o diálogo é uma faixa curta embaixo e nenhum texto fica sobre a foto. A **💡 Dica** (ou a espera de ~35 segundos) pulsa de leve um objeto ainda não examinado, para não virar caça impossível no celular. Tocar num objeto abre o detalhe numa folha embaixo com botão grande **✕ Fechar e voltar à foto**.
 
-- **Retratos coerentes e expressões animadas (versão 41):** cada um dos 80 suspeitos ganhou retrato 3D próprio, coerente com profissão/uniforme, sexo, idade, cabelo e pele da história (o maquinista é o senhor de barba cinzenta, uniforme e quepe), com fundo sólido — sem recorte transparente, sem buracos nem partes faltando. No interrogatório as expressões são animadas no corpo e ao redor do rosto: tremor e suor no medo/nervoso, recuo e olhos de lado na mentira, avanço e veia pulsando na raiva, suspiro e brilhos no alívio, lágrima e ombros caídos na tristeza, salto no susto.
+- **Retratos coerentes e expressões animadas (versão 41):** cada um dos 84 suspeitos ganhou retrato 3D próprio, coerente com profissão/uniforme, sexo, idade, cabelo e pele da história (o maquinista é o senhor de barba cinzenta, uniforme e quepe), com fundo sólido — sem recorte transparente, sem buracos nem partes faltando. No interrogatório as expressões são animadas no corpo e ao redor do rosto: tremor e suor no medo/nervoso, recuo e olhos de lado na mentira, avanço e veia pulsando na raiva, suspiro e brilhos no alívio, lágrima e ombros caídos na tristeza, salto no susto.
 
 - **Interrogado vivo e editor 3D (versão 42):** o suspeito não aparece mais como foto quadrada com borda — o retrato 3D dissolve as bordas na cena, com halo de holofote e sombra no chão. Ninguém fica estático: respiração e balanço contínuos em toda expressão (inclusive sério/neutro), quem fala gesticula mais, medo/raiva/susto não param depois de poucos ciclos, suor/olhos/veia maiores e um selo escrito com a reação ("😨 com medo", "👀 desviando o olhar"...). A tela de escolher/editar o personagem saiu do desenho antigo: a prévia é o investigador/investigadora 3D da história, animado, com nome, cor do uniforme no brilho e selos das escolhas (cabelo, uniforme, acessórios).
