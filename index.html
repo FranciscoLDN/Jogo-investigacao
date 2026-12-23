@@ -977,6 +977,80 @@ body:has(#endingSlides.active) #landscapeBtn{bottom:auto;top:calc(10px + env(saf
  #endingSlides .slideBg img,#endingSlides .slideActor,#endingSlides .slideCreature,#endingSlides .slideStamp{animation:none}
 }
 
+
+/* ===== Versão 55: final com consequência =====
+   Slides viram epílogo do que o jogador fez (acusação, consequência no
+   lugar, preço, carimbo, lenda), retrato específico do suspeito com
+   borda dissolvida, recorte de fundo de verdade diferente por slide,
+   perfect dourado x cost rachado/escuro, resultado sem parágrafo
+   repetido com Próximo caso e arquivo geral 21/21. */
+#endingSlides .slideBg img{object-position:var(--pos,50% 50%);animation:slideKen55 10s ease-in-out infinite alternate}
+#endingSlides .slideBg.v1{--s:1.3;--x:-5%;--y:-3%;--pos:32% 34%}
+#endingSlides .slideBg.v2{--s:1.02;--x:0%;--y:0%;--pos:50% 46%}
+#endingSlides .slideBg.v3{--s:1.48;--x:7%;--y:-5%;--pos:70% 28%}
+#endingSlides .slideBg.v4{--s:1.18;--x:0%;--y:3%;--pos:50% 62%}
+#endingSlides .slideBg.v5{--s:1.62;--x:9%;--y:-8%;--pos:76% 20%}
+@keyframes slideKen55{from{transform:scale(var(--s,1.05)) translate(var(--x,0%),var(--y,0%))}to{transform:scale(calc(var(--s,1.05)*1.08)) translate(calc(var(--x,0%)*1.5),calc(var(--y,0%) - 1.5%))}}
+#endingSlides .slideArt.kind-perfect .slideBg img{filter:brightness(1.06) saturate(1.18) contrast(1.05)}
+#endingSlides .slideArt.kind-cost .slideBg img{filter:brightness(.74) saturate(.52) contrast(1.14)}
+#endingSlides .slideArt.kind-almost .slideBg img,#endingSlides .slideArt.kind-escaped .slideBg img{filter:brightness(.8) saturate(.72) contrast(1.08) hue-rotate(-8deg)}
+#endingSlides .slideDamage{position:absolute;inset:0;z-index:2;pointer-events:none;background:
+ repeating-linear-gradient(97deg,transparent 0 118px,rgba(255,255,255,.14) 118px 120px,transparent 120px 260px),
+ repeating-linear-gradient(24deg,transparent 0 170px,rgba(0,0,0,.34) 170px 173px,transparent 173px 330px),
+ radial-gradient(90% 70% at 50% 42%,transparent 52%,rgba(0,0,0,.62) 100%)}
+#endingSlides .slideActor img,#endingSlides .slideActor .charCustom3dWrap img{
+ -webkit-mask-image:radial-gradient(ellipse 62% 86% at 50% 44%,#000 42%,transparent 78%),linear-gradient(180deg,transparent 0,#000 18%,#000 88%,transparent 100%);
+ -webkit-mask-composite:source-in;
+ mask-image:radial-gradient(ellipse 62% 86% at 50% 44%,#000 42%,transparent 78%),linear-gradient(180deg,transparent 0,#000 18%,#000 88%,transparent 100%);
+ mask-composite:intersect}
+#endingSlides .slidePortrait{position:absolute;bottom:-6px;z-index:6;height:76%;width:47%;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;animation:slideRise .75s cubic-bezier(.2,.9,.25,1) both}
+#endingSlides .slidePortrait.d2{animation-delay:.14s}
+#endingSlides .slidePortrait.d3{animation-delay:.28s}
+#endingSlides .slidePortrait:before{content:"";position:absolute;left:10%;right:10%;bottom:2px;height:34px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.8),transparent 70%);filter:blur(3px)}
+#endingSlides .slidePortrait img{position:relative;width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:48% 48% 18px 18px/38% 38% 18px 18px;
+ -webkit-mask-image:radial-gradient(ellipse 66% 88% at 50% 42%,#000 46%,transparent 82%),linear-gradient(180deg,transparent 0,#000 16%,#000 90%,transparent 100%);
+ -webkit-mask-composite:source-in;
+ mask-image:radial-gradient(ellipse 66% 88% at 50% 42%,#000 46%,transparent 82%),linear-gradient(180deg,transparent 0,#000 16%,#000 90%,transparent 100%);
+ mask-composite:intersect;
+ filter:drop-shadow(0 20px 17px rgba(0,0,0,.72))}
+#endingSlides .slidePortrait.left{left:-2%}
+#endingSlides .slidePortrait.right{right:-2%}
+#endingSlides .slidePortrait.center{left:28.5%;width:43%;z-index:7;height:84%}
+#endingSlides .slidePortrait.small{height:66%;width:41%}
+#endingSlides .slideName{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;max-width:92%;padding:6px 12px;border-radius:999px;background:rgba(5,7,13,.88);border:1px solid #e8b64c88;color:#fff;font-weight:900;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 24px #0009}
+#endingSlides .slideChips{position:absolute;left:10px;right:10px;bottom:12px;z-index:8;display:flex;flex-wrap:wrap;gap:7px;justify-content:center;pointer-events:none}
+#endingSlides .slideChips span{padding:7px 11px;border-radius:999px;background:rgba(5,7,13,.88);border:1px solid #e8b64c77;color:#fde68a;font-weight:900;font-size:13px;box-shadow:0 10px 24px #0009}
+#endingSlides .slideStamp{top:104px;right:12px}
+#endingSlides .slideKicker{max-width:56%}
+#endingSlides .slideStamp.stampPerfect{border-color:#f4c95d;color:#201503;background:linear-gradient(135deg,#fbe9a7,#e8b64c);box-shadow:0 14px 34px #0009,0 0 34px rgba(244,201,93,.55)}
+#endingSlides .slideStamp.stampCost{font-size:clamp(15px,4.6vw,22px);letter-spacing:.08em;transform:rotate(-11deg);background:repeating-linear-gradient(105deg,rgba(69,10,10,.86) 0 26px,rgba(120,20,20,.86) 26px 30px,rgba(69,10,10,.86) 30px 58px)}
+#endingSlides .slideStamp.stampGrave{border-color:#94a3b8;color:#e2e8f0;background:rgba(15,23,42,.82)}
+#ending .endingShort{max-width:640px;font-size:clamp(16px,4.2vw,19px);line-height:1.45;color:#cbd5e1;margin:4px auto 14px}
+#ending .shareSmall{margin-top:14px;border:0;background:transparent;color:#94a3b8;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:10px}
+#archive{align-items:center;text-align:center}
+#archive .archiveCount{font-size:clamp(34px,9vw,54px);font-weight:1000;color:var(--gold);margin:10px 0 2px;text-shadow:0 10px 30px #000a}
+#archive .archiveText{max-width:680px;font-size:clamp(16px,4.2vw,19px);line-height:1.5;color:#e2e8f0;margin:0 auto 16px}
+#archive .archiveGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;width:min(100%,860px);margin:0 auto 18px;text-align:left}
+#archive .archiveCard{border:1px solid #ffffff26;border-radius:18px;padding:12px;background:linear-gradient(180deg,#17233f,#0b1122);display:flex;flex-direction:column;gap:3px;opacity:.62}
+#archive .archiveCard.done{opacity:1;border-color:#e8b64c88}
+#archive .archiveIcon{font-size:30px;line-height:1.1}
+#archive .archiveMeta{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fde68a}
+#archive .archiveCard b{font-size:15px;line-height:1.3;color:#fff}
+#archive .archiveCheck{font-size:13px;font-weight:800;color:#7dd3a8}
+#archive .primary,#archive .secondary{width:min(100%,560px)}
+@media (orientation:landscape) and (max-height:560px){
+ #endingSlides .slidePortrait{height:88%;width:30%}
+ #endingSlides .slidePortrait.center{left:35%;width:30%;height:92%}
+ #endingSlides .slideStamp{top:78px;right:16px}
+ #endingSlides .slidePortrait.small{height:80%;width:27%}
+ #endingSlides .slidePortrait.left{left:3%}
+ #endingSlides .slidePortrait.right{right:3%}
+ #archive .archiveGrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+ #endingSlides .slideBg img,#endingSlides .slidePortrait{animation:none}
+}
+
 .char3dWrap{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
 .char3dWrap img.char3d{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom}
 .char3dWrap img.char3d.suspect{border-radius:18px;border:2px solid #e8b64c55;box-shadow:0 18px 34px #000a;object-fit:cover;object-position:top center}
@@ -1285,6 +1359,7 @@ body:has(#game.investigating.active) #fullscreenBtn{top:auto;left:auto;right:8px
     </div>
     <div class="storyHead"><label>Escolha uma história</label><span class="storyProgress" id="storyProgress">0/21 resolvidas</span></div>
     <div class="storyGrid" id="storyGrid" aria-label="Histórias de terror variado"></div>
+    <button class="secondary" id="archiveBtnHome" onclick="showArchive('home')" style="display:none;margin:4px 0 10px">📁 Arquivo de casos · 21/21 resolvidos</button>
     <div class="caseSummary" aria-hidden="true"><span class="csLabel" id="caseSummaryLabel"></span><p id="caseSummaryText"></p></div>
     <div class="caseMeta" id="caseMeta"><span><b>15</b> capítulos</span><span><b>4</b> suspeitos</span><span><b>1</b> culpado</span><span><b>4</b> finais</span></div>
     <div class="heroArt" id="heroArt">
@@ -1311,7 +1386,7 @@ body:has(#game.investigating.active) #fullscreenBtn{top:auto;left:auto;right:8px
     </div>
     <button class="secondary" id="deleteSaveBtn" onclick="deleteSave()" style="display:none;margin-top:10px">Apagar progresso salvo</button>
     <p class="warnLine">Todo suspeito mente. Nem toda pista diz a verdade.</p>
-    <p class="install">Versão 54 · JWJ Produções · 🎮 Controle: direcional navega, A confirma, B volta, Y caderno · No PC, tecla F = tela cheia</p>
+    <p class="install">Versão 55 · JWJ Produções · 🎮 Controle: direcional navega, A confirma, B volta, Y caderno · No PC, tecla F = tela cheia</p>
   </section>
 
   <section id="create" class="screen">
@@ -1353,22 +1428,25 @@ body:has(#game.investigating.active) #fullscreenBtn{top:auto;left:auto;right:8px
     <div class="arrestScene" id="arrestScene" role="img" aria-label="Animação do final do caso"></div>
     <div class="seal" id="endingSeal">★</div>
     <h2 id="endingTitle"></h2>
-    <p id="endingText"></p>
+    <p id="endingText" class="endingShort"></p>
     <div class="stats">
       <div class="stat"><b id="statClues">0</b>pistas encontradas</div>
       <div class="stat"><b id="statTrust">0</b>confiança conquistada</div>
       <div class="stat"><b id="statDeduce">0</b>deduções corretas</div>
       <div class="stat"><b id="statCred">0</b>credibilidade final</div>
     </div>
+    <button class="primary" id="nextCaseBtn" onclick="goNextCase()">▶ Próximo caso</button>
+    <div style="height:10px"></div>
     <button class="secondary" onclick="replayEndingSlides()">🖼 Rever o final ilustrado</button>
     <div style="height:10px"></div>
-    <button class="whatsappBtn" onclick="shareResultWhatsApp()">💬 Compartilhar resultado no WhatsApp</button>
+    <button class="secondary" id="archiveBtnEnding" onclick="showArchive('ending')" style="display:none">📁 Arquivo de casos · 21/21</button>
     <div style="height:10px"></div>
-    <button class="primary" onclick="startGame()">Jogar esta história de novo</button>
+    <button class="secondary" onclick="startGame()">Jogar esta história de novo</button>
     <div style="height:10px"></div>
     <button class="secondary" onclick="show('home')">Escolher outra história</button>
     <div style="height:10px"></div>
     <button class="secondary" onclick="show('create')">Editar investigador e recomeçar</button>
+    <br><button class="shareSmall" onclick="shareResultWhatsApp()">Compartilhar resultado no WhatsApp</button>
   </section>
 
   <section id="endingSlides" class="screen">
@@ -1382,6 +1460,16 @@ body:has(#game.investigating.active) #fullscreenBtn{top:auto;left:auto;right:8px
       <button class="secondary" onclick="finishEndingSlides()">Pular</button>
       <button class="primary" id="slideNext" onclick="stepEndingSlide(1)">Próximo ›</button>
     </div>
+  </section>
+
+  <section id="archive" class="screen">
+    <span class="badge">Arquivo de casos · JWJ Produções</span>
+    <div class="archiveCount" id="archiveCount">21/21 casos resolvidos</div>
+    <p class="archiveText" id="archiveText"></p>
+    <div class="archiveGrid" id="archiveGrid"></div>
+    <button class="primary" id="archiveResultBtn" onclick="closeArchive()">Ver o resultado ›</button>
+    <div style="height:10px"></div>
+    <button class="secondary" onclick="show('home')">Voltar à lista de casos</button>
   </section>
 </main>
 
@@ -5735,6 +5823,7 @@ function renderStoryGrid(){
  const grid=$('storyGrid');if(!grid)return;
  const done=STORIES.filter(st=>completedStories[st.id]).length;
  const prog=$('storyProgress');if(prog)prog.textContent=done+'/'+STORIES.length+' resolvidas';
+ const abh=$('archiveBtnHome');if(abh)abh.style.display=done>=STORIES.length?'':'none';
  grid.innerHTML=STORIES.map(st=>`<button type="button" class="storyCard ${currentStory&&st.id===currentStory.id?'sel':''}" data-story="${st.id}" data-icon="☠" style="--story-accent:${escHtml(st.accent||'#e8b64c')}" onclick="selectStory('${st.id}')" aria-label="História ${st.no}: ${escHtml(st.title)}. Terror: ${escHtml(st.theme||'Terror')}">
   ${completedStories[st.id]?'<span class="done">✓ resolvida</span>':''}
   <span class="sIcon">${scaryCreatureArt(st,'cardScary')}</span><span class="sNo">Caso ${st.no} · ${escHtml(st.theme||'Terror')} · Você: ${escHtml(st.heroRole||'Investigador')}</span>
@@ -6529,68 +6618,151 @@ const REAL_SUPERNATURAL={
 };
 
 
-/* ===== Versão 37: final 3D/renderizado — 5 slides gerados dos dados do caso =====
-   Fundo 3D próprio da história (assets/final3d/fundo-NN.webp, um por
-   caso), personagens 3D recortados conforme gênero do investigador e
-   do culpado, criatura do caso com halo/sombra/luz, prova real e
-   textos dos dados reais (acusação, confissão, motivo/entrada/prova,
-   desfecho do final obtido e epílogo). Sem música nos slides: a
-   música de vitória só entra depois, na tela de resultado. */
-let endingSlides=[],endingSlideIndex=0,pendingEndingKind='';
+/* ===== Versão 55: final com consequência — epílogo em 5 slides =====
+   Slide 1: SUA acusação (quem você apontou e a reação dele/dela).
+   Slide 2: consequência no lugar e nas pessoas. Slide 3: preço, na
+   fala da delegada conforme credibilidade/confiança/pistas/deduções.
+   Slide 4: desfecho com carimbo e som na batida (perfect dourado,
+   cost rachado e escuro, quase/escapou grave). Slide 5: epílogo
+   sobrenatural preservado ou fechamento novo. Nada repete os textos
+   dos capítulos 10/13/14, e acusação errada não entrega a solução
+   nos slides 1-3. Retrato específico do suspeito, fundo do caso com
+   recorte bem diferente por slide. Música de vitória só depois, na
+   tela de resultado, sincronizada com a prisão. */
+let endingSlides=[],endingSlideIndex=0,pendingEndingKind='',lastAccusation=null,pendingArchive=false,archiveReturn='ending',slideSoundTimer=null;
 function fillNome(t){return String(t||'').replaceAll('{nome}',player.name.split(' ')[0])}
 function optionLabel(options,id){const o=(options||[]).find(o=>o.id===id);return o?o.label:''}
+function lowerFirst(t){t=String(t||'');return t?t.charAt(0).toLowerCase()+t.slice(1):t}
+function completedCount(){return STORIES.filter(st=>completedStories[st.id]).length}
+function playSlideSound(index,kind){
+ if(!soundOn||!initAudio())return;
+ if(AC.state!=='running')resumeAC();
+ clearTimeout(slideSoundTimer);
+ if(index===3){ /* carimbo: som junto com a batida do carimbo (0,35s) */
+  slideSoundTimer=setTimeout(()=>{
+   if(kind==='perfect'){noiseHit(.09,.16,0,900);bellNote(293.66,0,.07);pianoNote(74,.02,1.6,.08);pianoNote(78,.14,1.6,.07);pianoNote(81,.26,1.8,.065)}
+   else if(kind==='cost'){noiseHit(.11,.17,0,650);bellNote(146.83,0,.06);pianoNote(62,.02,1.7,.085);pianoNote(65,.18,1.7,.07);pianoNote(69,.34,1.9,.06)}
+   else{noiseHit(.13,.14,0,420);heartbeat(0,.15);pianoNote(50,.02,1.8,.09);pianoNote(49,.3,2,.07)}
+   if(navigator.vibrate&&!settings.lessScares&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate(kind==='perfect'||kind==='cost'?[35,30,35]:70);
+  },350);
+  return;
+ }
+ /* slides 1-3 e 5: toque curto e baixo, sem música — só o clima */
+ if(index===0){pianoNote(kind==='escaped'?56:62,0,1.1,.05);pianoNote(kind==='escaped'?55:65,.22,1.2,.042)}
+ else if(index===1){pianoNote(57,0,1.3,.04);pianoNote(60,.3,1.4,.035)}
+ else if(index===2){pianoNote(65,0,1,.042);clockTick(.34,false,sfxGain)}
+ else{pianoNote(69,0,1.4,.038);pianoNote(66,.34,1.6,.032);heartbeat(.1,.05,sfxGain)}
+}
 function buildEndingSlides(kind){
  const st=currentStory;if(!st)return[];
+ const acc=lastAccusation||{};
  const culprit=st.cast[st.culprit]||{};
  const arrested=kind==='perfect'||kind==='cost';
- const fem=culprit.gender==='feminino';
- const invFem=player.gender==='feminino';
- const evidence=optionLabel(st.final.evidenceOptions,st.evidenceId);
- const motive=optionLabel(st.final.motiveOptions,st.motiveId);
- const entry=optionLabel(st.final.entryOptions,st.entryId);
+ const chosenIdx=acc.chosenIdx!=null?acc.chosenIdx:st.culprit;
+ const chosen=st.cast[chosenIdx]||culprit;
+ const choseRight=chosenIdx===st.culprit;
+ const chosenFem=chosen.gender==='feminino';
+ const culFem=culprit.gender==='feminino';
+ const placeShort=String(st.place||'').split(',')[0];
+ const evChosen=optionLabel(st.final.evidenceOptions,acc.evidence);
+ const evRight=acc.evidence===st.evidenceId;
+ const evFalse=(st.falseEvidence||[]).includes(acc.evidence);
+ const score=acc.score!=null?acc.score:(arrested?6:0);
+ const cred=acc.credibility!=null?acc.credibility:credibility;
+ const trustNow=acc.trust!=null?acc.trust:trust;
+ const ded=acc.deductions!=null?acc.deductions:deductions;
+ const cluesFound=acc.cluesFound!=null?acc.cluesFound:0;
+ const cluesTotal=acc.cluesTotal!=null?acc.cluesTotal:0;
+ const innocents=st.cast.map((c,i)=>({c,i})).filter(x=>x.i!==st.culprit&&x.i!==chosenIdx);
  const nn=String(st.no).padStart(2,'0');
- const bg=i=>`<div class="slideBg v${i}"><img src="assets/final3d/fundo-${nn}.webp" alt="" loading="${i===1?'eager':'lazy'}" decoding="async"></div><div class="slideGlow"></div><div class="slideRays"></div><div class="slideShade"></div>`;
+ const bg=i=>`<div class="slideBg v${i}"><img src="assets/final3d/fundo-${nn}.webp" alt="" loading="${i===1?'eager':'lazy'}" decoding="async"></div><div class="slideGlow"></div><div class="slideRays"></div><div class="slideShade"></div>${kind==='cost'?'<div class="slideDamage" aria-hidden="true"></div>':''}`;
  const actor=(file,pos,delay)=>`<div class="slideActor ${pos}${delay?' d'+delay:''}"><img src="assets/final3d/${file}.webp" alt="" decoding="async"></div>`;
- const inv=pose=>`<div class="slideActor left">${playerPortrait3D(pose)}</div>`;
  const invAt=(pose,pos,delay)=>`<div class="slideActor ${pos}${delay?' d'+delay:''}">${playerPortrait3D(pose)}</div>`;
- const cul=(pose,pos,delay)=>actor('culpad'+(fem?'a-f':'o-m')+'-'+pose,pos,delay);
+ /* retrato específico do suspeito deste caso (não o culpado genérico) */
+ const face=(idx,expr,pos,delay)=>{
+  const src=char3dSrc('s'+(idx+1),expr)||`assets/personagens3d/caso${nn}-s${idx+1}.webp`;
+  const nome=(st.cast[idx]||{}).name||'';
+  return `<div class="slidePortrait ${pos}${delay?' d'+delay:''}"><img src="${src}" alt="${escHtml(nome)}" decoding="async"><span class="slideName">${escHtml(nome)}</span></div>`;
+ };
  const creature=(big,left)=>`<div class="slideCreature${big?' big':''}${left?' leftSide':''}" aria-hidden="true"><span class="creatureShadow">${scaryCreatureArt(st,'slideScary')}</span>${scaryCreatureArt(st,'slideScary')}</div>`;
- const prop=i=>`<div class="slideProp">${clueObjectArt({label:evidence,icon:st.icon},90+i,false)}</div>`;
  const kicker=t=>`<div class="slideKicker">${escHtml(t)}</div>`;
+ const first=player.name.split(' ')[0];
+
+ /* 1 — SUA acusação, com a reação de quem você apontou */
+ let t1;
+ if(kind==='perfect')t1='Você apontou para '+chosen.name+', '+lowerFirst(chosen.role)+'. Era '+(chosenFem?'ela':'ele')+' — e a prova que você pôs na mesa, '+lowerFirst(evChosen)+', não deixou brecha para defesa.';
+ else if(kind==='cost'&&evRight)t1='Você apontou para '+chosen.name+', '+lowerFirst(chosen.role)+'. Era '+(chosenFem?'ela':'ele')+', e '+lowerFirst(evChosen)+' sustentou a prisão. O resto da acusação é que saiu caro.';
+ else if(kind==='cost')t1='Você apontou para '+chosen.name+', '+lowerFirst(chosen.role)+'. Era '+(chosenFem?'ela':'ele')+' — mas '+(evFalse?'a prova que você escolheu era armadilha da lenda':'a prova que você pôs na mesa não fechava sozinha')+'. Foi o cerco inteiro que segurou a prisão.';
+ else if(kind==='almost')t1='Você apontou para '+chosen.name+', '+lowerFirst(chosen.role)+'. Era '+(chosenFem?'ela':'ele')+' — mas acusação certa com prova fraca não algema ninguém. '+(chosenFem?'Ela percebeu':'Ele percebeu')+' a brecha antes da delegada.';
+ else t1='Você apontou para '+chosen.name+', '+lowerFirst(chosen.role)+'. '+(chosenFem?'Ela sustentou':'Ele sustentou')+' o olhar — e a sala percebeu, antes de você, que aquela acusação não fechava.';
+ const expr1=kind==='perfect'||kind==='cost'?'medo':kind==='almost'?'alivio':'raiva';
+
+ /* 2 — consequência no lugar e nas pessoas (sem entregar a solução) */
+ let t2;
+ const in1=innocents[0]?innocents[0].c.name:'',in2=innocents[1]?innocents[1].c.name:'';
+ if(kind==='perfect')t2='Na manhã seguinte, '+placeShort+' acordou sem fita de isolamento. '+(in1&&in2?in1+' e '+in2+' voltaram a respirar':'Quem ficou voltou a respirar')+' — ainda olhando para a lenda de canto de olho, mas sem medo de gente.';
+ else if(kind==='cost')t2='A fita de isolamento saiu de '+placeShort+', mas a confiança demorou mais. '+(in1?in1+' ainda evita ficar sozinho por ali':'Quem ficou ainda evita ficar sozinho por ali')+' — prender custou caro para todo mundo, não só para você.';
+ else if(kind==='almost')t2=chosen.name+' saiu pela porta da frente, livre por enquanto. Em '+placeShort+', a luz continuou acesa a noite inteira — todo mundo sabe quem foi, e ninguém pode provar ainda.';
+ else t2=chosen.name+' saiu da delegacia sem algema, mas com todo mundo olhando. Em '+placeShort+', a pergunta mudou: se não foi '+(chosenFem?'ela':'ele')+', quem continua andando entre nós?';
+
+ /* 3 — custo: fala da delegada conforme credibilidade/confiança/pistas */
+ let t3;
+ const credTxt='★'.repeat(Math.max(0,cred))||'nenhuma estrela';
+ if(kind==='perfect'&&cred>=2)t3='Delegada Marta fecha a pasta: “Credibilidade '+credTxt+', '+first+'. Você ouviu as pessoas antes de acusar — confiança '+trustNow+', '+cluesFound+' de '+cluesTotal+' pistas. É assim que se desmonta uma lenda.”';
+ else if(kind==='cost')t3='Delegada Marta não sorri: “Prendeu, '+first+', mas olha o preço: credibilidade '+credTxt+', acusação '+Math.max(0,score)+'/6. Da próxima vez, prova primeiro, dedo depois.”';
+ else if(kind==='almost')t3='Delegada Marta guarda a pasta sem fechar: “Você sabia quem era, '+first+'. Faltou prova: '+cluesFound+' de '+cluesTotal+' pistas e '+ded+'/3 deduções. Saber não basta — tem que sustentar.”';
+ else if(kind==='escaped')t3='Delegada Marta fala baixo: “Acusar a pessoa errada custa caro, '+first+': credibilidade '+credTxt+' e um inocente marcado. O caso continua aberto — e a lenda, rindo.”';
+ else t3='Delegada Marta fecha a pasta: “Credibilidade '+credTxt+', confiança '+trustNow+'. Caso encerrado, '+first+'.”';
+ const chips=`<div class="slideChips" aria-hidden="true"><span>Credibilidade ${credTxt}</span><span>Confiança ${trustNow}</span><span>Pistas ${cluesFound}/${cluesTotal}</span><span>Deduções ${ded}/3</span></div>`;
+
+ /* 4 — desfecho com carimbo (perfect e cost bem diferentes) */
+ let t4,title4,stamp,stampCls;
+ if(kind==='perfect'){title4='Preso. Sem brecha.';stamp='PRESO ✓';stampCls='stampPerfect';
+  t4=culprit.name+' foi '+(culFem?'presa':'preso')+' com a acusação inteira de pé: pessoa, prova, motivo e entrada. '+placeShort+' pode dormir — a lenda, não.';}
+ else if(kind==='cost'){title4='Preso — mas com custo';stamp='PRESO — COM CUSTO';stampCls='stampCost';
+  t4=culprit.name+' foi '+(culFem?'presa':'preso')+', mas a acusação saiu rachada ('+Math.max(0,score)+'/6). A defesa vai usar cada brecha — e '+placeShort+' vai lembrar do preço.';}
+ else if(kind==='almost'){title4='Quase lá...';stamp='QUASE LÁ';stampCls='stampGrave';
+  t4='A algema não fechou. '+culprit.name+' continua livre, sabendo que você sabe. Um passo em falso '+(culFem?'dela':'dele')+' — ou uma prova a mais sua — muda tudo.';}
+ else{title4='O culpado escapou';stamp='ESCAPOU';stampCls='stampGrave';
+  t4='Enquanto a acusação caía, o verdadeiro culpado ganhava a noite. Em '+placeShort+', a lenda de “'+st.title+'” continua assombrando — e o caso espera você de novo.';}
+
  const slides=[
-  {title:'A acusação',
-   text:fillNome((st.proof&&st.proof.player)||('Em '+st.place+', '+player.name+' juntou as peças do caso.')),
-   art:bg(1)+creature(false)+inv('serio')+actor('delegada-serio','right',2)+prop(1)+kicker(st.place)},
-  {title:'A verdade por trás da lenda',
-   text:fillNome((st.confrontation&&st.confrontation.culprit)||''),
-   art:bg(2)+creature(true,true)+cul('raiva','solo',2)+kicker((culprit.name||'')+' · '+(culprit.role||''))},
-  {title:'O motivo e a entrada',
-   text:(culprit.name||'O culpado')+(fem?', ':' , ').replace(' , ',', ')+(culprit.role||'')+'. Motivo: '+motive+'. Como entrou: '+entry+'. A prova que fechou o cerco: '+evidence+'.',
-   art:bg(3)+creature(false)+invAt('serio','left')+cul('raiva','right',2)+prop(3)+kicker(st.object||st.title)},
-  {title:arrested?(fem?'Presa':'Preso'):kind==='almost'?'Quase lá...':'O culpado escapou',
-   text:fillNome(st.final.endings[kind]||''),
-   art:bg(4)+invAt(arrested?'sorriso':'surpreso','left')
-     +cul(arrested?'preso':'raiva','center',2)
-     +actor(arrested?'delegada-sorriso':'delegada-serio','right',3)
+  {kind,title:'Sua acusação',text:t1,
+   art:bg(1)+creature(false,true)+invAt('serio','left small')+face(chosenIdx,expr1,'right',2)+kicker('Você acusou: '+chosen.name)},
+  {kind,title:kind==='escaped'?'Um inocente marcado':kind==='almost'?'Livre, por enquanto':'O lugar depois',text:t2,
+   art:bg(2)+creature(kind==='escaped'||kind==='almost',true)
+     +(kind==='escaped'?face(chosenIdx,'triste','center',2)
+       :kind==='almost'?face(chosenIdx,'alivio','right',2)+(innocents[0]?face(innocents[0].i,'medo','left small',3):'')
+       :(innocents[0]?face(innocents[0].i,'alivio','left',2):'')+(innocents[1]?face(innocents[1].i,'alivio','right',3):''))
+     +kicker(placeShort)},
+  {kind,title:'O preço da acusação',text:t3,
+   art:bg(3)+invAt(kind==='perfect'?'sorriso':arrested?'serio':'pensativo','left')+actor(kind==='perfect'?'delegada-sorriso':'delegada-serio','right',2)+chips+kicker('Delegada Marta')},
+  {kind,title:title4,text:t4,
+   art:bg(4)+invAt(kind==='perfect'?'sorriso':arrested?'serio':'surpreso','left small')
+     +(arrested||kind==='almost'?face(st.culprit,arrested?'raiva':'alivio','center',2):creature(true))
+     +actor(kind==='perfect'?'delegada-sorriso':'delegada-serio','right small',3)
      +(arrested?'<div class="slideBars"></div>':'')
-     +`<div class="slideStamp">${arrested?'PRESO':kind==='almost'?'QUASE LÁ':'ESCAPOU'}</div>`+kicker(st.title)},
+     +`<div class="slideStamp ${stampCls}">${stamp}</div>`+kicker(st.title)},
  ];
+ /* 5 — sobrenatural preservado; sem lenda real, fechamento novo (sem repetir o review) */
  const superText=arrested?REAL_SUPERNATURAL[st.id]:'';
  if(superText){
-  slides.push({title:'Mas nem tudo era truque',text:superText,
+  slides.push({kind,title:'Mas nem tudo era truque',text:superText,
    art:bg(5)+creature(true)+invAt('surpreso','left small')+kicker(st.theme||'O sobrenatural')});
- }else if(arrested&&st.review){
-  slides.push({title:'O que ficou',text:fillNome(st.review.delegada)+' '+fillNome(st.review.player),
-   art:bg(5)+creature(false)+invAt('sorriso','left')+actor('delegada-sorriso','right',2)+kicker(st.place)});
+ }else if(arrested){
+  slides.push({kind,title:'O que ficou',text:kind==='perfect'
+    ?'A lenda de '+lowerFirst(st.theme||'terror')+' era só a máscara — e você tirou a máscara sem quebrar nada. '+placeShort+' volta à rotina, e seu nome fica na pasta como quem resolveu.'
+    :'A máscara da lenda caiu, mas deixou marca. '+placeShort+' volta à rotina devagar — e você sabe exatamente onde a acusação rachou para não repetir.',
+   art:bg(5)+creature(false)+invAt(kind==='perfect'?'sorriso':'serio','left')+actor(kind==='perfect'?'delegada-sorriso':'delegada-serio','right',2)+kicker(placeShort)});
  }else{
-  slides.push({title:'Caso em aberto',
-   text:(culprit.name||'O culpado')+' não foi '+(fem?'presa':'preso')+' desta vez. Em '+st.place+', a lenda de “'+st.title+'” continua assombrando — e o caso espera uma nova investigação.',
-   art:bg(5)+creature(true)+invAt('surpreso','left small')+kicker(st.place)});
+  slides.push({kind,title:'Caso em aberto',text:'A pasta volta para a gaveta sem carimbo de resolvido. Em '+placeShort+', a lenda continua contando a história do jeito dela — até você voltar com a prova certa.',
+   art:bg(5)+creature(true)+invAt('surpreso','left small')+kicker(placeShort)});
  }
  return slides;
 }
 function renderEndingSlide(){
  const slide=endingSlides[endingSlideIndex];if(!slide)return;
+ $('slideArt').className='slideArt kind-'+(slide.kind||pendingEndingKind||'');
  $('slideArt').innerHTML=slide.art;
  $('slideArt').setAttribute('aria-label','Desenho '+(endingSlideIndex+1)+' de '+endingSlides.length+': '+slide.title);
  $('slideTitle').textContent=slide.title;
@@ -6600,6 +6772,7 @@ function renderEndingSlide(){
  $('slidePrev').style.visibility=endingSlideIndex===0?'hidden':'visible';
  $('slideNext').textContent=endingSlideIndex===endingSlides.length-1?'Ver o resultado ›':'Próximo ›';
  window.scrollTo(0,0);
+ playSlideSound(endingSlideIndex,slide.kind||pendingEndingKind);
 }
 function stepEndingSlide(d){
  const next=endingSlideIndex+d;
@@ -6607,6 +6780,8 @@ function stepEndingSlide(d){
  endingSlideIndex=Math.max(0,next);renderEndingSlide();
 }
 function finishEndingSlides(){
+ clearTimeout(slideSoundTimer);
+ if(pendingArchive){pendingArchive=false;showArchive('ending');return}
  show('ending');window.scrollTo(0,0);
  renderArrestScene(pendingEndingKind);
  if(pendingEndingKind==='perfect'||pendingEndingKind==='cost')playVictoryMusic(pendingEndingKind);
@@ -6614,6 +6789,54 @@ function finishEndingSlides(){
 function replayEndingSlides(){
  if(!endingSlides.length)endingSlides=buildEndingSlides(pendingEndingKind||lastEndingKind||'perfect');
  endingSlideIndex=0;show('endingSlides');renderEndingSlide();
+}
+/* Próximo caso: o próximo não resolvido (voltando ao início se preciso);
+   com tudo resolvido, o seguinte; no último, volta à lista. */
+function nextCaseTarget(){
+ const cur=currentStory?currentStory.no:0;
+ const open=STORIES.filter(st=>!completedStories[st.id]);
+ const after=open.find(st=>st.no>cur);
+ if(after)return after;
+ if(open.length)return open[0];
+ return null; /* tudo resolvido: o botão volta à lista de casos */
+}
+function updateNextCaseButton(){
+ const b=$('nextCaseBtn');if(!b)return;
+ const target=nextCaseTarget();
+ b.textContent=target?('▶ Próximo caso: Caso '+target.no+' · '+target.title):'📚 Voltar à lista de casos';
+ const ab=$('archiveBtnEnding');if(ab)ab.style.display=completedCount()>=STORIES.length?'':'none';
+ const hb=$('archiveBtnHome');if(hb)hb.style.display=completedCount()>=STORIES.length?'':'none';
+}
+function goNextCase(){
+ const target=nextCaseTarget();
+ stopVictoryMusic();
+ if(!target){show('home');return}
+ selectStory(target.id);startGame();
+}
+/* Final geral 21/21: arquivo de casos simples, uma vez ao completar e
+   revisível pelo botão na lista de histórias e na tela de resultado. */
+function renderArchive(){
+ const done=completedCount(),total=STORIES.length;
+ const legends=STORIES.filter(st=>REAL_SUPERNATURAL[st.id]).length;
+ $('archiveCount').textContent=done+'/'+total+' casos resolvidos';
+ $('archiveText').textContent='Você desmontou '+total+' lendas — e descobriu que '+legends+' delas eram reais, só não eram as culpadas. A pasta fecha, '+player.name.split(' ')[0]+'. A meia-noite, não.';
+ $('archiveGrid').innerHTML=STORIES.map(st=>`<div class="archiveCard${completedStories[st.id]?' done':''}">
+   <span class="archiveIcon" aria-hidden="true">${st.creatureIcon||'👻'}</span>
+   <span class="archiveMeta">Caso ${st.no} · ${escHtml(st.theme||'Terror')}${REAL_SUPERNATURAL[st.id]?' · lenda real':''}</span>
+   <b>${escHtml(st.title)}</b>
+   <span class="archiveCheck">${completedStories[st.id]?'✓ resolvido':'em aberto'}</span></div>`).join('');
+ const rb=$('archiveResultBtn');if(rb)rb.style.display=archiveReturn==='ending'&&lastResult?'':'none';
+}
+function showArchive(from){
+ archiveReturn=from||'home';
+ try{localStorage.setItem('casos-meia-noite-arquivo-visto','1')}catch(e){}
+ renderArchive();show('archive');window.scrollTo(0,0);
+ if(soundOn&&initAudio()){bellNote(293.66,0,.06);pianoNote(74,.1,1.8,.06);pianoNote(78,.34,1.8,.055);pianoNote(81,.58,2.2,.05)}
+}
+function closeArchive(){
+ if(archiveReturn==='ending'&&lastResult){show('ending');window.scrollTo(0,0);renderArrestScene(pendingEndingKind);
+  if(pendingEndingKind==='perfect'||pendingEndingKind==='cost')playVictoryMusic(pendingEndingKind);}
+ else show('home');
 }
 document.addEventListener('keydown',e=>{
  const sec=$('endingSlides');if(!sec||!sec.classList.contains('active'))return;
@@ -6665,7 +6888,17 @@ function finish(){
   completedStories[st.id]=Math.max(completedStories[st.id]||0,score);
   try{localStorage.setItem('casos-meia-noite-resolvidas',JSON.stringify(completedStories))}catch(e){}
  }
- if((endingKind==='perfect'||endingKind==='cost')&&REAL_SUPERNATURAL[st.id])text+=' '+REAL_SUPERNATURAL[st.id];
+ /* v55: guarda SUA acusação para os slides e resume o resultado numa
+    linha curta — o parágrafo longo repetia os slides 4 e 5. */
+ lastAccusation={chosenIdx:parseInt(culprit.slice(1),10)-1,evidence,motive,entry,score,credibility,trust,deductions,
+  cluesFound:[...clues].filter(id=>clueDefs[id]&&!clueDefs[id].suspeita).length,
+  cluesTotal:Object.values(clueDefs).filter(d=>!d.suspeita).length};
+ const shortText={perfect:'Acusação inteira de pé: pessoa, prova, motivo e entrada. Caso encerrado sem brecha.',
+  cost:'Prendeu, mas a acusação saiu rachada ('+Math.max(0,score)+'/6). O preço aparece no final ilustrado.',
+  almost:'Você sabia quem era, mas a prova não sustentou a prisão. Caso em aberto.',
+  escaped:'A pessoa errada foi acusada e o culpado ganhou a noite. Caso em aberto.'}[endingKind];
+ text=shortText;
+ try{pendingArchive=completedCount()>=STORIES.length&&localStorage.getItem('casos-meia-noite-arquivo-visto')!=='1'}catch(e){pendingArchive=false}
  lastResult={title,storyTitle:st.title,storyNo:st.no,theme:st.theme,creatureIcon:st.creatureIcon,score:Math.max(0,score),difficulty:DIFF[difficulty].label,
   clues:[...clues].filter(id=>clueDefs[id]&&!clueDefs[id].suspeita).length+'/'+Object.values(clueDefs).filter(d=>!d.suspeita).length,
   deductions:deductions+'/3',twists:twistsUsed,endingKind};
@@ -6674,7 +6907,7 @@ function finish(){
  clearSave();applyTension(0);lastEndingKind=endingKind;pendingEndingKind=endingKind;stopMusic();if(endingKind!=='perfect'&&endingKind!=='cost')stopVictoryMusic();
  $('statClues').textContent=[...clues].filter(id=>clueDefs[id]&&!clueDefs[id].suspeita).length+'/'+Object.values(clueDefs).filter(d=>!d.suspeita).length;
  $('statTrust').textContent=trust;$('statDeduce').textContent=deductions+'/3';$('statCred').textContent='★'.repeat(Math.max(0,credibility))||'0';
- $('crimeScene').className='crimeScene';renderStoryGrid();endingSlides=buildEndingSlides(endingKind);endingSlideIndex=0;show('endingSlides');renderEndingSlide();
+ $('crimeScene').className='crimeScene';renderStoryGrid();updateNextCaseButton();endingSlides=buildEndingSlides(endingKind);endingSlideIndex=0;show('endingSlides');renderEndingSlide();
 }
 if('serviceWorker' in navigator){
  const hadController=!!navigator.serviceWorker.controller;
